@@ -43,10 +43,10 @@ Releases are published on the
 |---|---|
 | `stigctl_<version>_linux_<arch>.tar.gz` | Binary, `stig/`, `profiles/`, `schemas/`, `LICENSE`, `README.md` |
 | `stigctl_<version>_linux_<arch>` | Binary only |
-| `checksums.txt` | SHA-256 checksums |
+| `checksums.txt` | SHA-512 checksums |
 
 ```bash
-sha256sum --ignore-missing -c checksums.txt
+sha512sum --ignore-missing -c checksums.txt
 tar -xzf stigctl_<version>_linux_amd64.tar.gz
 cd stigctl_<version>_linux_amd64
 ./stigctl baseline list

@@ -76,7 +76,7 @@ the Rocky Linux 9 apply-and-validate job.
 
 Releases are built with [GoReleaser](https://goreleaser.com/), pinned to v2.18.2 in the release
 workflow. It runs for tags of the form `vX.Y.Z` (or manually for an existing tag) and publishes
-Linux `amd64` and `arm64` archives, bare binaries, and `checksums.txt`.
+Linux `amd64` and `arm64` archives, bare binaries, and a SHA-512 `checksums.txt`.
 
 ```bash
 make release-check   # validate the GoReleaser configuration
