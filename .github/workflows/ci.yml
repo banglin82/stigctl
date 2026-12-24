@@ -107,10 +107,10 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           for baseline in rhel9/v2r9 rhel9/v2r10 rhel10/v1r3; do
-            name="${baseline////-}"
+            name="${baseline//\//-}"
             {
               echo "enabled_rules:"
-              sed -n 's/^  (V-[0-9][0-9]*):.*/  : false/p' "stig/${baseline}/rules.yaml" "stig/${baseline}/rules/"*.yaml
+              sed -n 's/^  \(V-[0-9][0-9]*\):.*/  \1: false/p' "stig/${baseline}/rules.yaml" "stig/${baseline}/rules/"*.yaml
             } > "/tmp/goss-vars-${name}.yaml"
 
             /tmp/goss \
