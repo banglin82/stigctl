@@ -3,54 +3,88 @@ command:
     title: "RHEL 9 audit tools must be owned by root."
     meta: { stig_id: V-257924 }
     exec: |
+      ev=""
+      for tool in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules; do
+        if [ -e "$tool" ]; then ev="$ev$tool=$(stat -c %U "$tool") "; else ev="$ev$tool=<missing> "; fi
+      done
+      echo "evidence=audit_tool_owners=$ev"
       for tool in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules; do
         test ! -e "$tool" || test "$(stat -c %U "$tool")" = root || exit 1
       done
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257924") }}
 
   V-257925:
     title: "RHEL 9 audit tools must be group-owned by root."
     meta: { stig_id: V-257925 }
     exec: |
+      ev=""
+      for tool in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules; do
+        if [ -e "$tool" ]; then ev="$ev$tool=$(stat -c %G "$tool") "; else ev="$ev$tool=<missing> "; fi
+      done
+      echo "evidence=audit_tool_groups=$ev"
       for tool in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules; do
         test ! -e "$tool" || test "$(stat -c %G "$tool")" = root || exit 1
       done
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257925") }}
 
   V-258165:
     title: "RHEL 9 audit logs must be group-owned by root or a restricted logging group."
     meta: { stig_id: V-258165 }
     exec: |
+      log_group="$(awk -F= '/^[[:space:]]*log_group[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2; exit}' /etc/audit/auditd.conf 2>/dev/null)"
+      actual="$(stat -c %G /var/log/audit 2>/dev/null)"
+      echo "evidence=path=/var/log/audit group=${actual:-<missing>} configured_log_group=${log_group:-<unset>}"
       group="$(awk -F= '/^[[:space:]]*log_group[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); print $2; exit}' /etc/audit/auditd.conf)"
       test -n "$group" || group=root
       test "$(stat -c %G /var/log/audit)" = "$group"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258165") }}
 
   V-258166:
     title: "RHEL 9 audit log directory must be owned by root."
     meta: { stig_id: V-258166 }
     exec: |
+      path=/var/log/audit
+      if [ ! -e "$path" ]; then echo "evidence=path=$path mode=<missing>"; exit 1; fi
+      echo "evidence=path=$path mode=$(stat -c %a "$path") owner=$(stat -c %U "$path") group=$(stat -c %G "$path")"
       test "$(stat -c %U /var/log/audit)" = root
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258166") }}
 
   V-258167:
     title: "RHEL 9 audit log files must have mode 0600 or less permissive."
     meta: { stig_id: V-258167 }
     exec: |
-      test -z "$(find /var/log/audit -type f -perm /077 -print -quit)"
+      found="$(find /var/log/audit -type f -perm /077 -print -quit)"
+      state=present
+      test -e /var/log/audit || state="<missing>"
+      echo "evidence=audit_log_dir=$state permissive_audit_log=${found:-<none>}"
+      test -z "$found"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258167") }}
 
   V-258168:
     title: "RHEL 9 must periodically flush audit records to disk."
     meta: { stig_id: V-258168 }
     exec: |
+      val="$(grep -E '^[[:space:]]*freq[[:space:]]*=' /etc/audit/auditd.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=auditd_freq_lines=${val:-<none>}"
       awk -F= '/^[[:space:]]*freq[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); if ($2 >= 1 && $2 <= 100) ok=1} END{exit !ok}' /etc/audit/auditd.conf
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258168") }}
 
   V-258169:

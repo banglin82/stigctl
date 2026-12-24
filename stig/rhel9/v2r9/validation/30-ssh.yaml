@@ -78,43 +78,72 @@ command:
     title: "RHEL 9 must terminate SSH traffic after 10 minutes of becoming unresponsive."
     meta: { stig_id: V-257996 }
     exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | grep -i '^clientaliveinterval ')"
+      echo "evidence=${val:-clientaliveinterval <unset>}"
       /usr/sbin/sshd -T 2>/dev/null | awk '$1=="clientaliveinterval" {exit !($2 <= 600 && $2 > 0)}'
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257996") }}
 
   V-257997:
     title: "RHEL 9 SSH server configuration file must be group-owned by root."
     meta: { stig_id: V-257997 }
-    exec: "test -z \"$(find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -xdev ! -group root -print 2>/dev/null)\""
+    exec: |
+      bad="$(find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -xdev ! -group root -print 2>/dev/null)"
+      echo "evidence=sshd_config_non_root_group=$(printf '%s' "${bad:-<none>}" | tr '\n' ' ')"
+      test -z "$bad"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257997") }}
 
   V-257998:
     title: "The RHEL 9 SSH server configuration file must be owned by root."
     meta: { stig_id: V-257998 }
-    exec: "test -z \"$(find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -xdev ! -user root -print 2>/dev/null)\""
+    exec: |
+      bad="$(find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -xdev ! -user root -print 2>/dev/null)"
+      echo "evidence=sshd_config_non_root_owner=$(printf '%s' "${bad:-<none>}" | tr '\n' ' ')"
+      test -z "$bad"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257998") }}
 
   V-257999:
     title: "RHEL 9 SSH server configuration files' permissions must not be modified."
     meta: { stig_id: V-257999 }
-    exec: "test -z \"$(rpm --verify openssh-server | awk '! ($2 == \"c\" && $1 ~ /^.\\..\\.\\.\\..\\./) {print $0}')\""
+    exec: |
+      bad="$(rpm --verify openssh-server | awk '! ($2 == "c" && $1 ~ /^.\..\.\.\..\./) {print $0}')"
+      echo "evidence=openssh_server_verify=$(printf '%s' "${bad:-<none>}" | tr '\n' ';')"
+      test -z "$bad"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257999") }}
 
   V-258000:
     title: "RHEL 9 SSH private host key files must have mode 0600 or less permissive."
     meta: { stig_id: V-258000 }
-    exec: "test -z \"$(find /etc/ssh -maxdepth 1 -type f -name 'ssh_host*_key' -perm /077 -print)\""
+    exec: |
+      bad="$(find /etc/ssh -maxdepth 1 -type f -name 'ssh_host*_key' -perm /077 -print)"
+      echo "evidence=permissive_private_host_keys=$(printf '%s' "${bad:-<none>}" | tr '\n' ' ')"
+      test -z "$bad"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258000") }}
 
   V-258001:
     title: "RHEL 9 SSH public host key files must have mode 0644 or less permissive."
     meta: { stig_id: V-258001 }
-    exec: "test -z \"$(find /etc/ssh -maxdepth 1 -type f -name 'ssh_host*_key.pub' -perm /0133 -print)\""
+    exec: |
+      bad="$(find /etc/ssh -maxdepth 1 -type f -name 'ssh_host*_key.pub' -perm /0133 -print)"
+      echo "evidence=permissive_public_host_keys=$(printf '%s' "${bad:-<none>}" | tr '\n' ' ')"
+      test -z "$bad"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258001") }}
 
   V-258003:

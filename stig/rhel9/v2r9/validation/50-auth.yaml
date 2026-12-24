@@ -4,8 +4,12 @@ command:
     meta:
       stig_id: V-257984
     exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | grep -i '^permitemptypasswords ')"
+      echo "evidence=${val:-permitemptypasswords <unset>}"
       /usr/sbin/sshd -T 2>/dev/null | grep -Eiq '^permitemptypasswords[[:space:]]+no$'
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257984") }}
 
   V-257986:
@@ -13,8 +17,12 @@ command:
     meta:
       stig_id: V-257986
     exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | grep -i '^usepam ')"
+      echo "evidence=${val:-usepam <unset>}"
       /usr/sbin/sshd -T 2>/dev/null | grep -Eiq '^usepam[[:space:]]+yes$'
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257986") }}
 
   V-258078:
@@ -22,7 +30,12 @@ command:
     meta:
       stig_id: V-258078
     exec: |
+      mode="$(getenforce 2>/dev/null)"
+      val="$(grep -E '^[[:space:]]*SELINUX[[:space:]]*=' /etc/selinux/config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=getenforce=${mode:-<none>} config_lines=${val:-<none>}"
       test "$(getenforce 2>/dev/null)" = Enforcing &&
       grep -Eq '^[[:space:]]*SELINUX[[:space:]]*=[[:space:]]*enforcing[[:space:]]*$' /etc/selinux/config
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258078") }}

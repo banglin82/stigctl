@@ -3,8 +3,12 @@ command:
     title: "RHEL 9 must enforce a 60-day maximum password lifetime for new users."
     meta: { stig_id: V-258041 }
     exec: |
+      val="$(grep -E '^[[:space:]]*PASS_MAX_DAYS([[:space:]]|$)' /etc/login.defs 2>/dev/null | tr '\n' ';')"
+      echo "evidence=pass_max_days_lines=${val:-<none>}"
       awk '$1=="PASS_MAX_DAYS" {exit !($2 <= 60)} END {if (NR==0) exit 1}' /etc/login.defs
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258041") }}
 
   V-258104:
@@ -27,32 +31,48 @@ command:
     title: "RHEL 9 must configure pam_faillock.so in system-auth."
     meta: { stig_id: V-258095 }
     exec: |
+      val="$(grep -E '^[[:space:]]*(auth|account)[[:space:]]+.*pam_faillock\.so' /etc/pam.d/system-auth 2>/dev/null | tr '\n' ';')"
+      echo "evidence=system_auth_faillock=${val:-<none>}"
       grep -Eq '^[[:space:]]*(auth|account)[[:space:]]+.*pam_faillock\.so' /etc/pam.d/system-auth
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258095") }}
 
   V-258096:
     title: "RHEL 9 must configure pam_faillock.so in password-auth."
     meta: { stig_id: V-258096 }
     exec: |
+      val="$(grep -E '^[[:space:]]*(auth|account)[[:space:]]+.*pam_faillock\.so' /etc/pam.d/password-auth 2>/dev/null | tr '\n' ';')"
+      echo "evidence=password_auth_faillock=${val:-<none>}"
       grep -Eq '^[[:space:]]*(auth|account)[[:space:]]+.*pam_faillock\.so' /etc/pam.d/password-auth
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258096") }}
 
   V-258097:
     title: "RHEL 9 must enable the password complexity module in password-auth."
     meta: { stig_id: V-258097 }
     exec: |
+      val="$(grep -E '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/password-auth 2>/dev/null | tr '\n' ';')"
+      echo "evidence=password_auth_pwquality=${val:-<none>}"
       grep -Eq '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/password-auth
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258097") }}
 
   V-258098:
     title: "RHEL 9 must enable the password complexity module in system-auth."
     meta: { stig_id: V-258098 }
     exec: |
+      val="$(grep -E '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/system-auth 2>/dev/null | tr '\n' ';')"
+      echo "evidence=system_auth_pwquality=${val:-<none>}"
       grep -Eq '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/system-auth
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258098") }}
 
   V-258101:
@@ -83,8 +103,12 @@ command:
     title: "RHEL 9 passwords must be created with a minimum of 15 characters."
     meta: { stig_id: V-258107 }
     exec: |
+      val="$(grep -HE '^[[:space:]]*minlen[[:space:]]*=' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=minlen_lines=${val:-<none>}"
       awk -F= '/^[[:space:]]*minlen[[:space:]]*=/{gsub(/[[:space:]]/,"",$2); if ($2 >= 15) ok=1} END{exit !ok}' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf 2>/dev/null
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258107") }}
 
   V-258109:
@@ -197,8 +221,12 @@ command:
     title: "RHEL 9 must use the invoking user's password for privilege escalation."
     meta: { stig_id: V-258085 }
     exec: |
+      val="$(grep -REih '^[[:space:]]*Defaults([[:space:]]|:|@|>).*([[:space:],]|^)(targetpw|rootpw|runaspw)([[:space:],]|$)' /etc/sudoers /etc/sudoers.d 2>/dev/null | tr '\n' ';')"
+      echo "evidence=sudo_password_defaults=${val:-<none>}"
       ! grep -REiq '^[[:space:]]*Defaults([[:space:]]|:|@|>).*([[:space:],]|^)(targetpw|rootpw|runaspw)([[:space:],]|$)' /etc/sudoers /etc/sudoers.d 2>/dev/null
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258085") }}
 
   V-258106:

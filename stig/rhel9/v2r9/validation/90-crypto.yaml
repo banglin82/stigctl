@@ -3,16 +3,27 @@ command:
     title: "RHEL 9 must enable FIPS mode."
     meta:
       stig_id: V-258230
-    exec: "test \"$(cat /proc/sys/crypto/fips_enabled 2>/dev/null)\" = 1"
+    exec: |
+      val="$(cat /proc/sys/crypto/fips_enabled 2>/dev/null)"
+      echo "evidence=fips_enabled=${val:-<none>}"
+      test "$(cat /proc/sys/crypto/fips_enabled 2>/dev/null)" = 1
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258230") }}
 
   V-258236:
     title: "RHEL 9 cryptographic policy must not be overridden."
     meta:
       stig_id: V-258236
-    exec: "update-crypto-policies --check"
+    exec: |
+      out="$(update-crypto-policies --check 2>&1)"
+      rc=$?
+      echo "evidence=crypto_policy_check_rc=$rc output=$(printf '%s' "${out:-<none>}" | tr '\n' ';')"
+      exit "$rc"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258236") }}
 
   V-258241:
@@ -20,6 +31,11 @@ command:
     meta:
       stig_id: V-258241
     exec: |
+      ev_policy="$(update-crypto-policies --show 2>/dev/null)"
+      ev_state=/etc/crypto-policies/state/CURRENT.pol
+      ev_hash="$(grep -E '^[[:space:]]*hash[[:space:]]*=' "$ev_state" 2>/dev/null | head -n1)"
+      ev_rsa="$(grep -E '^[[:space:]]*min_rsa_size[[:space:]]*=' "$ev_state" 2>/dev/null | head -n1)"
+      echo "evidence=policy=${ev_policy:-<none>} hash_line=${ev_hash:-<none>} rsa_line=${ev_rsa:-<none>}"
       policy="$(update-crypto-policies --show 2>/dev/null)" &&
       case "$policy" in FIPS|FIPS:*) ;; *) exit 1 ;; esac &&
       state=/etc/crypto-policies/state/CURRENT.pol &&
@@ -34,6 +50,8 @@ command:
       test -n "$rsa" &&
       test "$rsa" -ge 2048
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258241") }}
 
   V-270177:
@@ -41,8 +59,12 @@ command:
     meta:
       stig_id: V-270177
     exec: |
+      val="$(grep -Ei '^[[:space:]]*Ciphers([[:space:]]|$)' /etc/crypto-policies/back-ends/openssh.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=openssh_client_ciphers=${val:-<none>}"
       grep -Eiq '^[[:space:]]*Ciphers[[:space:]]+aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr[[:space:]]*$'         /etc/crypto-policies/back-ends/openssh.config
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-270177") }}
 
   V-270178:
@@ -50,8 +72,12 @@ command:
     meta:
       stig_id: V-270178
     exec: |
+      val="$(grep -Ei '^[[:space:]]*MACs([[:space:]]|$)' /etc/crypto-policies/back-ends/openssh.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=openssh_client_macs=${val:-<none>}"
       grep -Eiq '^[[:space:]]*MACs[[:space:]]+hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512[[:space:]]*$'         /etc/crypto-policies/back-ends/openssh.config
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-270178") }}
 
   V-257989:
@@ -59,8 +85,12 @@ command:
     meta:
       stig_id: V-257989
     exec: |
+      val="$(grep -Ei '^[[:space:]]*Ciphers([[:space:]]|$)' /etc/crypto-policies/back-ends/opensshserver.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=opensshserver_ciphers=${val:-<none>}"
       grep -Eiq '^[[:space:]]*Ciphers[[:space:]]+aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr[[:space:]]*$'         /etc/crypto-policies/back-ends/opensshserver.config
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257989") }}
 
   V-257991:
@@ -68,8 +98,12 @@ command:
     meta:
       stig_id: V-257991
     exec: |
+      val="$(grep -Ei '^[[:space:]]*MACs([[:space:]]|$)' /etc/crypto-policies/back-ends/opensshserver.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=opensshserver_macs=${val:-<none>}"
       grep -Eiq '^[[:space:]]*MACs[[:space:]]+hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512[[:space:]]*$'         /etc/crypto-policies/back-ends/opensshserver.config
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257991") }}
 
   V-258232:
@@ -77,12 +111,17 @@ command:
     meta:
       stig_id: V-258232
     exec: |
+      pkg="$(rpm -q libreswan 2>/dev/null)"
+      val="$(grep -E '^[[:space:]]*include[[:space:]]' /etc/ipsec.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=package=${pkg:-<none>} ipsec_include_lines=${val:-<none>}"
       if ! rpm -q libreswan >/dev/null 2>&1; then
         exit 0
       fi
       test -r /etc/ipsec.conf &&
       grep -Eq '^[[:space:]]*include[[:space:]]+/etc/crypto-policies/back-ends/libreswan\.config[[:space:]]*$' /etc/ipsec.conf
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258232") }}
 
   V-258242:
@@ -90,10 +129,15 @@ command:
     meta:
       stig_id: V-258242
     exec: |
+      pkg="$(rpm -q bind 2>/dev/null)"
+      val="$(grep -E '^[[:space:]]*include[[:space:]]' /etc/named.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=package=${pkg:-<none>} named_include_lines=${val:-<none>}"
       if ! rpm -q bind >/dev/null 2>&1; then
         exit 0
       fi
       test -r /etc/named.conf &&
       grep -Eq '^[[:space:]]*include[[:space:]]+"/etc/crypto-policies/back-ends/bind\.config";[[:space:]]*$' /etc/named.conf
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258242") }}
