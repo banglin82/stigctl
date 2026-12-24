@@ -1,0 +1,7 @@
+header: |
+  // Copyright (c) {{YEAR}} Bryce Anglin
+  // SPDX-License-Identifier: MIT
+
+exclude:
+  names:
+    - "vendor"

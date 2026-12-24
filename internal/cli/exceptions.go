@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Bryce Anglin
+// SPDX-License-Identifier: MIT
+
 package cli
 
 import (
