@@ -1,0 +1,37 @@
+---
+title: stigctl
+description: Enterprise Linux STIG lifecycle CLI with embedded Yip remediation and Goss validation.
+template: splash
+hero:
+  title: stigctl
+  tagline: Remediate, validate, manage exceptions, and export STIG checklists with one Enterprise Linux CLI.
+  actions:
+    - text: Get started
+      link: /stigctl/getting-started/overview/
+      icon: right-arrow
+      variant: primary
+    - text: CLI reference
+      link: /stigctl/reference/cli/
+      icon: document
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Embedded Yip & Goss" icon="seti:go">
+    Yip remediation and Goss validation are compiled into a single self-contained `stigctl`
+    binary. No separate `yip` or `goss` executables are needed.
+  </Card>
+  <Card title="Authoritative DISA STIG baselines" icon="approve-check">
+    The RHEL 9 V2R9 baseline covers all 445 rules of the DISA release: 440 automated and 5 manual.
+  </Card>
+  <Card title="Agentless SSH inventory scanning" icon="laptop">
+    Scan Linux hosts in parallel over SSH, from a Linux or Windows controller, with nothing
+    preinstalled on the targets.
+  </Card>
+  <Card title="CKLB 1.0, JSON & JUnit XML" icon="open-book">
+    Export checklists for DISA STIG Viewer 3, normalized JSON results, and JUnit reports for CI
+    pipelines.
+  </Card>
+</CardGrid>
