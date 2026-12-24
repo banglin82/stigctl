@@ -3,6 +3,7 @@
 package cli
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -74,6 +75,11 @@ func newScanCommand() *cobra.Command {
 			if junitOutput != "" && output != "" && filepath.Clean(junitOutput) == filepath.Clean(output) {
 				return fmt.Errorf("--junit-output and --output must use different files")
 			}
+			switch strings.ToLower(format) {
+			case "cklb", "json", "junit":
+			default:
+				return fmt.Errorf("unsupported format %q: use cklb, json, or junit", format)
+			}
 			if err := validateProfile(profile); err != nil {
 				return err
 			}
@@ -101,7 +107,8 @@ func newScanCommand() *cobra.Command {
 				hostname = facts.Hostname
 			}
 
-			varsFile, cleanup, err := writeEffectiveGossVars(ruleDoc, exceptionDoc, profile, hostname)
+			now := time.Now()
+			varsFile, cleanup, err := writeEffectiveGossVars(ruleDoc, exceptionDoc, profile, hostname, now)
 			if err != nil {
 				return err
 			}
@@ -121,7 +128,7 @@ func newScanCommand() *cobra.Command {
 			merged := policy.Merge(ruleDoc, exceptionDoc, scanned, policy.Context{
 				Profile:  profile,
 				Hostname: hostname,
-				Now:      time.Now(),
+				Now:      now,
 			})
 
 			if output == "" {
@@ -133,22 +140,10 @@ func newScanCommand() *cobra.Command {
 				output = name + "." + ext
 			}
 
-			dir := filepath.Dir(output)
-			if dir != "." {
-				if err := os.MkdirAll(dir, 0o755); err != nil {
-					return fmt.Errorf("create output directory: %w", err)
-				}
-			}
-
-			file, err := os.Create(output)
-			if err != nil {
-				return fmt.Errorf("create output: %w", err)
-			}
-			defer func() { _ = file.Close() }()
-
+			var report bytes.Buffer
 			switch strings.ToLower(format) {
 			case "json":
-				enc := json.NewEncoder(file)
+				enc := json.NewEncoder(&report)
 				enc.SetIndent("", "  ")
 				if err := enc.Encode(merged); err != nil {
 					return fmt.Errorf("encode JSON results: %w", err)
@@ -163,7 +158,7 @@ func newScanCommand() *cobra.Command {
 					},
 					Results: merged,
 				}
-				if err := (junit.Exporter{}).Export(cmd.Context(), file, req); err != nil {
+				if err := (junit.Exporter{}).Export(cmd.Context(), &report, req); err != nil {
 					return err
 				}
 			case "cklb":
@@ -197,7 +192,7 @@ func newScanCommand() *cobra.Command {
 					if err != nil {
 						return err
 					}
-					if err := cklb.Write(file, doc); err != nil {
+					if err := cklb.Write(&report, doc); err != nil {
 						return err
 					}
 				} else {
@@ -215,12 +210,25 @@ func newScanCommand() *cobra.Command {
 						return parseErr
 					}
 					req.Benchmark = benchmark
-					if err := (cklb.Exporter{}).Export(cmd.Context(), file, req); err != nil {
+					if err := (cklb.Exporter{}).Export(cmd.Context(), &report, req); err != nil {
 						return err
 					}
 				}
-			default:
-				return fmt.Errorf("unsupported format %q: use cklb, json, or junit", format)
+			}
+
+			dir := filepath.Dir(output)
+			if dir != "." {
+				if err := os.MkdirAll(dir, 0o755); err != nil {
+					return fmt.Errorf("create output directory: %w", err)
+				}
+			}
+			file, err := os.Create(output)
+			if err != nil {
+				return fmt.Errorf("create output: %w", err)
+			}
+			defer func() { _ = file.Close() }()
+			if _, err := file.Write(report.Bytes()); err != nil {
+				return fmt.Errorf("write output: %w", err)
 			}
 			if err := file.Close(); err != nil {
 				return fmt.Errorf("close output: %w", err)

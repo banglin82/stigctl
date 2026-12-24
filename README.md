@@ -261,10 +261,17 @@ stig/rhel9/v2r9/
 ├── remediation/
 │   ├── 00-packages.yaml
 │   ├── 10-kernel.yaml
+│   ├── 15-boot-system.yaml
 │   ├── 20-filesystem.yaml
+│   ├── 20-system.yaml
+│   ├── 22-mounts.yaml
+│   ├── 25-system-hardening.yaml
 │   ├── 30-ssh.yaml
+│   ├── 35-desktop-device.yaml
 │   ├── 40-authentication.yaml
+│   ├── 45-account-access.yaml
 │   ├── 50-audit.yaml
+│   ├── 50-auth.yaml
 │   ├── 60-logging.yaml
 │   ├── 70-services.yaml
 │   ├── 80-network.yaml
@@ -273,10 +280,17 @@ stig/rhel9/v2r9/
     ├── goss.yaml
     ├── 00-packages.yaml
     ├── 10-kernel.yaml
+    ├── 15-boot-system.yaml
     ├── 20-filesystem.yaml
+    ├── 20-system.yaml
+    ├── 22-mounts.yaml
+    ├── 25-system-hardening.yaml
     ├── 30-ssh.yaml
+    ├── 35-desktop-device.yaml
     ├── 40-authentication.yaml
+    ├── 45-account-access.yaml
     ├── 50-audit.yaml
+    ├── 50-auth.yaml
     ├── 60-logging.yaml
     ├── 70-services.yaml
     ├── 80-network.yaml
@@ -408,9 +422,10 @@ make build
 The CI workflow uses Go 1.27.5. Its Rocky Linux 9 job asserts both a clean scan and a deliberately induced finding.
 
 The Rocky Linux integration job includes a negative control. After a remediated
-container passes its scan, CI deliberately removes `openssh-clients`, requires
-`--fail-on-findings` to return nonzero for V-257980, verifies that the CKLB marks
-the rule `open` and JUnit marks it as a failure, and uploads both reports.
+container passes its scan, CI creates the world-writable directory
+`/srv/stigctl-negative`, requires `--fail-on-findings` to return nonzero,
+verifies that the CKLB marks V-257929 `open` (and no other rule) and that the
+JUnit report contains a `<failure` element, and uploads both reports.
 
 
 ## Releases
@@ -429,8 +444,8 @@ Create a local snapshot without publishing:
 make snapshot
 ```
 
-Published releases use semantic version tags such as `v0.0.1`. The GitHub release workflow is pinned to GoReleaser v2.18.2 and refuses to publish unless GitHub immutable releases are enabled for the repository.
+Published releases use semantic version tags such as `v0.0.1`. The GitHub release workflow is pinned to GoReleaser v2.18.2.
 
-Enable release immutability in **Repository Settings → Releases → Enable release immutability** before creating the first release. Once an immutable release is published, GitHub locks its tag and assets and generates a release attestation.
+Enabling release immutability is recommended: turn on **Repository Settings → Releases → Enable release immutability** before creating the first release. Once an immutable release is published, GitHub locks its tag and assets and generates a release attestation.
 
-The CI workflow will create the initial `v0.0.1` tag automatically after tests pass only when immutable releases are enabled. Subsequent releases should be created with new semantic-version tags; published release tags must never be reused or moved.
+Create each release with a new semantic-version tag; published release tags must never be reused or moved.

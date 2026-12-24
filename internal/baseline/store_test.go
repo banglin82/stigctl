@@ -30,6 +30,15 @@ func TestStoreResolve(t *testing.T) {
 	}
 }
 
+func TestStoreResolveRejectsTraversal(t *testing.T) {
+	store := NewStore(t.TempDir())
+	for _, ref := range []string{"..:v1", "rhel9:..", ".:v1", "../rhel9:v2r9", "rhel9:../v2r9", `rhel9:..\v2r9`, "a/b:v1", "rhel9:a/b", "rhel9:v2r9:x"} {
+		if _, err := store.Resolve(ref); err == nil || !strings.Contains(err.Error(), "invalid baseline") {
+			t.Errorf("Resolve(%q) error = %v, want invalid baseline", ref, err)
+		}
+	}
+}
+
 func TestStoreListSorted(t *testing.T) {
 	root := t.TempDir()
 	writeTestFile(t, filepath.Join(root, "stig", "zeta", "v2", "manifest.yaml"), validManifestYAML())

@@ -626,9 +626,17 @@ stages:
     - name: V-258227
       commands:
         - |
+          for f in /etc/audit/rules.d/*.rules /etc/audit/audit.rules; do
+            if test -f "$f" && grep -qE '^[[:space:]]*-f[[:space:]]+[0-9]+([[:space:]]|$)' "$f"; then
+              sed -ri 's/^[[:space:]]*-f[[:space:]]+[0-9]+([[:space:]]|$)/-f 2\1/' "$f"
+            fi
+          done
           cat > /etc/audit/rules.d/97-stig-failure-mode.rules <<'EOF'
           -f 2
           EOF
+          if command -v augenrules >/dev/null 2>&1; then
+            augenrules --load >/dev/null 2>&1 || augenrules >/dev/null 2>&1 || true
+          fi
 
     - name: V-270175
       commands:

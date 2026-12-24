@@ -114,3 +114,21 @@ hosts:
 		t.Fatal("expected unknown field error")
 	}
 }
+
+func TestExpandHome(t *testing.T) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		t.Skipf("no home directory: %v", err)
+	}
+	for input, want := range map[string]string{
+		"~":           home,
+		"~/.ssh/id":   filepath.Join(home, ".ssh/id"),
+		`~\.ssh\id`:   filepath.Join(home, `.ssh\id`),
+		"/keys/id":    "/keys/id",
+		"~other/.ssh": "~other/.ssh",
+	} {
+		if got := expandHome(input); got != want {
+			t.Errorf("expandHome(%q) = %q, want %q", input, got, want)
+		}
+	}
+}

@@ -117,6 +117,8 @@ func newBaselineSyncCommand() *cobra.Command {
 	}
 }
 
+const maxXCCDFBytes = 128 << 20
+
 func newBaselineImportCommand() *cobra.Command {
 	var syncRules bool
 
@@ -162,22 +164,29 @@ func newBaselineImportCommand() *cobra.Command {
 			}
 
 			destination := filepath.Join(sourceDir, filepath.Base(source.Name))
-			out, err := os.Create(destination)
+			// Not *.xml, so a leftover file is never picked up as the XCCDF source.
+			out, err := os.CreateTemp(sourceDir, ".import-*.tmp")
 			if err != nil {
-				return fmt.Errorf("create XCCDF destination: %w", err)
+				return fmt.Errorf("create temporary XCCDF: %w", err)
 			}
-			if _, err := io.Copy(out, in); err != nil {
+			tempPath := out.Name()
+			defer func() { _ = os.Remove(tempPath) }()
+			written, err := io.Copy(out, io.LimitReader(in, maxXCCDFBytes+1))
+			if err != nil {
 				copyErr := fmt.Errorf("copy XCCDF: %w", err)
 				if closeErr := out.Close(); closeErr != nil {
-					return errors.Join(copyErr, fmt.Errorf("close XCCDF destination: %w", closeErr))
+					return errors.Join(copyErr, fmt.Errorf("close temporary XCCDF: %w", closeErr))
 				}
 				return copyErr
 			}
 			if err := out.Close(); err != nil {
-				return fmt.Errorf("close XCCDF destination: %w", err)
+				return fmt.Errorf("close temporary XCCDF: %w", err)
+			}
+			if written > maxXCCDFBytes {
+				return fmt.Errorf("XCCDF in ZIP exceeds %d bytes", maxXCCDFBytes)
 			}
 
-			check, err := os.Open(destination)
+			check, err := os.Open(tempPath)
 			if err != nil {
 				return fmt.Errorf("reopen imported XCCDF: %w", err)
 			}
@@ -195,6 +204,19 @@ func newBaselineImportCommand() *cobra.Command {
 					benchmark.Version,
 					resolved.Manifest.Baseline.Version,
 				)
+			}
+			if identifier := resolved.Manifest.Baseline.Identifier; identifier != "" && benchmark.ID != identifier {
+				return fmt.Errorf(
+					"imported XCCDF ID %q does not match manifest identifier %q",
+					benchmark.ID,
+					identifier,
+				)
+			}
+			if err := os.Chmod(tempPath, 0o644); err != nil {
+				return fmt.Errorf("set XCCDF permissions: %w", err)
+			}
+			if err := os.Rename(tempPath, destination); err != nil {
+				return fmt.Errorf("publish XCCDF: %w", err)
 			}
 
 			if syncRules {

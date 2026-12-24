@@ -1371,7 +1371,7 @@ command:
     title: "RHEL 9 must take appropriate action when a critical audit processing failure occurs."
     meta: { stig_id: V-258227 }
     exec: |
-      v="$(grep -RhsE '^[[:space:]]*-f[[:space:]]+[0-9]+([[:space:]]|$)' /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null | tail -n1 | awk '{print $2}')"
+      v="$(LC_ALL=C grep -hsE '^[[:space:]]*-f[[:space:]]+[0-9]+([[:space:]]|$)' /etc/audit/rules.d/*.rules /etc/audit/audit.rules 2>/dev/null | tail -n1 | awk '{print $2}')"
       echo "evidence=audit_failure_mode=${v:-missing}"
       test "$v" = 2
     exit-status: 0

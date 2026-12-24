@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -160,6 +161,16 @@ func TestSSHArgsEnforceBatchHostKeyAndConnectTimeout(t *testing.T) {
 			if !strings.Contains(got, expected) {
 				t.Fatalf("%s args %q do not contain %q", name, got, expected)
 			}
+		}
+	}
+}
+
+func TestSSHArgsQuoteKnownHostsFileWithSpaces(t *testing.T) {
+	target := inventory.Target{Port: 22, KnownHostsFile: "/home/Jane Doe/.ssh/known_hosts"}
+	want := `UserKnownHostsFile="/home/Jane Doe/.ssh/known_hosts"`
+	for name, args := range map[string][]string{"ssh": sshArgs(target), "scp": scpArgs(target)} {
+		if !slices.Contains(args, want) {
+			t.Errorf("%s args = %q, want %q", name, args, want)
 		}
 	}
 }

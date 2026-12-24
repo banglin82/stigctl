@@ -303,7 +303,7 @@ func sshArgs(target inventory.Target) []string {
 		args = append(args, "-i", target.IdentityFile, "-o", "IdentitiesOnly=yes")
 	}
 	if target.KnownHostsFile != "" {
-		args = append(args, "-o", "UserKnownHostsFile="+target.KnownHostsFile)
+		args = append(args, "-o", knownHostsOption(target.KnownHostsFile))
 	}
 	return args
 }
@@ -318,9 +318,16 @@ func scpArgs(target inventory.Target) []string {
 		args = append(args, "-i", target.IdentityFile, "-o", "IdentitiesOnly=yes")
 	}
 	if target.KnownHostsFile != "" {
-		args = append(args, "-o", "UserKnownHostsFile="+target.KnownHostsFile)
+		args = append(args, "-o", knownHostsOption(target.KnownHostsFile))
 	}
 	return args
+}
+
+func knownHostsOption(path string) string {
+	if strings.ContainsAny(path, " \t") {
+		return `UserKnownHostsFile="` + path + `"`
+	}
+	return "UserKnownHostsFile=" + path
 }
 
 func (s Scanner) sshBinary() string {

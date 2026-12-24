@@ -126,6 +126,11 @@ func newApplyCommand() *cobra.Command {
 				fmt.Fprintf(cmd.OutOrStdout(), "skipping remediation %s due to effective policy\n", id)
 			}
 
+			if !dryRun && len(plannedSteps) == 0 {
+				fmt.Fprint(cmd.OutOrStdout(), "no remediation steps to apply\n")
+				return nil
+			}
+
 			if dryRun {
 				fmt.Fprintf(
 					cmd.OutOrStdout(),

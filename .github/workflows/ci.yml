@@ -84,7 +84,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.13.2
+          version: v2.16.0
 
   goss-lint:
     name: Goss configuration lint
@@ -306,7 +306,7 @@ jobs:
         with:
           name: negative-control-results-rhel9-v2r9-${{ github.sha }}
           path: |
-            ci-artifacts/stigctl-rocky9-ci-intentionally-noncompliant.cklb
-            ci-artifacts/stigctl-rocky9-ci-intentionally-noncompliant.xml
+            ci-artifacts/stigctl-rocky9-ci-negative-rhel9-v2r9.cklb
+            ci-artifacts/stigctl-rocky9-ci-negative-rhel9-v2r9.xml
           if-no-files-found: warn
           retention-days: 30
