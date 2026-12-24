@@ -297,6 +297,41 @@ stig/rhel9/v2r9/
     └── 90-crypto.yaml
 ```
 
+### Split rules files
+
+`rules.yaml` can hold every rule itself, or include sub-files, for example one per DISA category:
+
+```yaml
+# stig/rhel10/v1r3/rules.yaml
+schema_version: 1
+include:
+  - rules/cat1.yaml   # CAT I   (high)
+  - rules/cat2.yaml   # CAT II  (medium)
+  - rules/cat3.yaml   # CAT III (low)
+```
+
+```yaml
+# stig/rhel10/v1r3/rules/cat1.yaml
+schema_version: 1
+rules:
+  V-XXXXXX:
+    title: Rule title from the XCCDF.
+    rule_id: SV-XXXXXXrNNN
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-XXXXXX
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-XXXXXX
+```
+
+Include paths must be relative and stay inside the baseline directory; cycles and duplicate V-IDs are
+errors. `baseline sync` and `baseline import` route rules back into `cat1`/`cat2`/`cat3` by severity.
+
 The numbered files are engine configuration. `manifest.yaml`, `rules.yaml`, and `exceptions.yaml` are interpreted by `stigctl`.
 
 ## Authoritative baseline import

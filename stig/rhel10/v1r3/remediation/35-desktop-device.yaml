@@ -1,0 +1,191 @@
+name: RHEL 10 STIG - Desktop and devices
+
+stages:
+  stig:
+    - name: V-281225
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/login-screen]' 'banner-message-text='\''You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.'\''' > /etc/dconf/db/local.d/50-stig-V-281225
+          printf '%s\n' '/org/gnome/login-screen/banner-message-text' > /etc/dconf/db/local.d/locks/50-stig-V-281225
+          dconf update
+          fi
+
+    - name: V-281226
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/login-screen/banner-message-enable' > /etc/dconf/db/local.d/locks/50-stig-V-281226
+          dconf update
+          fi
+
+    - name: V-281273
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/desktop/media-handling/automount-open' > /etc/dconf/db/local.d/locks/50-stig-V-281273
+          dconf update
+          fi
+
+    - name: V-281274
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/desktop/media-handling/autorun-never' > /etc/dconf/db/local.d/locks/50-stig-V-281274
+          dconf update
+          fi
+
+    - name: V-281275
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/gdm; touch /etc/gdm/custom.conf
+          grep -q '^\[daemon\]' /etc/gdm/custom.conf || printf '[daemon]\n' >> /etc/gdm/custom.conf
+          sed -ri '/^[[:space:]]*AutomaticLoginEnable[[:space:]]*=/d' /etc/gdm/custom.conf
+          sed -ri '/^\[daemon\]/a AutomaticLoginEnable=false' /etc/gdm/custom.conf
+          fi
+
+    - name: V-281276
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/settings-daemon/peripherals/smartcard/removal-action' > /etc/dconf/db/local.d/locks/50-stig-V-281276
+          dconf update
+          fi
+
+    - name: V-281277
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/desktop/screensaver/lock-enabled' > /etc/dconf/db/local.d/locks/50-stig-V-281277
+          dconf update
+          fi
+
+    - name: V-281278
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/desktop/session]' 'idle-delay=uint32 600' > /etc/dconf/db/local.d/50-stig-V-281278
+          dconf update
+          fi
+
+    - name: V-281279
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/desktop/session/idle-delay' > /etc/dconf/db/local.d/locks/50-stig-V-281279
+          dconf update
+          fi
+
+    - name: V-281280
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/desktop/screensaver]' 'lock-delay=uint32 5' > /etc/dconf/db/local.d/50-stig-V-281280
+          dconf update
+          fi
+
+    - name: V-281281
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/desktop/screensaver/lock-delay' > /etc/dconf/db/local.d/locks/50-stig-V-281281
+          dconf update
+          fi
+
+    - name: V-281282
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/desktop/screensaver/picture-uri' > /etc/dconf/db/local.d/locks/50-stig-V-281282
+          dconf update
+          fi
+
+    - name: V-281283
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          dconf update
+          fi
+
+    - name: V-281284
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/login-screen/disable-restart-buttons' > /etc/dconf/db/local.d/locks/50-stig-V-281284
+          dconf update
+          fi
+
+    - name: V-281285
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '/org/gnome/settings-daemon/plugins/media-keys/logout' > /etc/dconf/db/local.d/locks/50-stig-V-281285
+          dconf update
+          fi
+
+    - name: V-281286
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/settings-daemon/plugins/media-keys]' 'logout=['\'''\'']' > /etc/dconf/db/local.d/50-stig-V-281286
+          dconf update
+          fi
+
+    - name: V-281287
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/login-screen]' 'disable-user-list=true' > /etc/dconf/db/local.d/50-stig-V-281287
+          dconf update
+          fi
+
+    - name: V-281291
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/desktop/media-handling]' 'automount-open=false' > /etc/dconf/db/local.d/50-stig-V-281291
+          dconf update
+          fi
+
+    - name: V-281292
+      commands:
+        - |
+          if rpm -q gdm >/dev/null 2>&1; then
+          mkdir -p /etc/dconf/db/local.d/locks /etc/dconf/profile
+          [ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+          printf '%s\n' '[org/gnome/desktop/media-handling]' 'autorun-never=true' > /etc/dconf/db/local.d/50-stig-V-281292
+          dconf update
+          fi

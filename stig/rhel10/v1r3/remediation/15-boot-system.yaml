@@ -1,0 +1,91 @@
+name: RHEL 10 STIG - Boot
+
+stages:
+  stig:
+    - name: V-281086
+      commands:
+        - |
+          test ! -e /boot/grub2/grub.cfg || chgrp root /boot/grub2/grub.cfg
+
+    - name: V-281087
+      commands:
+        - |
+          test ! -e /boot/grub2/grub.cfg || chown root /boot/grub2/grub.cfg
+
+    - name: V-281097
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --args=audit=1 || true
+          if [ -f /etc/default/grub ] && ! grep -q 'audit=1' /etc/default/grub; then sed -ri 's|^(GRUB_CMDLINE_LINUX=".*)"|\1 audit=1"|' /etc/default/grub; fi
+
+    - name: V-281102
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --args=audit_backlog_limit=8192 || true
+          if [ -f /etc/default/grub ] && ! grep -q 'audit_backlog_limit=' /etc/default/grub; then sed -ri 's|^(GRUB_CMDLINE_LINUX=".*)"|\1 audit_backlog_limit=8192"|' /etc/default/grub; fi
+
+    - name: V-281232
+      commands:
+        - |
+          if findmnt --fstab --mountpoint /boot >/dev/null 2>&1; then
+            awk -v m=/boot -v o=nodev 'BEGIN{OFS="\t"} $1 !~ /^#/ && $2==m && ","$4"," !~ ","o"," {$4=$4","o} {print}' /etc/fstab > /etc/fstab.stig && cat /etc/fstab.stig > /etc/fstab
+            rm -f /etc/fstab.stig
+            mount -o remount /boot 2>/dev/null || true
+          fi
+
+    - name: V-281233
+      commands:
+        - |
+          if findmnt --fstab --mountpoint /boot >/dev/null 2>&1; then
+            awk -v m=/boot -v o=nosuid 'BEGIN{OFS="\t"} $1 !~ /^#/ && $2==m && ","$4"," !~ ","o"," {$4=$4","o} {print}' /etc/fstab > /etc/fstab.stig && cat /etc/fstab.stig > /etc/fstab
+            rm -f /etc/fstab.stig
+            mount -o remount /boot 2>/dev/null || true
+          fi
+
+    - name: V-281234
+      commands:
+        - |
+          if findmnt --fstab --mountpoint /boot/efi >/dev/null 2>&1; then
+            awk -v m=/boot/efi -v o=nosuid 'BEGIN{OFS="\t"} $1 !~ /^#/ && $2==m && ","$4"," !~ ","o"," {$4=$4","o} {print}' /etc/fstab > /etc/fstab.stig && cat /etc/fstab.stig > /etc/fstab
+            rm -f /etc/fstab.stig
+            mount -o remount /boot/efi 2>/dev/null || true
+          fi
+
+    - name: V-281293
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --remove-args=noexec || true
+
+    - name: V-281300
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --remove-args=systemd.confirm_spawn || true
+
+    - name: V-281301
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --args=vsyscall=none || true
+          if [ -f /etc/default/grub ] && ! grep -q 'vsyscall=none' /etc/default/grub; then sed -ri 's|^(GRUB_CMDLINE_LINUX=".*)"|\1 vsyscall=none"|' /etc/default/grub; fi
+
+    - name: V-281302
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --args=page_poison=1 || true
+          if [ -f /etc/default/grub ] && ! grep -q 'page_poison=1' /etc/default/grub; then sed -ri 's|^(GRUB_CMDLINE_LINUX=".*)"|\1 page_poison=1"|' /etc/default/grub; fi
+
+    - name: V-281303
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --args=init_on_free=1 || true
+          if [ -f /etc/default/grub ] && ! grep -q 'init_on_free=1' /etc/default/grub; then sed -ri 's|^(GRUB_CMDLINE_LINUX=".*)"|\1 init_on_free=1"|' /etc/default/grub; fi
+
+    - name: V-281304
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --args=pti=on || true
+          if [ -f /etc/default/grub ] && ! grep -q 'pti=on' /etc/default/grub; then sed -ri 's|^(GRUB_CMDLINE_LINUX=".*)"|\1 pti=on"|' /etc/default/grub; fi
+
+    - name: V-281321
+      commands:
+        - |
+          command -v grubby >/dev/null 2>&1 && grubby --update-kernel=ALL --remove-args=noexec || true

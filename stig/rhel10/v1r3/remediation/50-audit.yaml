@@ -1,0 +1,489 @@
+name: RHEL 10 STIG - Audit
+
+stages:
+  stig:
+    - name: V-281098
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*local_events([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'local_events = yes' >> /etc/audit/auditd.conf
+
+    - name: V-281099
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*write_logs([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'write_logs = yes' >> /etc/audit/auditd.conf
+
+    - name: V-281101
+      commands:
+        - |
+          find /etc/audit/rules.d /etc/audit/audit.rules /etc/audit/auditd.conf -type f -exec chmod u-xs,g-wxs,o-rwxt {} +
+
+    - name: V-281103
+      commands:
+        - |
+          for f in /etc/audit/rules.d/*.rules; do [ ! -f "$f" ] || sed -ri 's/^[[:space:]]*-f[[:space:]]+[0-9]+/-f 2/' "$f"; done
+          printf -- '-f 2\n' > /etc/audit/rules.d/97-stig-failure-mode.rules
+          chmod 0600 /etc/audit/rules.d/97-stig-failure-mode.rules
+          command -v augenrules >/dev/null 2>&1 && augenrules >/dev/null 2>&1 || true
+
+    - name: V-281104
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*space_left([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'space_left = 25%' >> /etc/audit/auditd.conf
+
+    - name: V-281105
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*name_format([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'name_format = hostname' >> /etc/audit/auditd.conf
+
+    - name: V-281107
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*admin_space_left([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'admin_space_left = 5%' >> /etc/audit/auditd.conf
+
+    - name: V-281108
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*admin_space_left_action([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'admin_space_left_action = single' >> /etc/audit/auditd.conf
+
+    - name: V-281109
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*overflow_action([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'overflow_action = syslog' >> /etc/audit/auditd.conf
+
+    - name: V-281110
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*log_format([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'log_format = ENRICHED' >> /etc/audit/auditd.conf
+
+    - name: V-281111
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*freq([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'freq = 100' >> /etc/audit/auditd.conf
+
+    - name: V-281113
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*space_left_action([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'space_left_action = email' >> /etc/audit/auditd.conf
+
+    - name: V-281114
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/audit/auditd.conf)"; touch /etc/audit/auditd.conf
+          sed -ri '/^[[:space:]]*action_mail_acct([[:space:]=]|$)/Id' /etc/audit/auditd.conf
+          printf '%s\n' 'action_mail_acct = root' >> /etc/audit/auditd.conf
+
+    - name: V-281116
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281116.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv
+            -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv
+            -a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv
+            -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv
+
+    - name: V-281117
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281117.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod
+            -a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod
+            -a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod
+            -a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod
+
+    - name: V-281118
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281118.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount
+
+    - name: V-281119
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281119.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
+
+    - name: V-281120
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281120.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
+
+    - name: V-281121
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281121.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
+
+    - name: V-281122
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281122.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281123
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281123.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281124
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281124.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
+
+    - name: V-281125
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281125.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
+            -a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
+            -a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
+            -a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
+
+    - name: V-281126
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281126.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
+            -a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
+
+    - name: V-281127
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281127.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
+            -a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
+
+    - name: V-281128
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281128.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-chage
+
+    - name: V-281129
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281129.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+
+    - name: V-281130
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281130.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=unset -k privileged-crontab
+
+    - name: V-281131
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281131.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/usr/bin/gpasswd -F perm=x -k privileged-gpasswd
+            -a always,exit -F arch=b64 -F path=/usr/bin/gpasswd -F perm=x -k privileged-gpasswd
+
+    - name: V-281132
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281132.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -k modules
+
+    - name: V-281133
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281133.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+
+    - name: V-281134
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281134.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=unset -k privileged-pam_timestamp_check
+
+    - name: V-281135
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281135.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/usr/bin/passwd -F perm=x -k privileged-passwd
+            -a always,exit -F arch=b64 -F path=/usr/bin/passwd -F perm=x -k privileged-passwd
+
+    - name: V-281136
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281136.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281137
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281137.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281138
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281138.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh
+
+    - name: V-281139
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281139.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh
+
+    - name: V-281140
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281140.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=unset -k privileged-priv_change
+
+    - name: V-281141
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281141.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+
+    - name: V-281142
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281142.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd
+
+    - name: V-281143
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281143.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/unix_chkpwd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281144
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281144.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281145
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281145.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+
+    - name: V-281146
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281146.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k privileged-usermod
+
+    - name: V-281147
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281147.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=unset -k privileged-mount
+            -a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k privileged-mount
+
+    - name: V-281148
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281148.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/init -F perm=x -F auid>=1000 -F auid!=unset -k privileged-init
+
+    - name: V-281149
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281149.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/poweroff -F perm=x -F auid>=1000 -F auid!=unset -k privileged-poweroff
+
+    - name: V-281150
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281150.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/reboot -F perm=x -F auid>=1000 -F auid!=unset -k privileged-reboot
+
+    - name: V-281151
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281151.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/shutdown -F perm=x -F auid>=1000 -F auid!=unset -k privileged-shutdown
+
+    - name: V-281152
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281152.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S umount -F auid>=1000 -F auid!=unset -k privileged-umount
+
+    - name: V-281153
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281153.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=unset -k privileged-umount
+            -a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=unset -k privileged-umount
+
+    - name: V-281154
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281154.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=identity
+
+    - name: V-281155
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281155.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/sudoers.d -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/etc/sudoers.d -F perm=wa -F key=identity
+
+    - name: V-281156
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281156.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/group -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F key=identity
+
+    - name: V-281157
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281157.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/gshadow -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/etc/gshadow -F perm=wa -F key=identity
+
+    - name: V-281158
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281158.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -k identity
+            -a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -k identity
+
+    - name: V-281159
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281159.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/passwd -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -F key=identity
+
+    - name: V-281160
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281160.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/etc/shadow -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F key=identity
+
+    - name: V-281161
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281161.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/var/log/faillock -F perm=wa -F key=identity
+            -a always,exit -F arch=b64 -F path=/var/log/faillock -F perm=wa -F key=identity
+
+    - name: V-281162
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281162.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -F path=/var/log/lastlog -F perm=wa -F key=logins
+            -a always,exit -F arch=b64 -F path=/var/log/lastlog -F perm=wa -F key=logins
+
+    - name: V-281163
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281163.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S chmod,fchmod,fchmodat,fchmodat2 -F auid>=1000 -F auid!=unset -k perm_mod
+            -a always,exit -F arch=b64 -S chmod,fchmod,fchmodat,fchmodat2 -F auid>=1000 -F auid!=unset -k perm_mod
+
+    - name: V-281164
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281164.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod
+            -a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod
+
+    - name: V-281165
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-281165.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F arch=b32 -S rename,unlink,rmdir,renameat,renameat2,unlinkat -F auid>=1000 -F auid!=unset -k delete
+            -a always,exit -F arch=b64 -S rename,unlink,rmdir,renameat,renameat2,unlinkat -F auid>=1000 -F auid!=unset -k delete
+
+    - name: V-281364
+      commands:
+        - |
+          for p in /etc/audit/auditd.conf; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-rwxt "$p"; done
+
+    - name: V-281365
+      commands:
+        - |
+          printf -- '-e 2\n' > /etc/audit/rules.d/99-stig-immutable.rules
+          chmod 0600 /etc/audit/rules.d/99-stig-immutable.rules
+          command -v augenrules >/dev/null 2>&1 && augenrules >/dev/null 2>&1 || true
+
+    - name: V-288828
+      files:
+        - path: /etc/audit/rules.d/60-stig-V-288828.rules
+          permissions: 0600
+          content: |
+            -a always,exit -F path=/usr/sbin/useradd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-useradd

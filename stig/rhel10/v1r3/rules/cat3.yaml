@@ -1,0 +1,67 @@
+schema_version: 1
+rules:
+  V-280936:
+    title: RHEL 10 must use a separate file system for the system audit data path.
+    rule_id: SV-280936r1184726
+    severity: low
+    status: automated
+    remediation:
+      file: ""
+      step: ""
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-280936
+  V-280995:
+    title: RHEL 10 must have the "audispd-plugins" package installed.
+    rule_id: SV-280995r1195383
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-280995
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: command
+      test: V-280995
+  V-281106:
+    title: RHEL 10 must allocate audit record storage capacity to store at least one week's worth of audit records.
+    rule_id: SV-281106r1166270
+    severity: low
+    status: manual
+    remediation:
+      file: ""
+      step: ""
+    validation:
+      type: ""
+      file: ""
+      resource: ""
+      test: ""
+  V-281203:
+    title: RHEL 10 must limit the number of concurrent sessions to 10 for all accounts and/or account types.
+    rule_id: SV-281203r1166561
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-281203
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-281203
+  V-281292:
+    title: RHEL 10 must disable the graphical user interface autorunner unless required.
+    rule_id: SV-281292r1166828
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-281292
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-281292

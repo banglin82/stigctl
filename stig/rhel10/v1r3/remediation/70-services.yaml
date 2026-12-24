@@ -1,0 +1,102 @@
+name: RHEL 10 STIG - Services
+
+stages:
+  stig:
+    - name: V-280094
+      commands:
+        - |
+          systemctl mask --now debug-shell.service 2>/dev/null || systemctl mask debug-shell.service 2>/dev/null || ln -sfn /dev/null /etc/systemd/system/debug-shell.service
+
+    - name: V-280956
+      commands:
+        - |
+          if rpm -q firewalld >/dev/null 2>&1; then
+          systemctl enable firewalld
+          systemctl start firewalld 2>/dev/null || true
+          fi
+
+    - name: V-280959
+      commands:
+        - |
+          if rpm -q chrony >/dev/null 2>&1; then
+          systemctl enable chronyd
+          systemctl start chronyd 2>/dev/null || true
+          fi
+
+    - name: V-280963
+      commands:
+        - |
+          if rpm -q usbguard >/dev/null 2>&1; then
+          systemctl enable usbguard
+          systemctl start usbguard 2>/dev/null || true
+          fi
+
+    - name: V-280970
+      commands:
+        - |
+          if rpm -q fapolicyd >/dev/null 2>&1; then
+          systemctl enable fapolicyd
+          systemctl start fapolicyd 2>/dev/null || true
+          fi
+
+    - name: V-280973
+      commands:
+        - |
+          if rpm -q pcsc-lite >/dev/null 2>&1; then
+          systemctl enable pcscd.socket
+          systemctl start pcscd.socket 2>/dev/null || true
+          fi
+
+    - name: V-280984
+      commands:
+        - |
+          if rpm -q rsyslog >/dev/null 2>&1; then
+          systemctl enable rsyslog
+          systemctl start rsyslog 2>/dev/null || true
+          fi
+
+    - name: V-280994
+      commands:
+        - |
+          if rpm -q audit >/dev/null 2>&1; then
+          systemctl enable auditd
+          systemctl start auditd 2>/dev/null || true
+          fi
+
+    - name: V-281002
+      commands:
+        - |
+          if rpm -q openssh-server >/dev/null 2>&1; then
+          systemctl enable sshd
+          systemctl start sshd 2>/dev/null || true
+          fi
+
+    - name: V-281096
+      commands:
+        - |
+          if rpm -q systemd >/dev/null 2>&1; then
+          systemctl enable systemd-journald
+          systemctl start systemd-journald 2>/dev/null || true
+          fi
+
+    - name: V-281299
+      commands:
+        - |
+          systemctl mask --now ctrl-alt-del.target 2>/dev/null || systemctl mask ctrl-alt-del.target 2>/dev/null || ln -sfn /dev/null /etc/systemd/system/ctrl-alt-del.target
+
+    - name: V-281320
+      commands:
+        - |
+          systemctl mask --now systemd-coredump.socket 2>/dev/null || systemctl mask systemd-coredump.socket 2>/dev/null || ln -sfn /dev/null /etc/systemd/system/systemd-coredump.socket
+
+    - name: V-281322
+      commands:
+        - |
+          systemctl mask --now kdump.service 2>/dev/null || systemctl mask kdump.service 2>/dev/null || ln -sfn /dev/null /etc/systemd/system/kdump.service
+
+    - name: V-281323
+      commands:
+        - |
+          if rpm -q autofs >/dev/null 2>&1; then
+          systemctl mask --now autofs.service 2>/dev/null || systemctl mask autofs.service
+          fi

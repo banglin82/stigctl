@@ -31,5 +31,6 @@ type Rule struct {
 
 type Document struct {
 	SchemaVersion int             `yaml:"schema_version"`
-	Rules         map[string]Rule `yaml:"rules"`
+	Include       []string        `yaml:"include,omitempty"`
+	Rules         map[string]Rule `yaml:"rules,omitempty"`
 }

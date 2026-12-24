@@ -1,0 +1,401 @@
+command:
+  V-280943:
+    title: "RHEL 10 must not have the \"nfs-utils\" package installed."
+    meta: { stig_id: V-280943 }
+    exec: |
+      if val="$(rpm -q nfs-utils 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=nfs-utils_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280943") }}
+
+  V-280944:
+    title: "RHEL 10 must not have the \"telnet-server\" package installed."
+    meta: { stig_id: V-280944 }
+    exec: |
+      if val="$(rpm -q telnet-server 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=telnet-server_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280944") }}
+
+  V-280945:
+    title: "RHEL 10 must not have the \"gssproxy\" package installed."
+    meta: { stig_id: V-280945 }
+    exec: |
+      if val="$(rpm -q gssproxy 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=gssproxy_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280945") }}
+
+  V-280946:
+    title: "RHEL 10 must not have the tuned package installed."
+    meta: { stig_id: V-280946 }
+    exec: |
+      if val="$(rpm -q tuned 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=tuned_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280946") }}
+
+  V-280948:
+    title: "RHEL 10 must not have the unbound package installed."
+    meta: { stig_id: V-280948 }
+    exec: |
+      if val="$(rpm -q unbound 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=unbound_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280948") }}
+
+  V-280949:
+    title: "RHEL 10 must not have the \"tftp\" package installed."
+    meta: { stig_id: V-280949 }
+    exec: |
+      if val="$(rpm -q tftp 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=tftp_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280949") }}
+
+  V-280950:
+    title: "RHEL 10 must not have the \"gdm\" package installed."
+    meta: { stig_id: V-280950 }
+    exec: |
+      if val="$(rpm -q gdm 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=gdm_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280950") }}
+
+  V-280951:
+    title: "RHEL 10 must not have a File Transfer Protocol (FTP) server package installed."
+    meta: { stig_id: V-280951 }
+    exec: |
+      if val="$(rpm -q vsftpd 2>/dev/null)"; then echo "evidence=installed=$val"; exit 1; fi
+      echo "evidence=vsftpd_installed=false"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280951") }}
+
+  V-280952:
+    title: "RHEL 10 must have the \"subscription-manager\" package installed."
+    meta: { stig_id: V-280952 }
+    exec: |
+      val="$(rpm -q subscription-manager 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280952") }}
+
+  V-280953:
+    title: "RHEL 10 must have the \"nss-tools\" package installed."
+    meta: { stig_id: V-280953 }
+    exec: |
+      val="$(rpm -q nss-tools 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280953") }}
+
+  V-280954:
+    title: "RHEL 10 must have the \"s-nail\" package installed."
+    meta: { stig_id: V-280954 }
+    exec: |
+      val="$(rpm -q s-nail 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280954") }}
+
+  V-280955:
+    title: "RHEL 10 must have the \"firewalld\" package installed."
+    meta: { stig_id: V-280955 }
+    exec: |
+      val="$(rpm -q firewalld 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280955") }}
+
+  V-280958:
+    title: "RHEL 10 must have the \"chrony\" package installed."
+    meta: { stig_id: V-280958 }
+    exec: |
+      val="$(rpm -q chrony 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280958") }}
+
+  V-280962:
+    title: "RHEL 10 must have the USBGuard package installed."
+    meta: { stig_id: V-280962 }
+    exec: |
+      val="$(rpm -q usbguard 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280962") }}
+
+  V-280966:
+    title: "RHEL 10 must have the \"policycoreutils\" package installed."
+    meta: { stig_id: V-280966 }
+    exec: |
+      val="$(rpm -q policycoreutils 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280966") }}
+
+  V-280967:
+    title: "RHEL 10 must have the \"policycoreutils-python-utils\" package installed."
+    meta: { stig_id: V-280967 }
+    exec: |
+      val="$(rpm -q policycoreutils-python-utils 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280967") }}
+
+  V-280968:
+    title: "RHEL 10 must have the \"sudo\" package installed."
+    meta: { stig_id: V-280968 }
+    exec: |
+      val="$(rpm -q sudo 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280968") }}
+
+  V-280969:
+    title: "RHEL 10 must have the \"fapolicy\" module installed."
+    meta: { stig_id: V-280969 }
+    exec: |
+      val="$(rpm -q fapolicyd 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280969") }}
+
+  V-280972:
+    title: "RHEL 10 must have the \"pcsc-lite\" package installed."
+    meta: { stig_id: V-280972 }
+    exec: |
+      val="$(rpm -q pcsc-lite 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280972") }}
+
+  V-280974:
+    title: "RHEL 10 must have the \"pcsc-lite-ccid\" package installed."
+    meta: { stig_id: V-280974 }
+    exec: |
+      val="$(rpm -q pcsc-lite-ccid 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280974") }}
+
+  V-280975:
+    title: "RHEL 10 must have the \"opensc\" package installed."
+    meta: { stig_id: V-280975 }
+    exec: |
+      val="$(rpm -q opensc 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280975") }}
+
+  V-280977:
+    title: "RHEL 10 must have the Advanced Intrusion Detection Environment (AIDE) package installed."
+    meta: { stig_id: V-280977 }
+    exec: |
+      pkg="$(rpm -q aide 2>/dev/null)"
+      db="$(ls /var/lib/aide/aide.db.gz 2>/dev/null)"
+      echo "evidence=package=${pkg:-<none>} database=${db:-<missing>}"
+      [ -n "$pkg" ] && [ -n "$db" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280977") }}
+
+  V-280983:
+    title: "RHEL 10 must have the \"rsyslog\" package installed."
+    meta: { stig_id: V-280983 }
+    exec: |
+      val="$(rpm -q rsyslog 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280983") }}
+
+  V-280992:
+    title: "RHEL 10 must have the packages required for encrypting off-loaded audit logs installed."
+    meta: { stig_id: V-280992 }
+    exec: |
+      val="$(rpm -q rsyslog-gnutls 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280992") }}
+
+  V-280993:
+    title: "RHEL 10 must have the \"audit\" package installed."
+    meta: { stig_id: V-280993 }
+    exec: |
+      val="$(rpm -q audit 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280993") }}
+
+  V-280995:
+    title: "RHEL 10 must have the \"audispd-plugins\" package installed."
+    meta: { stig_id: V-280995 }
+    exec: |
+      val="$(rpm -q audispd-plugins 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280995") }}
+
+  V-280996:
+    title: "RHEL 10 must have the \"libreswan\" package installed."
+    meta: { stig_id: V-280996 }
+    exec: |
+      val="$(rpm -q libreswan 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280996") }}
+
+  V-280997:
+    title: "RHEL 10 must notify designated personnel if baseline configurations are changed in an unauthorized manner."
+    meta: { stig_id: V-280997 }
+    exec: |
+      val="$(rpm -q postfix 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280997") }}
+
+  V-281000:
+    title: "RHEL 10 must have the \"cronie\" package installed."
+    meta: { stig_id: V-281000 }
+    exec: |
+      val="$(rpm -q cronie 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281000") }}
+
+  V-281001:
+    title: "RHEL 10 must have a Secure Shell (SSH) server installed for all networked systems."
+    meta: { stig_id: V-281001 }
+    exec: |
+      val="$(rpm -q openssh-server 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281001") }}
+
+  V-281003:
+    title: "RHEL 10 must have the \"openssh-clients\" package installed."
+    meta: { stig_id: V-281003 }
+    exec: |
+      val="$(rpm -q openssh-clients 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281003") }}
+
+  V-281005:
+    title: "RHEL 10 must have the \"pkcs11-provider\" package installed."
+    meta: { stig_id: V-281005 }
+    exec: |
+      val="$(rpm -q pkcs11-provider 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281005") }}
+
+  V-281006:
+    title: "RHEL 10 must have the \"gnutls-utils\" package installed."
+    meta: { stig_id: V-281006 }
+    exec: |
+      val="$(rpm -q gnutls-utils 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281006") }}
+
+  V-281007:
+    title: "RHEL 10 must have the \"crypto-policies\" package installed."
+    meta: { stig_id: V-281007 }
+    exec: |
+      val="$(rpm -q crypto-policies 2>&1)"; rc=$?
+      echo "evidence=$val"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281007") }}

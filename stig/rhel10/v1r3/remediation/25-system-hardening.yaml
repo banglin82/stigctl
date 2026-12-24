@@ -1,0 +1,131 @@
+name: RHEL 10 STIG - System hardening
+
+stages:
+  stig:
+    - name: V-280964
+      commands:
+        - |
+          if rpm -q usbguard >/dev/null 2>&1; then
+          usbguard generate-policy --no-hash > /etc/usbguard/rules.conf || true
+          chmod 0600 /etc/usbguard/rules.conf
+          fi
+
+    - name: V-280965
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/usbguard/usbguard-daemon.conf)"; touch /etc/usbguard/usbguard-daemon.conf
+          sed -ri '/^[[:space:]]*AuditBackend([[:space:]=]|$)/Id' /etc/usbguard/usbguard-daemon.conf
+          printf '%s\n' 'AuditBackend=LinuxAudit' >> /etc/usbguard/usbguard-daemon.conf
+
+    - name: V-280971
+      commands:
+        - |
+          if rpm -q fapolicyd >/dev/null 2>&1; then
+          sed -ri '/^[[:space:]]*permissive[[:space:]]*=/d' /etc/fapolicyd/fapolicyd.conf
+          printf 'permissive = 0\n' >> /etc/fapolicyd/fapolicyd.conf
+          mkdir -p /etc/fapolicyd/rules.d
+          cat /etc/fapolicyd/rules.d/*.rules 2>/dev/null | grep -Ev '^[[:space:]]*(#|%|$)' | tail -n1 | grep -Eq '^deny(_audit|_log)?[[:space:]]+perm=(any|execute)[[:space:]]+all' || printf 'deny perm=any all : all\n' > /etc/fapolicyd/rules.d/99-stig-deny-all.rules
+          systemctl try-restart fapolicyd 2>/dev/null || true
+          fi
+
+    - name: V-280976
+      commands:
+        - |
+          if rpm -q opensc >/dev/null 2>&1; then
+          opensc-tool --set-conf-entry app:default:card_drivers:cac
+          fi
+
+    - name: V-280978
+      commands:
+        - |
+          if rpm -q aide >/dev/null 2>&1; then
+          for t in auditctl auditd ausearch aureport augenrules; do
+            sed -ri "\|^/usr/sbin/$t[[:space:]]|d" /etc/aide.conf
+            printf '/usr/sbin/%s p+i+n+u+g+s+b+acl+xattrs+sha512\n' "$t" >> /etc/aide.conf
+          done
+          fi
+
+    - name: V-280979
+      commands:
+        - |
+          if rpm -q aide >/dev/null 2>&1; then
+          sed -ri '/^[^#]/ { s/\b(md5|sha1|rmd160|whirlpool|tiger)\b\+?//g; s/\+([[:space:]]|$)/\1/; s/=[[:space:]]*$/= sha512/ }' /etc/aide.conf
+          fi
+
+    - name: V-280980
+      commands:
+        - |
+          if rpm -q aide >/dev/null 2>&1; then
+          cat > /etc/cron.daily/aide <<'EOF'
+          #!/bin/bash
+          /usr/sbin/aide --check | /bin/mail -s "$HOSTNAME - Daily aide integrity check run" root
+          EOF
+          chmod 0755 /etc/cron.daily/aide
+          fi
+
+    - name: V-280981
+      commands:
+        - |
+          if rpm -q aide >/dev/null 2>&1; then
+          sed -ri '/^[A-Za-z_0-9]+[[:space:]]*=.*sha512/ { /acl/! s/[[:space:]]*$/+acl/ }' /etc/aide.conf
+          fi
+
+    - name: V-280982
+      commands:
+        - |
+          if rpm -q aide >/dev/null 2>&1; then
+          sed -ri '/^[A-Za-z_0-9]+[[:space:]]*=.*sha512/ { /xattrs/! s/[[:space:]]*$/+xattrs/ }' /etc/aide.conf
+          fi
+
+    - name: V-280999
+      commands:
+        - |
+          if rpm -q postfix >/dev/null 2>&1; then
+          postconf -e 'smtpd_client_restrictions = permit_mynetworks,reject'
+          fi
+
+    - name: V-281227
+      commands:
+        - |
+          cat > /etc/issue <<'EOF'
+          You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+          By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+          -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+          -At any time, the USG may inspect and seize data stored on this IS.
+
+          -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+          -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+          -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+          EOF
+          chmod 0644 /etc/issue
+
+    - name: V-281249
+      commands:
+        - |
+          test ! -f /etc/selinux/config || sed -ri 's/^[[:space:]]*SELINUXTYPE[[:space:]]*=.*/SELINUXTYPE=targeted/' /etc/selinux/config
+
+    - name: V-281251
+      commands:
+        - |
+          test ! -f /etc/selinux/config || sed -ri 's/^[[:space:]]*SELINUX[[:space:]]*=.*/SELINUX=enforcing/' /etc/selinux/config
+          setenforce 1 2>/dev/null || true
+
+    - name: V-281252
+      commands:
+        - |
+          install -d -m 0755 /var/log/faillock
+          command -v semanage >/dev/null 2>&1 && semanage fcontext -a -t faillog_t '/var/log/faillock(/.*)?' 2>/dev/null || true
+          command -v restorecon >/dev/null 2>&1 && restorecon -RF /var/log/faillock 2>/dev/null || true
+
+    - name: V-281270
+      commands:
+        - |
+          touch /etc/aliases
+          sed -ri '/^postmaster:/d' /etc/aliases
+          printf 'postmaster:     root\n' >> /etc/aliases
+          command -v newaliases >/dev/null 2>&1 && newaliases || true

@@ -1,0 +1,5 @@
+schema_version: 1
+include:
+  - rules/cat1.yaml
+  - rules/cat2.yaml
+  - rules/cat3.yaml

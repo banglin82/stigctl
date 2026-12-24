@@ -1,0 +1,21 @@
+schema_version: 1
+
+profile:
+  id: rhel10-stig
+  name: Red Hat Enterprise Linux 10 STIG
+
+os:
+  family: rhel
+  major_version: 10
+
+baseline:
+  authority: DISA
+  version: 1
+  release: 3
+  identifier: RHEL_10_STIG
+  display_name: "Red Hat Enterprise Linux 10 STIG - Ver 1, Rel 3"
+
+implementation:
+  revision: 1
+
+status: development

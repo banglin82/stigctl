@@ -1,0 +1,228 @@
+command:
+  V-281115:
+    title: "RHEL 10 must log Secure Shell (SSH) connection attempts and failures to the server."
+    meta: { stig_id: V-281115 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=loglevel '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=loglevel=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'verbose' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281115") }}
+
+  V-281216:
+    title: "RHEL 10 must enable the Pluggable Authentication Module (PAM) interface for SSHD."
+    meta: { stig_id: V-281216 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=usepam '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=usepam=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281216") }}
+
+  V-281224:
+    title: "RHEL 10 must display the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a Secure Shell (SSH) login."
+    meta: { stig_id: V-281224 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=banner '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=banner=${val:-<unset>}"
+      [ -n "$val" ] && [ "$val" != none ] && grep -Fq 'that is provided for USG-authorized use only.' "$val" && grep -Fq 'At any time, the USG may inspect and seize data stored on this IS.' "$val" && grep -Fq 'See User Agreement for details.' "$val"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281224") }}
+
+  V-281254:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon does not allow Generic Security Service Application Program Interface (GSSAPI) authentication."
+    meta: { stig_id: V-281254 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=gssapiauthentication '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=gssapiauthentication=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281254") }}
+
+  V-281255:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon does not allow Kerberos authentication."
+    meta: { stig_id: V-281255 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=kerberosauthentication '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=kerberosauthentication=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281255") }}
+
+  V-281256:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon does not allow rhosts authentication."
+    meta: { stig_id: V-281256 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=ignorerhosts '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=ignorerhosts=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281256") }}
+
+  V-281257:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon does not allow known hosts authentication."
+    meta: { stig_id: V-281257 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=ignoreuserknownhosts '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=ignoreuserknownhosts=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281257") }}
+
+  V-281258:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon disables remote X connections for interactive users."
+    meta: { stig_id: V-281258 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=x11forwarding '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=x11forwarding=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281258") }}
+
+  V-281259:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon performs strict mode checking of home directory configuration files."
+    meta: { stig_id: V-281259 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=strictmodes '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=strictmodes=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281259") }}
+
+  V-281260:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon displays the date and time of the last successful account login upon an SSH login."
+    meta: { stig_id: V-281260 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=printlastlog '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=printlastlog=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281260") }}
+
+  V-281261:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) daemon prevents remote hosts from connecting to the proxy display."
+    meta: { stig_id: V-281261 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=x11uselocalhost '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=x11uselocalhost=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281261") }}
+
+  V-281263:
+    title: "RHEL 10 must be configured so that SSHD accepts public key authentication."
+    meta: { stig_id: V-281263 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=pubkeyauthentication '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=pubkeyauthentication=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281263") }}
+
+  V-281264:
+    title: "RHEL 10 must be configured so that SSHD does not allow blank passwords."
+    meta: { stig_id: V-281264 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=permitemptypasswords '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=permitemptypasswords=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281264") }}
+
+  V-281265:
+    title: "RHEL 10 must not permit direct logins to the root account using remote access via Secure Shell (SSH)."
+    meta: { stig_id: V-281265 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=permitrootlogin '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=permitrootlogin=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281265") }}
+
+  V-281266:
+    title: "RHEL 10 must not allow a noncertificate trusted host Secure Shell (SSH) login to the system."
+    meta: { stig_id: V-281266 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=hostbasedauthentication '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=hostbasedauthentication=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281266") }}
+
+  V-281267:
+    title: "RHEL 10 must not allow users to override Secure Shell (SSH) environment variables."
+    meta: { stig_id: V-281267 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=permituserenvironment '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=permituserenvironment=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'no' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281267") }}
+
+  V-281268:
+    title: "RHEL 10 must force a frequent session key renegotiation for Secure Shell (SSH) connections to the server."
+    meta: { stig_id: V-281268 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=rekeylimit '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=rekeylimit=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = '1073741824 3600' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281268") }}
+
+  V-281269:
+    title: "RHEL 10 must be configured so that all network connections associated with Secure Shell (SSH) traffic terminate after becoming unresponsive."
+    meta: { stig_id: V-281269 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=clientalivecountmax '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=clientalivecountmax=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281269") }}
+
+  V-281296:
+    title: "RHEL 10 must be configured with a timeout interval for the Secure Shell (SSH) daemon."
+    meta: { stig_id: V-281296 }
+    exec: |
+      val="$(/usr/sbin/sshd -T 2>/dev/null | awk -v k=clientaliveinterval '$1==k {$1=""; sub(/^ /, ""); print; exit}')"
+      echo "evidence=clientaliveinterval=${val:-<unset>}"
+      [ -n "$val" ] && [ "$val" -ge 1 ] && [ "$val" -le 600 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281296") }}

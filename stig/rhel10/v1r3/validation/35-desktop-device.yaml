@@ -1,0 +1,251 @@
+command:
+  V-281225:
+    title: "RHEL 10 must display the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a graphical user login."
+    meta: { stig_id: V-281225 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(cat /etc/dconf/db/*.d/* 2>/dev/null | grep '^banner-message-text=' | tail -n1)"
+      echo "evidence=banner_text=${val:+present}"
+      printf '%s' "$val" | grep -Fq 'that is provided for USG-authorized use only.'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281225") }}
+
+  V-281226:
+    title: "RHEL 10 must prevent a user from overriding the banner-message-enable setting for the graphical user interface."
+    meta: { stig_id: V-281226 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/login-screen/banner-message-enable' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=banner-message-enable_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281226") }}
+
+  V-281273:
+    title: "RHEL 10 must prevent a user from overriding the disabling of the graphical user interface automount function."
+    meta: { stig_id: V-281273 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/desktop/media-handling/automount-open' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=automount-open_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281273") }}
+
+  V-281274:
+    title: "RHEL 10 must prevent a user from overriding the disabling of the graphical user interface autorun function."
+    meta: { stig_id: V-281274 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/desktop/media-handling/autorun-never' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=autorun-never_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281274") }}
+
+  V-281275:
+    title: "RHEL 10 must not allow unattended or automatic login via the graphical user interface."
+    meta: { stig_id: V-281275 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -iE '^[[:space:]]*(AutomaticLoginEnable|TimedLoginEnable)[[:space:]]*=' /etc/gdm/custom.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=automatic_login_lines=${val:-<none>}"
+      grep -Eiq '^[[:space:]]*AutomaticLoginEnable[[:space:]]*=[[:space:]]*false[[:space:]]*$' /etc/gdm/custom.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281275") }}
+
+  V-281276:
+    title: "RHEL 10 must prevent a user from overriding the disabling of the graphical user smart card removal action."
+    meta: { stig_id: V-281276 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/settings-daemon/peripherals/smartcard/removal-action' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=removal-action_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281276") }}
+
+  V-281277:
+    title: "RHEL 10 must prevent a user from overriding the screensaver lock-enabled setting for the graphical user interface."
+    meta: { stig_id: V-281277 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/desktop/screensaver/lock-enabled' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=lock-enabled_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281277") }}
+
+  V-281278:
+    title: "RHEL 10 must automatically lock graphical user sessions after 10 minutes of inactivity."
+    meta: { stig_id: V-281278 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(awk -v s='[org/gnome/desktop/session]' -F= '/^\[/ {sec=$0} sec==s && $1 ~ "^idle-delay[[:space:]]*$" {sub(/^[^=]*=[[:space:]]*/, ""); v=$0} END {print v}' /etc/dconf/db/*.d/* 2>/dev/null)"
+      echo "evidence=idle-delay=${val:-<unset>}"
+      printf '%s' "$val" | grep -Eq '^uint32 ([1-9]|[1-9][0-9]|[1-5][0-9][0-9]|600)$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281278") }}
+
+  V-281279:
+    title: "RHEL 10 must prevent a user from overriding the session idle-delay setting for the graphical user interface."
+    meta: { stig_id: V-281279 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/desktop/session/idle-delay' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=idle-delay_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281279") }}
+
+  V-281280:
+    title: "RHEL 10 must initiate a session lock for graphical user interfaces when the screensaver is activated."
+    meta: { stig_id: V-281280 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(awk -v s='[org/gnome/desktop/screensaver]' -F= '/^\[/ {sec=$0} sec==s && $1 ~ "^lock-delay[[:space:]]*$" {sub(/^[^=]*=[[:space:]]*/, ""); v=$0} END {print v}' /etc/dconf/db/*.d/* 2>/dev/null)"
+      echo "evidence=lock-delay=${val:-<unset>}"
+      printf '%s' "$val" | grep -Eq '^uint32 [0-5]$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281280") }}
+
+  V-281281:
+    title: "RHEL 10 must prevent a user from overriding the session lock-delay setting for the graphical user interface."
+    meta: { stig_id: V-281281 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/desktop/screensaver/lock-delay' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=lock-delay_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281281") }}
+
+  V-281282:
+    title: "RHEL 10 must conceal, via the session lock, information previously visible on the display with a publicly viewable image."
+    meta: { stig_id: V-281282 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/desktop/screensaver/picture-uri' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=picture-uri_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281282") }}
+
+  V-281283:
+    title: "RHEL 10 must ensure effective dconf policy matches the policy keyfiles."
+    meta: { stig_id: V-281283 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      bad=""
+      for db in /etc/dconf/db/*.d; do
+        out="${db%.d}"
+        [ -f "$out" ] && [ -z "$(find "$db" -type f -newer "$out")" ] || bad="$bad$out "
+      done
+      echo "evidence=stale_dconf_databases=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281283") }}
+
+  V-281284:
+    title: "RHEL 10 must prevent a user from overriding the disable-restart-buttons setting for the graphical user interface."
+    meta: { stig_id: V-281284 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/login-screen/disable-restart-buttons' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=disable-restart-buttons_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281284") }}
+
+  V-281285:
+    title: "RHEL 10 must prevent a user from overriding the Ctrl-Alt-Del sequence settings for the graphical user interface."
+    meta: { stig_id: V-281285 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(grep -RhsFx '/org/gnome/settings-daemon/plugins/media-keys/logout' /etc/dconf/db/*.d/locks | head -n1)"
+      echo "evidence=logout_lock=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281285") }}
+
+  V-281286:
+    title: "RHEL 10 must disable the ability of a user to accidentally press Ctrl-Alt-Del and cause a system to shut down or reboot."
+    meta: { stig_id: V-281286 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(awk -v s='[org/gnome/settings-daemon/plugins/media-keys]' -F= '/^\[/ {sec=$0} sec==s && $1 ~ "^logout[[:space:]]*$" {sub(/^[^=]*=[[:space:]]*/, ""); v=$0} END {print v}' /etc/dconf/db/*.d/* 2>/dev/null)"
+      echo "evidence=logout=${val:-<unset>}"
+      printf '%s' "$val" | grep -Eq '^(@as \[\]|\['\'''\''\]|\[\])$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281286") }}
+
+  V-281287:
+    title: "RHEL 10 must disable the user list at login for graphical user interfaces."
+    meta: { stig_id: V-281287 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(awk -v s='[org/gnome/login-screen]' -F= '/^\[/ {sec=$0} sec==s && $1 ~ "^disable-user-list[[:space:]]*$" {sub(/^[^=]*=[[:space:]]*/, ""); v=$0} END {print v}' /etc/dconf/db/*.d/* 2>/dev/null)"
+      echo "evidence=disable-user-list=${val:-<unset>}"
+      printf '%s' "$val" | grep -Eq '^true$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281287") }}
+
+  V-281291:
+    title: "RHEL 10 must disable the graphical user interface automounter unless required."
+    meta: { stig_id: V-281291 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(awk -v s='[org/gnome/desktop/media-handling]' -F= '/^\[/ {sec=$0} sec==s && $1 ~ "^automount-open[[:space:]]*$" {sub(/^[^=]*=[[:space:]]*/, ""); v=$0} END {print v}' /etc/dconf/db/*.d/* 2>/dev/null)"
+      echo "evidence=automount-open=${val:-<unset>}"
+      printf '%s' "$val" | grep -Eq '^false$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281291") }}
+
+  V-281292:
+    title: "RHEL 10 must disable the graphical user interface autorunner unless required."
+    meta: { stig_id: V-281292 }
+    exec: |
+      if ! rpm -q gdm >/dev/null 2>&1; then echo "evidence=gdm_installed=false"; exit 0; fi
+      val="$(awk -v s='[org/gnome/desktop/media-handling]' -F= '/^\[/ {sec=$0} sec==s && $1 ~ "^autorun-never[[:space:]]*$" {sub(/^[^=]*=[[:space:]]*/, ""); v=$0} END {print v}' /etc/dconf/db/*.d/* 2>/dev/null)"
+      echo "evidence=autorun-never=${val:-<unset>}"
+      printf '%s' "$val" | grep -Eq '^true$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281292") }}

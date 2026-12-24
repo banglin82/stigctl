@@ -1,0 +1,204 @@
+command:
+  V-280964:
+    title: "RHEL 10 must block unauthorized peripherals before establishing a connection."
+    meta: { stig_id: V-280964 }
+    exec: |
+      n="$(grep -sE '^(allow|block|reject)[[:space:]]' /etc/usbguard/rules.conf /etc/usbguard/rules.d/*.conf | wc -l)"
+      echo "evidence=usbguard_policy_rules=$n"
+      [ "$n" -gt 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280964") }}
+
+  V-280965:
+    title: "RHEL 10 must enable audit logging for the USBGuard daemon."
+    meta: { stig_id: V-280965 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*AuditBackend([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/usbguard/usbguard-daemon.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=AuditBackend=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'linuxaudit' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280965") }}
+
+  V-280971:
+    title: "RHEL 10 must be configured to employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs."
+    meta: { stig_id: V-280971 }
+    exec: |
+      perm="$(sed -nE 's/^[[:space:]]*permissive[[:space:]]*=[[:space:]]*//p' /etc/fapolicyd/fapolicyd.conf 2>/dev/null | tail -n1)"
+      last="$(cat /etc/fapolicyd/rules.d/*.rules 2>/dev/null | grep -Ev '^[[:space:]]*(#|%|$)' | tail -n1)"
+      echo "evidence=permissive=${perm:-<unset>} last_rule=${last:-<none>}"
+      [ "$perm" = 0 ] && printf '%s' "$last" | grep -Eq '^deny(_audit|_log)?[[:space:]]+perm=(any|execute)[[:space:]]+all[[:space:]]*:'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280971") }}
+
+  V-280976:
+    title: "RHEL 10 must use the common access card (CAC) smart card driver."
+    meta: { stig_id: V-280976 }
+    exec: |
+      val="$(opensc-tool --get-conf-entry app:default:card_drivers 2>/dev/null)"
+      echo "evidence=card_drivers=${val:-<unset>}"
+      [ "$val" = cac ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280976") }}
+
+  V-280978:
+    title: "RHEL 10 must use cryptographic mechanisms to protect the integrity of audit tools."
+    meta: { stig_id: V-280978 }
+    exec: |
+      bad=""
+      for t in auditctl auditd ausearch aureport augenrules; do
+        grep -sEq "^/usr/sbin/$t[[:space:]]+p\+i\+n\+u\+g\+s\+b\+acl\+xattrs\+sha512" /etc/aide.conf || bad="$bad$t "
+      done
+      echo "evidence=audit_tools_without_aide_rule=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280978") }}
+
+  V-280979:
+    title: "RHEL 10 must use a file integrity tool that is configured to use FIPS 140-3-approved cryptographic hashes for validating file contents and directories."
+    meta: { stig_id: V-280979 }
+    exec: |
+      legacy="$(grep -sE '^[^#]*(md5|sha1|rmd160|whirlpool|tiger)([^0-9]|$)' /etc/aide.conf | head -n3 | tr '\n' ';')"
+      strong="$(grep -sEc '^[^#]*sha512' /etc/aide.conf)"
+      echo "evidence=sha512_lines=${strong:-0} legacy_hash_lines=${legacy:-none}"
+      [ "${strong:-0}" -gt 0 ] && [ -z "$legacy" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280979") }}
+
+  V-280980:
+    title: "RHEL 10 must routinely check the baseline configuration for unauthorized changes and notify the system administrator when anomalies in the operation of any security functions are discovered."
+    meta: { stig_id: V-280980 }
+    exec: |
+      val="$(grep -sE '^[^#]*aide[[:space:]].*--check' /etc/crontab /etc/cron.d/* /etc/cron.daily/* /etc/cron.weekly/* /var/spool/cron/root | head -n3 | tr '\n' ';')"
+      echo "evidence=scheduled_aide_checks=${val:-<none>}"
+      printf '%s' "$val" | grep -Eq 'mail'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280980") }}
+
+  V-280981:
+    title: "RHEL 10 must be configured so that the file integrity tool verifies Access Control Lists (ACLs)."
+    meta: { stig_id: V-280981 }
+    exec: |
+      groups="$(grep -sE '^[A-Za-z_0-9]+[[:space:]]*=.*sha512' /etc/aide.conf)"
+      bad="$(printf '%s\n' "$groups" | grep -v '^$' | grep -v 'acl' | awk '{print $1}')"
+      echo "evidence=aide_hash_groups=$(printf '%s\n' "$groups" | grep -c =) missing_acl=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -n "$groups" ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280981") }}
+
+  V-280982:
+    title: "RHEL 10 must be configured so that the file integrity tool verifies extended attributes."
+    meta: { stig_id: V-280982 }
+    exec: |
+      groups="$(grep -sE '^[A-Za-z_0-9]+[[:space:]]*=.*sha512' /etc/aide.conf)"
+      bad="$(printf '%s\n' "$groups" | grep -v '^$' | grep -v 'xattrs' | awk '{print $1}')"
+      echo "evidence=aide_hash_groups=$(printf '%s\n' "$groups" | grep -c =) missing_xattrs=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -n "$groups" ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280982") }}
+
+  V-280998:
+    title: "RHEL 10 must have mail aliases to notify the information system security officer (ISSO) and system administrator (SA) (at a minimum) of an audit processing failure."
+    meta: { stig_id: V-280998 }
+    exec: |
+      map="$(postconf -h alias_maps 2>/dev/null)"
+      val="$(postmap -q root "$map" 2>/dev/null)"
+      echo "evidence=root_alias=${val:-<unset>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280998") }}
+
+  V-280999:
+    title: "RHEL 10 must be configured to prevent unrestricted mail relaying."
+    meta: { stig_id: V-280999 }
+    exec: |
+      val="$(postconf -h smtpd_client_restrictions 2>/dev/null)"
+      echo "evidence=smtpd_client_restrictions=${val:-<unset>}"
+      [ "$(printf '%s' "$val" | tr -d ' ')" = permit_mynetworks,reject ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280999") }}
+
+  V-281227:
+    title: "RHEL 10 must display the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a command line user login."
+    meta: { stig_id: V-281227 }
+    exec: |
+      val="$(head -n1 /etc/issue 2>/dev/null)"
+      echo "evidence=issue_first_line=${val:-<none>}"
+      grep -Fq 'that is provided for USG-authorized use only.' /etc/issue && grep -Fq 'At any time, the USG may inspect and seize data stored on this IS.' /etc/issue && grep -Fq 'See User Agreement for details.' /etc/issue
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281227") }}
+
+  V-281249:
+    title: "RHEL 10 must enable the SELinux targeted policy."
+    meta: { stig_id: V-281249 }
+    exec: |
+      val="$(sed -nE 's/^[[:space:]]*SELINUXTYPE[[:space:]]*=[[:space:]]*//p' /etc/selinux/config 2>/dev/null)"
+      run="$(sestatus 2>/dev/null | awk -F: '/Loaded policy name/ {gsub(/[[:space:]]/,"",$2); print $2}')"
+      echo "evidence=configured=${val:-<unset>} loaded=${run:-<none>}"
+      [ "$run" = targeted ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281249") }}
+
+  V-281251:
+    title: "RHEL 10 must use a Linux Security Module configured to enforce limits on system services."
+    meta: { stig_id: V-281251 }
+    exec: |
+      mode="$(getenforce 2>/dev/null)"
+      val="$(grep -E '^[[:space:]]*SELINUX[[:space:]]*=' /etc/selinux/config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=getenforce=${mode:-<none>} config_lines=${val:-<none>}"
+      [ "$mode" = Enforcing ] && grep -Eq '^[[:space:]]*SELINUX[[:space:]]*=[[:space:]]*enforcing[[:space:]]*$' /etc/selinux/config
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281251") }}
+
+  V-281252:
+    title: "RHEL 10 must configure SELinux context type to allow the use of a nondefault faillock tally directory."
+    meta: { stig_id: V-281252 }
+    exec: |
+      dir="$(sed -nE 's/^[[:space:]]*dir[[:space:]]*=[[:space:]]*//p' /etc/security/faillock.conf 2>/dev/null | tail -n1)"
+      ctx="$(ls -Zd "${dir:-/var/run/faillock}" 2>/dev/null | awk '{print $1}')"
+      echo "evidence=faillock_dir=${dir:-<default>} context=${ctx:-<none>}"
+      printf '%s' "$ctx" | grep -q ':faillog_t:'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281252") }}
+
+  V-281270:
+    title: "RHEL 10 must forward mail from postmaster to the root account using a postfix alias."
+    meta: { stig_id: V-281270 }
+    exec: |
+      val="$(grep -shE '^postmaster:[[:space:]]*root[[:space:]]*$' /etc/aliases | head -n5 | tr '\n' ';')"
+      echo "evidence=postmaster_alias=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281270") }}

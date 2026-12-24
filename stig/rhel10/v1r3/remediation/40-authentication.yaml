@@ -1,0 +1,280 @@
+name: RHEL 10 STIG - Authentication
+
+stages:
+  stig:
+    - name: V-281082
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/login.defs)"; touch /etc/login.defs
+          sed -ri '/^[[:space:]]*UMASK([[:space:]=]|$)/Id' /etc/login.defs
+          printf '%s\n' 'UMASK 077' >> /etc/login.defs
+
+    - name: V-281100
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*audit([[:space:]]|$)' /etc/security/faillock.conf || printf '%s\n' audit >> /etc/security/faillock.conf
+
+    - name: V-281169
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/login.defs)"; touch /etc/login.defs
+          sed -ri '/^[[:space:]]*PASS_MAX_DAYS([[:space:]=]|$)/Id' /etc/login.defs
+          printf '%s\n' 'PASS_MAX_DAYS 180' >> /etc/login.defs
+
+    - name: V-281171
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/login.defs)"; touch /etc/login.defs
+          sed -ri '/^[[:space:]]*CREATE_HOME([[:space:]=]|$)/Id' /etc/login.defs
+          printf '%s\n' 'CREATE_HOME yes' >> /etc/login.defs
+
+    - name: V-281175
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/default/useradd)"; touch /etc/default/useradd
+          sed -ri '/^[[:space:]]*INACTIVE([[:space:]=]|$)/Id' /etc/default/useradd
+          printf '%s\n' 'INACTIVE=35' >> /etc/default/useradd
+
+    - name: V-281179
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/login.defs)"; touch /etc/login.defs
+          sed -ri '/^[[:space:]]*FAIL_DELAY([[:space:]=]|$)/Id' /etc/login.defs
+          printf '%s\n' 'FAIL_DELAY 4' >> /etc/login.defs
+
+    - name: V-281180
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/login.defs)"; touch /etc/login.defs
+          sed -ri '/^[[:space:]]*PASS_MIN_DAYS([[:space:]=]|$)/Id' /etc/login.defs
+          printf '%s\n' 'PASS_MIN_DAYS 1' >> /etc/login.defs
+
+    - name: V-281181
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*minlen([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*minlen([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'minlen = 15' >> /etc/security/pwquality.conf
+
+    - name: V-281182
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*ocredit([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*ocredit([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'ocredit = -1' >> /etc/security/pwquality.conf
+
+    - name: V-281183
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*lcredit([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*lcredit([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'lcredit = -1' >> /etc/security/pwquality.conf
+
+    - name: V-281184
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*ucredit([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*ucredit([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'ucredit = -1' >> /etc/security/pwquality.conf
+
+    - name: V-281185
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*difok([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*difok([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'difok = 8' >> /etc/security/pwquality.conf
+
+    - name: V-281187
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*maxclassrepeat([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*maxclassrepeat([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'maxclassrepeat = 4' >> /etc/security/pwquality.conf
+
+    - name: V-281188
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*maxrepeat([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*maxrepeat([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'maxrepeat = 3' >> /etc/security/pwquality.conf
+
+    - name: V-281189
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*minclass([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*minclass([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'minclass = 4' >> /etc/security/pwquality.conf
+
+    - name: V-281190
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*dcredit([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*dcredit([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'dcredit = -1' >> /etc/security/pwquality.conf
+
+    - name: V-281191
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*dictcheck([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*dictcheck([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'dictcheck = 1' >> /etc/security/pwquality.conf
+
+    - name: V-281193
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*enforce_for_root([[:space:]]|$)' /etc/security/pwquality.conf || printf '%s\n' enforce_for_root >> /etc/security/pwquality.conf
+
+    - name: V-281194
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/security/faillock.conf)"; touch /etc/security/faillock.conf
+          sed -ri '/^[[:space:]]*deny([[:space:]=]|$)/Id' /etc/security/faillock.conf
+          printf '%s\n' 'deny = 3' >> /etc/security/faillock.conf
+
+    - name: V-281195
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*even_deny_root([[:space:]]|$)' /etc/security/faillock.conf || printf '%s\n' even_deny_root >> /etc/security/faillock.conf
+
+    - name: V-281196
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/security/faillock.conf)"; touch /etc/security/faillock.conf
+          sed -ri '/^[[:space:]]*fail_interval([[:space:]=]|$)/Id' /etc/security/faillock.conf
+          printf '%s\n' 'fail_interval = 900' >> /etc/security/faillock.conf
+
+    - name: V-281197
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/security/faillock.conf)"; touch /etc/security/faillock.conf
+          sed -ri '/^[[:space:]]*unlock_time([[:space:]=]|$)/Id' /etc/security/faillock.conf
+          printf '%s\n' 'unlock_time = 0' >> /etc/security/faillock.conf
+
+    - name: V-281198
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/security/faillock.conf)"; touch /etc/security/faillock.conf
+          sed -ri '/^[[:space:]]*dir([[:space:]=]|$)/Id' /etc/security/faillock.conf
+          printf '%s\n' 'dir = /var/log/faillock' >> /etc/security/faillock.conf
+
+    - name: V-281200
+      commands:
+        - |
+          if command -v authselect >/dev/null 2>&1 && authselect current >/dev/null 2>&1; then authselect enable-feature without-nullok; authselect apply-changes || true; fi
+          sed -ri 's/[[:space:]]+nullok//g' /etc/pam.d/system-auth /etc/pam.d/password-auth
+
+    - name: V-281204
+      commands:
+        - |
+          for f in /etc/security/pwquality.conf.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*retry([[:space:]=]|$)/Id' "$f"; done
+          mkdir -p "$(dirname /etc/security/pwquality.conf)"; touch /etc/security/pwquality.conf
+          sed -ri '/^[[:space:]]*retry([[:space:]=]|$)/Id' /etc/security/pwquality.conf
+          printf '%s\n' 'retry = 3' >> /etc/security/pwquality.conf
+
+    - name: V-281205
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+.*use_uid' /etc/pam.d/su || sed -ri '0,/^auth/s//auth        required      pam_wheel.so use_uid\n&/' /etc/pam.d/su
+
+    - name: V-281206
+      commands:
+        - |
+          sed -ri '/pam_succeed_if/d' /etc/pam.d/sudo
+
+    - name: V-281207
+      commands:
+        - |
+          for f in /etc/sudoers /etc/sudoers.d/*; do [ ! -f "$f" ] || sed -ri '\#^[[:space:]]*ALL[[:space:]]+ALL[[:space:]]*=[[:space:]]*\(ALL(:ALL)?\)[[:space:]]+ALL#I s/^/# /' "$f"; done
+
+    - name: V-281208
+      commands:
+        - |
+          for f in /etc/sudoers /etc/sudoers.d/*; do [ ! -f "$f" ] || sed -ri '\#^[^\x23]*!authenticate#I s/^/# /' "$f"; done
+
+    - name: V-281209
+      commands:
+        - |
+          for f in /etc/sudoers /etc/sudoers.d/*; do
+            [ -f "$f" ] || continue
+            sed -ri 's/^([[:space:]]*Defaults[[:space:]]+timestamp_timeout[[:space:]]*=[[:space:]]*-?[0-9.]+[[:space:]]*)$/# \1/' "$f"
+          done
+          printf 'Defaults timestamp_timeout=0\n' > /etc/sudoers.d/60-stig-timeout
+          chmod 0440 /etc/sudoers.d/60-stig-timeout
+
+    - name: V-281210
+      commands:
+        - |
+          printf 'Defaults !targetpw\nDefaults !rootpw\nDefaults !runaspw\n' > /etc/sudoers.d/60-stig-invoking-user
+          chmod 0440 /etc/sudoers.d/60-stig-invoking-user
+
+    - name: V-281211
+      commands:
+        - |
+          for f in /etc/sudoers /etc/sudoers.d/*; do [ ! -f "$f" ] || sed -ri '\#^[^\x23]*NOPASSWD#I s/^/# /' "$f"; done
+
+    - name: V-281212
+      commands:
+        - |
+          if command -v authselect >/dev/null 2>&1 && authselect current >/dev/null 2>&1; then
+            authselect enable-feature with-faillock || true
+            authselect apply-changes || true
+          fi
+          grep -Eq 'pam_faillock\.so.*preauth' /etc/pam.d/system-auth || sed -ri '0,/^auth[[:space:]].*pam_unix\.so/s//auth        required      pam_faillock.so preauth silent\n&/' /etc/pam.d/system-auth
+          grep -Eq 'pam_faillock\.so.*authfail' /etc/pam.d/system-auth || sed -ri '/^auth[[:space:]].*pam_unix\.so/a auth        required      pam_faillock.so authfail' /etc/pam.d/system-auth
+
+    - name: V-281213
+      commands:
+        - |
+          if command -v authselect >/dev/null 2>&1 && authselect current >/dev/null 2>&1; then
+            authselect enable-feature with-faillock || true
+            authselect apply-changes || true
+          fi
+          grep -Eq 'pam_faillock\.so.*preauth' /etc/pam.d/password-auth || sed -ri '0,/^auth[[:space:]].*pam_unix\.so/s//auth        required      pam_faillock.so preauth silent\n&/' /etc/pam.d/password-auth
+          grep -Eq 'pam_faillock\.so.*authfail' /etc/pam.d/password-auth || sed -ri '/^auth[[:space:]].*pam_unix\.so/a auth        required      pam_faillock.so authfail' /etc/pam.d/password-auth
+
+    - name: V-281214
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/password-auth || sed -ri '0,/^password[[:space:]].*pam_unix\.so/s//password    required      pam_pwquality.so\n&/' /etc/pam.d/password-auth
+
+    - name: V-281215
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/system-auth || sed -ri '0,/^password[[:space:]].*pam_unix\.so/s//password    required      pam_pwquality.so\n&/' /etc/pam.d/system-auth
+
+    - name: V-281217
+      commands:
+        - |
+          sed -ri '/^password[[:space:]].*pam_unix\.so/ { /sha512/! s/pam_unix\.so/& sha512/ }' /etc/pam.d/password-auth
+
+    - name: V-281218
+      commands:
+        - |
+          sed -ri '/^password[[:space:]].*pam_unix\.so/ { s/ rounds=[0-9]+//; s/pam_unix\.so/& rounds=100000/ }' /etc/pam.d/system-auth
+
+    - name: V-281219
+      commands:
+        - |
+          sed -ri '/^password[[:space:]].*pam_unix\.so/ { /sha512/! s/pam_unix\.so/& sha512/ }' /etc/pam.d/system-auth
+
+    - name: V-281220
+      commands:
+        - |
+          sed -ri '/^password[[:space:]].*pam_unix\.so/ { s/ rounds=[0-9]+//; s/pam_unix\.so/& rounds=100000/ }' /etc/pam.d/password-auth
+
+    - name: V-281222
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/login.defs)"; touch /etc/login.defs
+          sed -ri '/^[[:space:]]*ENCRYPT_METHOD([[:space:]=]|$)/Id' /etc/login.defs
+          printf '%s\n' 'ENCRYPT_METHOD SHA512' >> /etc/login.defs

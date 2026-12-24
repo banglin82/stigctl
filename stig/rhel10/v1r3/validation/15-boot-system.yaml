@@ -1,0 +1,209 @@
+command:
+  V-281086:
+    title: "RHEL 10 must enforce \"root\" group ownership of the \"/boot/grub2/grub.cfg\" file."
+    meta: { stig_id: V-281086 }
+    exec: |
+      if [ ! -e /boot/grub2/grub.cfg ]; then echo "evidence=path=/boot/grub2/grub.cfg <missing>"; exit 1; fi
+      val="$(stat -c %G /boot/grub2/grub.cfg)"
+      echo "evidence=path=/boot/grub2/grub.cfg value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281086") }}
+
+  V-281087:
+    title: "RHEL 10 must enforce \"root\" ownership of the \"/boot/grub2/grub.cfg\" file."
+    meta: { stig_id: V-281087 }
+    exec: |
+      if [ ! -e /boot/grub2/grub.cfg ]; then echo "evidence=path=/boot/grub2/grub.cfg <missing>"; exit 1; fi
+      val="$(stat -c %U /boot/grub2/grub.cfg)"
+      echo "evidence=path=/boot/grub2/grub.cfg value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281087") }}
+
+  V-281097:
+    title: "RHEL 10 must enable auditing of processes that start prior to the audit daemon."
+    meta: { stig_id: V-281097 }
+    exec: |
+      args="$(grubby --info=ALL 2>/dev/null | grep '^args')"
+      missing="$(printf '%s\n' "$args" | grep -v '^$' | grep -Ecv '[ "]audit=1([ "]|$)')"
+      echo "evidence=kernels=$(printf '%s\n' "$args" | grep -c '^args') arg=audit=1 kernels_missing_arg=$missing"
+      [ -n "$args" ] && [ "$missing" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281097") }}
+
+  V-281102:
+    title: "RHEL 10 must allocate an \"audit_backlog_limit\" of sufficient size to capture processes that start prior to the audit daemon."
+    meta: { stig_id: V-281102 }
+    exec: |
+      args="$(grubby --info=ALL 2>/dev/null | grep '^args')"
+      low="$(printf '%s\n' "$args" | grep -v '^$' | while read -r line; do v="$(printf '%s' "$line" | sed -nE 's/.*audit_backlog_limit=([0-9]+).*/\1/p')"; [ "${v:-0}" -ge 8192 ] || echo "${v:-unset}"; done | tr '\n' ' ')"
+      echo "evidence=kernels=$(printf '%s\n' "$args" | grep -c '^args') backlog_limit_below_8192=${low:-none}"
+      [ -n "$args" ] && [ -z "$low" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281102") }}
+
+  V-281166:
+    title: "RHEL 10 must require authentication upon booting into single-user and maintenance modes."
+    meta: { stig_id: V-281166 }
+    exec: |
+      file=/boot/grub2/user.cfg
+      [ -e "$file" ] || file=/boot/efi/EFI/redhat/user.cfg
+      state=missing
+      if grep -Eqi '^[[:space:]]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512' "$file" 2>/dev/null; then state=sha512
+      elif grep -Eqi '^[[:space:]]*GRUB2_PASSWORD=' "$file" 2>/dev/null; then state=not_sha512; fi
+      echo "evidence=path=$file grub2_password=$state"
+      [ "$state" = sha512 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281166") }}
+
+  V-281167:
+    title: "RHEL 10 must require a unique superusers name upon booting into single-user and maintenance modes."
+    meta: { stig_id: V-281167 }
+    exec: |
+      cfg=/etc/grub2.cfg
+      [ -r "$cfg" ] || cfg=/boot/grub2/grub.cfg
+      line="$(grep -E '^[[:space:]]*set[[:space:]]+superusers=' "$cfg" 2>/dev/null | head -n1)"
+      name="$(printf '%s' "$line" | sed -E 's/.*superusers=//; s/["'"'"']//g')"
+      echo "evidence=superusers_line=${line:-<none>}"
+      [ -n "$name" ] && case "$name" in root|admin|administrator|'${superuser}') false ;; *) true ;; esac
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281167") }}
+
+  V-281232:
+    title: "RHEL 10 must mount \"/boot\" with the \"nodev\" option."
+    meta: { stig_id: V-281232 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /boot 2>/dev/null)"
+      echo "evidence=/boot options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281232") }}
+
+  V-281233:
+    title: "RHEL 10 must prevent files with the \"setuid\" and \"setgid\" bit set from being executed on the \"/boot\" directory."
+    meta: { stig_id: V-281233 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /boot 2>/dev/null)"
+      echo "evidence=/boot options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281233") }}
+
+  V-281234:
+    title: "RHEL 10 must prevent files with the \"setuid\" and \"setgid\" bit set from being executed on the \"/boot/efi\" directory."
+    meta: { stig_id: V-281234 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /boot/efi 2>/dev/null)"
+      echo "evidence=/boot/efi options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281234") }}
+
+  V-281293:
+    title: "RHEL 10 must implement nonexecutable data to protect its memory from unauthorized code execution."
+    meta: { stig_id: V-281293 }
+    exec: |
+      flag="$(grep -c -wm1 nx /proc/cpuinfo)"
+      off="$(grubby --info=ALL 2>/dev/null | grep '^args' | grep -c 'noexec')"
+      echo "evidence=cpu_nx=$flag kernels_with_noexec_arg=${off:-0}"
+      [ "$flag" -ge 1 ] && [ "${off:-0}" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281293") }}
+
+  V-281300:
+    title: "RHEL 10 must disable the ability of systemd to spawn an interactive boot process."
+    meta: { stig_id: V-281300 }
+    exec: |
+      val="$(grubby --info=ALL 2>/dev/null | grep '^args' | grep -c 'systemd.confirm_spawn')"
+      echo "evidence=kernels_with_confirm_spawn=${val:-0}"
+      [ "${val:-0}" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281300") }}
+
+  V-281301:
+    title: "RHEL 10 must disable virtual system calls."
+    meta: { stig_id: V-281301 }
+    exec: |
+      args="$(grubby --info=ALL 2>/dev/null | grep '^args')"
+      missing="$(printf '%s\n' "$args" | grep -v '^$' | grep -Ecv '[ "]vsyscall=none([ "]|$)')"
+      echo "evidence=kernels=$(printf '%s\n' "$args" | grep -c '^args') arg=vsyscall=none kernels_missing_arg=$missing"
+      [ -n "$args" ] && [ "$missing" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281301") }}
+
+  V-281302:
+    title: "RHEL 10 must clear the page allocator to prevent use-after-free attacks."
+    meta: { stig_id: V-281302 }
+    exec: |
+      args="$(grubby --info=ALL 2>/dev/null | grep '^args')"
+      missing="$(printf '%s\n' "$args" | grep -v '^$' | grep -Ecv '[ "]page_poison=1([ "]|$)')"
+      echo "evidence=kernels=$(printf '%s\n' "$args" | grep -c '^args') arg=page_poison=1 kernels_missing_arg=$missing"
+      [ -n "$args" ] && [ "$missing" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281302") }}
+
+  V-281303:
+    title: "RHEL 10 must clear memory when it is freed to prevent use-after-free attacks."
+    meta: { stig_id: V-281303 }
+    exec: |
+      args="$(grubby --info=ALL 2>/dev/null | grep '^args')"
+      missing="$(printf '%s\n' "$args" | grep -v '^$' | grep -Ecv '[ "]init_on_free=1([ "]|$)')"
+      echo "evidence=kernels=$(printf '%s\n' "$args" | grep -c '^args') arg=init_on_free=1 kernels_missing_arg=$missing"
+      [ -n "$args" ] && [ "$missing" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281303") }}
+
+  V-281304:
+    title: "RHEL 10 must enable mitigations against processor-based vulnerabilities."
+    meta: { stig_id: V-281304 }
+    exec: |
+      args="$(grubby --info=ALL 2>/dev/null | grep '^args')"
+      missing="$(printf '%s\n' "$args" | grep -v '^$' | grep -Ecv '[ "]pti=on([ "]|$)')"
+      echo "evidence=kernels=$(printf '%s\n' "$args" | grep -c '^args') arg=pti=on kernels_missing_arg=$missing"
+      [ -n "$args" ] && [ "$missing" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281304") }}
+
+  V-281321:
+    title: "RHEL 10 must implement nonexecutable data to protect its memory from unauthorized code execution."
+    meta: { stig_id: V-281321 }
+    exec: |
+      flag="$(grep -c -wm1 nx /proc/cpuinfo)"
+      off="$(grubby --info=ALL 2>/dev/null | grep '^args' | grep -c 'noexec')"
+      echo "evidence=cpu_nx=$flag kernels_with_noexec_arg=${off:-0}"
+      [ "$flag" -ge 1 ] && [ "${off:-0}" -eq 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281321") }}

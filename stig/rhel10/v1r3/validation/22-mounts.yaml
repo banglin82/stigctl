@@ -1,0 +1,373 @@
+command:
+  V-280935:
+    title: "RHEL 10 must implement cryptographic mechanisms to prevent unauthorized disclosure or modification of all information on local disk partitions that requires at-rest protection."
+    meta: { stig_id: V-280935 }
+    exec: |
+      src="$(findmnt -n -o SOURCE / 2>/dev/null)"
+      types="$(test -n "$src" && lsblk -s -n -o TYPE "$src" 2>/dev/null | tr '\n' ' ')"
+      echo "evidence=root_source=${src:-<none>} block_types=${types:-<none>}"
+      case "$src" in /dev/*) lsblk -s -n -o TYPE "$src" 2>/dev/null | grep -qx crypt ;; *) exit 1 ;; esac
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280935") }}
+
+  V-280936:
+    title: "RHEL 10 must use a separate file system for the system audit data path."
+    meta: { stig_id: V-280936 }
+    exec: |
+      src="$(findmnt -n -o SOURCE --mountpoint /var/log/audit 2>/dev/null)"
+      echo "evidence=/var/log/audit source=${src:-<not-a-separate-file-system>}"
+      [ -n "$src" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280936") }}
+
+  V-280937:
+    title: "RHEL 10 must use a separate file system for user home directories (such as \"/home\" or an equivalent)."
+    meta: { stig_id: V-280937 }
+    exec: |
+      src="$(findmnt -n -o SOURCE --mountpoint /home 2>/dev/null)"
+      echo "evidence=/home source=${src:-<not-a-separate-file-system>}"
+      [ -n "$src" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280937") }}
+
+  V-280938:
+    title: "RHEL 10 must use a separate file system for \"/tmp\"."
+    meta: { stig_id: V-280938 }
+    exec: |
+      src="$(findmnt -n -o SOURCE --mountpoint /tmp 2>/dev/null)"
+      echo "evidence=/tmp source=${src:-<not-a-separate-file-system>}"
+      [ -n "$src" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280938") }}
+
+  V-280939:
+    title: "RHEL 10 must use a separate file system for \"/var\"."
+    meta: { stig_id: V-280939 }
+    exec: |
+      src="$(findmnt -n -o SOURCE --mountpoint /var 2>/dev/null)"
+      echo "evidence=/var source=${src:-<not-a-separate-file-system>}"
+      [ -n "$src" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280939") }}
+
+  V-280940:
+    title: "RHEL 10 must use a separate file system for \"/var/log\"."
+    meta: { stig_id: V-280940 }
+    exec: |
+      src="$(findmnt -n -o SOURCE --mountpoint /var/log 2>/dev/null)"
+      echo "evidence=/var/log source=${src:-<not-a-separate-file-system>}"
+      [ -n "$src" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280940") }}
+
+  V-280941:
+    title: "RHEL 10 must use a separate file system for \"/var/tmp\"."
+    meta: { stig_id: V-280941 }
+    exec: |
+      src="$(findmnt -n -o SOURCE --mountpoint /var/tmp 2>/dev/null)"
+      echo "evidence=/var/tmp source=${src:-<not-a-separate-file-system>}"
+      [ -n "$src" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280941") }}
+
+  V-281088:
+    title: "RHEL 10 must prevent device files from being interpreted on file systems that contain user home directories."
+    meta: { stig_id: V-281088 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /home 2>/dev/null)"
+      echo "evidence=/home options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281088") }}
+
+  V-281089:
+    title: "RHEL 10 must prevent files with the \"setuid\" and \"setgid\" bit set from being executed on file systems that contain user home directories."
+    meta: { stig_id: V-281089 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /home 2>/dev/null)"
+      echo "evidence=/home options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281089") }}
+
+  V-281090:
+    title: "RHEL 10 must prevent code from being executed on file systems that contain user home directories."
+    meta: { stig_id: V-281090 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /home 2>/dev/null)"
+      echo "evidence=/home options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',noexec,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281090") }}
+
+  V-281091:
+    title: "RHEL 10 must mount \"/var/log/audit\" with the \"nodev\" option."
+    meta: { stig_id: V-281091 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/log/audit 2>/dev/null)"
+      echo "evidence=/var/log/audit options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281091") }}
+
+  V-281092:
+    title: "RHEL 10 must mount \"/var/log/audit\" with the \"noexec\" option."
+    meta: { stig_id: V-281092 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/log/audit 2>/dev/null)"
+      echo "evidence=/var/log/audit options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',noexec,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281092") }}
+
+  V-281093:
+    title: "RHEL 10 must mount \"/var/log/audit\" with the \"nosuid\" option."
+    meta: { stig_id: V-281093 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/log/audit 2>/dev/null)"
+      echo "evidence=/var/log/audit options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281093") }}
+
+  V-281228:
+    title: "RHEL 10 must prevent special devices on file systems that are imported via Network File System (NFS)."
+    meta: { stig_id: V-281228 }
+    exec: |
+      bad="$(awk '$1 !~ /^#/ && $3 ~ /^nfs4?$/ && ","$4"," !~ /,nodev/ {print $2":"$4}' /etc/fstab 2>/dev/null)"
+      echo "evidence=nfs_entries_without_nodev=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281228") }}
+
+  V-281229:
+    title: "RHEL 10 must prevent code from being executed on file systems that are imported via Network File System (NFS)."
+    meta: { stig_id: V-281229 }
+    exec: |
+      bad="$(awk '$1 !~ /^#/ && $3 ~ /^nfs4?$/ && ","$4"," !~ /,noexec/ {print $2":"$4}' /etc/fstab 2>/dev/null)"
+      echo "evidence=nfs_entries_without_noexec=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281229") }}
+
+  V-281230:
+    title: "RHEL 10 must prevent files with the \"setuid\" and \"setgid\" bit set from being executed on file systems that are imported via Network File System (NFS)."
+    meta: { stig_id: V-281230 }
+    exec: |
+      bad="$(awk '$1 !~ /^#/ && $3 ~ /^nfs4?$/ && ","$4"," !~ /,nosuid/ {print $2":"$4}' /etc/fstab 2>/dev/null)"
+      echo "evidence=nfs_entries_without_nosuid=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281230") }}
+
+  V-281231:
+    title: "RHEL 10 must be configured so that the Network File System (NFS) is configured to use RPCSEC_GSS."
+    meta: { stig_id: V-281231 }
+    exec: |
+      bad="$(awk '$1 !~ /^#/ && $3 ~ /^nfs4?$/ && ","$4"," !~ /,sec=krb5/ {print $2":"$4}' /etc/fstab 2>/dev/null)"
+      echo "evidence=nfs_entries_without_sec=krb5p:krb5i:krb5=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281231") }}
+
+  V-281235:
+    title: "RHEL 10 must mount \"/dev/shm\" with the \"nodev\" option."
+    meta: { stig_id: V-281235 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /dev/shm 2>/dev/null)"
+      echo "evidence=/dev/shm options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281235") }}
+
+  V-281236:
+    title: "RHEL 10 must mount \"/dev/shm\" with the \"noexec\" option."
+    meta: { stig_id: V-281236 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /dev/shm 2>/dev/null)"
+      echo "evidence=/dev/shm options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',noexec,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281236") }}
+
+  V-281237:
+    title: "RHEL 10 must mount \"/dev/shm\" with the \"nosuid\" option."
+    meta: { stig_id: V-281237 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /dev/shm 2>/dev/null)"
+      echo "evidence=/dev/shm options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281237") }}
+
+  V-281238:
+    title: "RHEL 10 must mount \"/tmp\" with the \"nodev\" option."
+    meta: { stig_id: V-281238 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /tmp 2>/dev/null)"
+      echo "evidence=/tmp options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281238") }}
+
+  V-281239:
+    title: "RHEL 10 must mount \"/tmp\" with the \"noexec\" option."
+    meta: { stig_id: V-281239 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /tmp 2>/dev/null)"
+      echo "evidence=/tmp options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',noexec,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281239") }}
+
+  V-281240:
+    title: "RHEL 10 must mount \"/tmp\" with the \"nosuid\" option."
+    meta: { stig_id: V-281240 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /tmp 2>/dev/null)"
+      echo "evidence=/tmp options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281240") }}
+
+  V-281241:
+    title: "RHEL 10 must mount \"/var\" with the \"nodev\" option."
+    meta: { stig_id: V-281241 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var 2>/dev/null)"
+      echo "evidence=/var options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281241") }}
+
+  V-281242:
+    title: "RHEL 10 must mount \"/var/log\" with the \"nodev\" option."
+    meta: { stig_id: V-281242 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/log 2>/dev/null)"
+      echo "evidence=/var/log options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281242") }}
+
+  V-281243:
+    title: "RHEL 10 must mount \"/var/log\" with the \"noexec\" option."
+    meta: { stig_id: V-281243 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/log 2>/dev/null)"
+      echo "evidence=/var/log options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',noexec,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281243") }}
+
+  V-281244:
+    title: "RHEL 10 must mount \"/var/log\" with the \"nosuid\" option."
+    meta: { stig_id: V-281244 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/log 2>/dev/null)"
+      echo "evidence=/var/log options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281244") }}
+
+  V-281245:
+    title: "RHEL 10 must mount \"/var/tmp\" with the \"nodev\" option."
+    meta: { stig_id: V-281245 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/tmp 2>/dev/null)"
+      echo "evidence=/var/tmp options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nodev,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281245") }}
+
+  V-281246:
+    title: "RHEL 10 must mount \"/var/tmp\" with the \"noexec\" option."
+    meta: { stig_id: V-281246 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/tmp 2>/dev/null)"
+      echo "evidence=/var/tmp options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',noexec,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281246") }}
+
+  V-281247:
+    title: "RHEL 10 must mount \"/var/tmp\" with the \"nosuid\" option."
+    meta: { stig_id: V-281247 }
+    exec: |
+      opts="$(findmnt -n -o OPTIONS --mountpoint /var/tmp 2>/dev/null)"
+      echo "evidence=/var/tmp options=${opts:-<not-a-mount-point>}"
+      printf ',%s,' "$opts" | grep -q ',nosuid,'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281247") }}
+
+  V-281248:
+    title: "RHEL 10 must prevent special devices on nonroot local partitions."
+    meta: { stig_id: V-281248 }
+    exec: |
+      bad="$(findmnt -rn -o TARGET,SOURCE,OPTIONS 2>/dev/null | awk '$2 ~ /^\/dev\// && $1 != "/" && ","$3"," !~ /,nodev,/ {print $1}')"
+      echo "evidence=local_mounts_without_nodev=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281248") }}

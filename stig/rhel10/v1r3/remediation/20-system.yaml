@@ -1,0 +1,66 @@
+name: RHEL 10 STIG - System
+
+stages:
+  stig:
+    - name: V-280931
+      commands:
+        - |
+          test ! -f /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release || rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+
+    - name: V-280932
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*gpgcheck[[:space:]]*=/d' /etc/dnf/dnf.conf
+          grep -q '^\[main\]' /etc/dnf/dnf.conf || printf '[main]\n' >> /etc/dnf/dnf.conf
+          sed -ri '/^\[main\]/a gpgcheck=1' /etc/dnf/dnf.conf
+
+    - name: V-280933
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*localpkg_gpgcheck[[:space:]]*=/d' /etc/dnf/dnf.conf
+          grep -q '^\[main\]' /etc/dnf/dnf.conf || printf '[main]\n' >> /etc/dnf/dnf.conf
+          sed -ri '/^\[main\]/a localpkg_gpgcheck=1' /etc/dnf/dnf.conf
+
+    - name: V-280934
+      commands:
+        - |
+          for repo in /etc/yum.repos.d/*.repo; do [ ! -f "$repo" ] || sed -ri 's/^[[:space:]]*gpgcheck[[:space:]]*=.*/gpgcheck=1/' "$repo"; done
+
+    - name: V-280942
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*clean_requirements_on_remove[[:space:]]*=/d' /etc/dnf/dnf.conf
+          grep -q '^\[main\]' /etc/dnf/dnf.conf || printf '[main]\n' >> /etc/dnf/dnf.conf
+          sed -ri '/^\[main\]/a clean_requirements_on_remove=True' /etc/dnf/dnf.conf
+
+    - name: V-281271
+      commands:
+        - |
+          find / -xdev -name shosts.equiv -type f -delete
+
+    - name: V-281272
+      commands:
+        - |
+          find / -xdev -name .shosts -type f -delete
+
+    - name: V-281297
+      commands:
+        - |
+          systemctl set-default multi-user.target
+
+    - name: V-281298
+      commands:
+        - |
+          mkdir -p /etc/systemd/system.conf.d
+          printf '[Manager]\nCtrlAltDelBurstAction=none\n' > /etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction.conf
+          systemctl daemon-reload 2>/dev/null || true
+
+    - name: V-281327
+      commands:
+        - |
+          systemctl revert emergency.service 2>/dev/null || true
+
+    - name: V-281328
+      commands:
+        - |
+          systemctl revert rescue.service 2>/dev/null || true

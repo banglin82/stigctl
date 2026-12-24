@@ -1,0 +1,17 @@
+gossfile:
+  00-packages.yaml: {}
+  10-kernel.yaml: {}
+  15-boot-system.yaml: {}
+  20-filesystem.yaml: {}
+  20-system.yaml: {}
+  22-mounts.yaml: {}
+  25-system-hardening.yaml: {}
+  30-ssh.yaml: {}
+  35-desktop-device.yaml: {}
+  40-authentication.yaml: {}
+  45-account-access.yaml: {}
+  50-audit.yaml: {}
+  60-logging.yaml: {}
+  70-services.yaml: {}
+  80-network.yaml: {}
+  90-crypto.yaml: {}

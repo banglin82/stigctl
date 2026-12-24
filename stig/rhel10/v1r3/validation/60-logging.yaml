@@ -1,0 +1,72 @@
+command:
+  V-280985:
+    title: "RHEL 10 must be configured to forward audit records via Transmission Control Protocol (TCP) to a different system or media from the system being audited via rsyslog."
+    meta: { stig_id: V-280985 }
+    exec: |
+      val="$(grep -shE '^[^#]*(@@|type="omfwd"|protocol="tcp")' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=tcp_forwarding_lines=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280985") }}
+
+  V-280987:
+    title: "RHEL 10 must authenticate the remote logging server for off-loading audit logs via \"rsyslog\"."
+    meta: { stig_id: V-280987 }
+    exec: |
+      val="$(grep -shE '^[^#]*[Ss]tream[Dd]river[.]?[Aa]uth[Mm]ode="?x509/(name|fingerprint|certvalid)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=authmode_lines=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280987") }}
+
+  V-280988:
+    title: "RHEL 10 must encrypt the transfer of audit records off-loaded onto a different system or media from the system being audited via rsyslog."
+    meta: { stig_id: V-280988 }
+    exec: |
+      val="$(grep -shE '^[^#]*(tls="on"|[Ss]tream[Dd]river[.]?[Mm]ode="?1"?)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=tls_lines=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280988") }}
+
+  V-280989:
+    title: "RHEL 10 must encrypt, via the gtls driver, the transfer of audit records off-loaded onto a different system or media from the system being audited via rsyslog."
+    meta: { stig_id: V-280989 }
+    exec: |
+      val="$(grep -shE '^[^#]*[Ss]tream[Dd]river(\.[Nn]ame)?[[:space:]]*=[[:space:]]*"(gtls|ossl)"' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=streamdriver_lines=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280989") }}
+
+  V-280990:
+    title: "RHEL 10 must monitor all remote access methods."
+    meta: { stig_id: V-280990 }
+    exec: |
+      val="$(grep -shE '^[^#]*(auth|authpriv)\.\*' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=remote_access_logging=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280990") }}
+
+  V-280991:
+    title: "RHEL 10 must use cron logging."
+    meta: { stig_id: V-280991 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*cron\.\*[[:space:]]+[^#]*/var/log/cron' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=cron_logging=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280991") }}

@@ -1,0 +1,240 @@
+name: RHEL 10 STIG - Network
+
+stages:
+  stig:
+    - name: V-280957
+      commands:
+        - |
+          if rpm -q firewalld >/dev/null 2>&1; then
+          if firewall-cmd --state >/dev/null 2>&1; then
+            firewall-cmd --permanent --zone=drop --add-service=ssh
+            firewall-cmd --reload
+            firewall-cmd --set-default-zone=drop
+          fi
+          fi
+
+    - name: V-280960
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/chrony.conf)"; touch /etc/chrony.conf
+          sed -ri '/^[[:space:]]*port([[:space:]=]|$)/Id' /etc/chrony.conf
+          printf '%s\n' 'port 0' >> /etc/chrony.conf
+
+    - name: V-280961
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/chrony.conf)"; touch /etc/chrony.conf
+          sed -ri '/^[[:space:]]*cmdport([[:space:]=]|$)/Id' /etc/chrony.conf
+          printf '%s\n' 'cmdport 0' >> /etc/chrony.conf
+
+    - name: V-280986
+      commands:
+        - |
+          for f in /etc/rsyslog.conf /etc/rsyslog.d/*.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*(\$(InputTCPServerRun|UDPServerRun|InputRELPServerRun)|module\(load="(imtcp|imudp|imrelp)"|input\(type="(imtcp|imudp|imrelp)")/s/^/#/' "$f"; done
+
+    - name: V-281290
+      commands:
+        - |
+          command -v nmcli >/dev/null 2>&1 && nmcli radio all off || true
+
+    - name: V-281334
+      commands:
+        - |
+          for i in /sys/class/net/*; do command -v ip >/dev/null 2>&1 && ip link set dev "${i##*/}" promisc off 2>/dev/null || true; done
+
+    - name: V-281336
+      commands:
+        - |
+          test ! -f /etc/chrony.conf || sed -ri '/^[[:space:]]*(server|pool)[[:space:]]/ { s/[[:space:]]maxpoll[[:space:]]+[0-9]+//; s/$/ maxpoll 16/ }' /etc/chrony.conf
+
+    - name: V-281340
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]tcp_syncookies[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.tcp_syncookies = 1' > /etc/sysctl.d/99-zz-stig-V-281340.conf
+          sysctl -w 'net.ipv4.tcp_syncookies=1' >/dev/null 2>&1 || true
+
+    - name: V-281341
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]accept_redirects[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.all.accept_redirects = 0' > /etc/sysctl.d/99-zz-stig-V-281341.conf
+          sysctl -w 'net.ipv4.conf.all.accept_redirects=0' >/dev/null 2>&1 || true
+
+    - name: V-281342
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]accept_source_route[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.all.accept_source_route = 0' > /etc/sysctl.d/99-zz-stig-V-281342.conf
+          sysctl -w 'net.ipv4.conf.all.accept_source_route=0' >/dev/null 2>&1 || true
+
+    - name: V-281343
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]log_martians[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.all.log_martians = 1' > /etc/sysctl.d/99-zz-stig-V-281343.conf
+          sysctl -w 'net.ipv4.conf.all.log_martians=1' >/dev/null 2>&1 || true
+
+    - name: V-281344
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]log_martians[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.default.log_martians = 1' > /etc/sysctl.d/99-zz-stig-V-281344.conf
+          sysctl -w 'net.ipv4.conf.default.log_martians=1' >/dev/null 2>&1 || true
+
+    - name: V-281345
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]rp_filter[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.all.rp_filter = 1' > /etc/sysctl.d/99-zz-stig-V-281345.conf
+          sysctl -w 'net.ipv4.conf.all.rp_filter=1' >/dev/null 2>&1 || true
+
+    - name: V-281346
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]accept_redirects[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.default.accept_redirects = 0' > /etc/sysctl.d/99-zz-stig-V-281346.conf
+          sysctl -w 'net.ipv4.conf.default.accept_redirects=0' >/dev/null 2>&1 || true
+
+    - name: V-281347
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]accept_source_route[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.default.accept_source_route = 0' > /etc/sysctl.d/99-zz-stig-V-281347.conf
+          sysctl -w 'net.ipv4.conf.default.accept_source_route=0' >/dev/null 2>&1 || true
+
+    - name: V-281348
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]rp_filter[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.default.rp_filter = 1' > /etc/sysctl.d/99-zz-stig-V-281348.conf
+          sysctl -w 'net.ipv4.conf.default.rp_filter=1' >/dev/null 2>&1 || true
+
+    - name: V-281349
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]icmp_echo_ignore_broadcasts[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.icmp_echo_ignore_broadcasts = 1' > /etc/sysctl.d/99-zz-stig-V-281349.conf
+          sysctl -w 'net.ipv4.icmp_echo_ignore_broadcasts=1' >/dev/null 2>&1 || true
+
+    - name: V-281350
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]icmp_ignore_bogus_error_responses[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.icmp_ignore_bogus_error_responses = 1' > /etc/sysctl.d/99-zz-stig-V-281350.conf
+          sysctl -w 'net.ipv4.icmp_ignore_bogus_error_responses=1' >/dev/null 2>&1 || true
+
+    - name: V-281351
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]send_redirects[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.all.send_redirects = 0' > /etc/sysctl.d/99-zz-stig-V-281351.conf
+          sysctl -w 'net.ipv4.conf.all.send_redirects=0' >/dev/null 2>&1 || true
+
+    - name: V-281352
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]send_redirects[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.default.send_redirects = 0' > /etc/sysctl.d/99-zz-stig-V-281352.conf
+          sysctl -w 'net.ipv4.conf.default.send_redirects=0' >/dev/null 2>&1 || true
+
+    - name: V-281353
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]forwarding[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv4.conf.all.forwarding = 0' > /etc/sysctl.d/99-zz-stig-V-281353.conf
+          sysctl -w 'net.ipv4.conf.all.forwarding=0' >/dev/null 2>&1 || true
+
+    - name: V-281354
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]accept_ra[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.all.accept_ra = 0' > /etc/sysctl.d/99-zz-stig-V-281354.conf
+          sysctl -w 'net.ipv6.conf.all.accept_ra=0' >/dev/null 2>&1 || true
+
+    - name: V-281355
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]accept_redirects[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.all.accept_redirects = 0' > /etc/sysctl.d/99-zz-stig-V-281355.conf
+          sysctl -w 'net.ipv6.conf.all.accept_redirects=0' >/dev/null 2>&1 || true
+
+    - name: V-281356
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]accept_source_route[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.all.accept_source_route = 0' > /etc/sysctl.d/99-zz-stig-V-281356.conf
+          sysctl -w 'net.ipv6.conf.all.accept_source_route=0' >/dev/null 2>&1 || true
+
+    - name: V-281357
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]forwarding[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.all.forwarding = 0' > /etc/sysctl.d/99-zz-stig-V-281357.conf
+          sysctl -w 'net.ipv6.conf.all.forwarding=0' >/dev/null 2>&1 || true
+
+    - name: V-281358
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]default[./]accept_ra[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.default.accept_ra = 0' > /etc/sysctl.d/99-zz-stig-V-281358.conf
+          sysctl -w 'net.ipv6.conf.default.accept_ra=0' >/dev/null 2>&1 || true
+
+    - name: V-281359
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]default[./]accept_redirects[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.default.accept_redirects = 0' > /etc/sysctl.d/99-zz-stig-V-281359.conf
+          sysctl -w 'net.ipv6.conf.default.accept_redirects=0' >/dev/null 2>&1 || true
+
+    - name: V-281360
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]ipv6[./]conf[./]default[./]accept_source_route[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.ipv6.conf.default.accept_source_route = 0' > /etc/sysctl.d/99-zz-stig-V-281360.conf
+          sysctl -w 'net.ipv6.conf.default.accept_source_route=0' >/dev/null 2>&1 || true
+
+    - name: V-281361
+      commands:
+        - |
+          mkdir -p "$(dirname /etc/firewalld/firewalld.conf)"; touch /etc/firewalld/firewalld.conf
+          sed -ri '/^[[:space:]]*FirewallBackend([[:space:]=]|$)/Id' /etc/firewalld/firewalld.conf
+          printf '%s\n' 'FirewallBackend=nftables' >> /etc/firewalld/firewalld.conf
+
+    - name: V-281362
+      commands:
+        - |
+          if rpm -q NetworkManager >/dev/null 2>&1; then
+          mkdir -p /etc/NetworkManager/conf.d
+          printf '[main]\ndns=default\n' > /etc/NetworkManager/conf.d/60-stig-dns.conf
+          systemctl try-reload-or-restart NetworkManager 2>/dev/null || true
+          fi
+
+    - name: V-281363
+      commands:
+        - |
+          if rpm -q tftp-server >/dev/null 2>&1; then
+          mkdir -p /etc/systemd/system/tftp.service.d
+          printf '[Service]\nExecStart=\nExecStart=/usr/sbin/in.tftpd -s /var/lib/tftpboot\n' > /etc/systemd/system/tftp.service.d/60-stig.conf
+          fi

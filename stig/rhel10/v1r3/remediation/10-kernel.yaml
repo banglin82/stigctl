@@ -1,0 +1,144 @@
+name: RHEL 10 STIG - Kernel
+
+stages:
+  stig:
+    - name: V-281288
+      commands:
+        - |
+          mkdir -p /etc/modprobe.d
+          printf 'install usb-storage /bin/false\nblacklist usb-storage\n' > /etc/modprobe.d/stig-usb-storage.conf
+          modprobe -r usb-storage 2>/dev/null || true
+
+    - name: V-281289
+      commands:
+        - |
+          mkdir -p /etc/modprobe.d
+          printf 'install bluetooth /bin/false\nblacklist bluetooth\n' > /etc/modprobe.d/stig-bluetooth.conf
+          modprobe -r bluetooth 2>/dev/null || true
+
+    - name: V-281305
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]dmesg_restrict[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.dmesg_restrict = 1' > /etc/sysctl.d/99-zz-stig-V-281305.conf
+          sysctl -w 'kernel.dmesg_restrict=1' >/dev/null 2>&1 || true
+
+    - name: V-281306
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]perf_event_paranoid[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.perf_event_paranoid = 2' > /etc/sysctl.d/99-zz-stig-V-281306.conf
+          sysctl -w 'kernel.perf_event_paranoid=2' >/dev/null 2>&1 || true
+
+    - name: V-281307
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]kexec_load_disabled[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.kexec_load_disabled = 1' > /etc/sysctl.d/99-zz-stig-V-281307.conf
+          sysctl -w 'kernel.kexec_load_disabled=1' >/dev/null 2>&1 || true
+
+    - name: V-281308
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]kptr_restrict[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.kptr_restrict = 1' > /etc/sysctl.d/99-zz-stig-V-281308.conf
+          sysctl -w 'kernel.kptr_restrict=1' >/dev/null 2>&1 || true
+
+    - name: V-281309
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?fs[./]protected_hardlinks[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'fs.protected_hardlinks = 1' > /etc/sysctl.d/99-zz-stig-V-281309.conf
+          sysctl -w 'fs.protected_hardlinks=1' >/dev/null 2>&1 || true
+
+    - name: V-281310
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?fs[./]protected_symlinks[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'fs.protected_symlinks = 1' > /etc/sysctl.d/99-zz-stig-V-281310.conf
+          sysctl -w 'fs.protected_symlinks=1' >/dev/null 2>&1 || true
+
+    - name: V-281311
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]core_pattern[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.core_pattern = |/bin/false' > /etc/sysctl.d/99-zz-stig-V-281311.conf
+          sysctl -w 'kernel.core_pattern=|/bin/false' >/dev/null 2>&1 || true
+
+    - name: V-281312
+      commands:
+        - |
+          mkdir -p /etc/modprobe.d
+          printf 'install can /bin/false\nblacklist can\n' > /etc/modprobe.d/stig-can.conf
+          modprobe -r can 2>/dev/null || true
+
+    - name: V-281313
+      commands:
+        - |
+          mkdir -p /etc/modprobe.d
+          printf 'install sctp /bin/false\nblacklist sctp\n' > /etc/modprobe.d/stig-sctp.conf
+          modprobe -r sctp 2>/dev/null || true
+
+    - name: V-281314
+      commands:
+        - |
+          mkdir -p /etc/modprobe.d
+          printf 'install tipc /bin/false\nblacklist tipc\n' > /etc/modprobe.d/stig-tipc.conf
+          modprobe -r tipc 2>/dev/null || true
+
+    - name: V-281315
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]randomize_va_space[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.randomize_va_space = 2' > /etc/sysctl.d/99-zz-stig-V-281315.conf
+          sysctl -w 'kernel.randomize_va_space=2' >/dev/null 2>&1 || true
+
+    - name: V-281316
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]yama[./]ptrace_scope[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.yama.ptrace_scope = 1' > /etc/sysctl.d/99-zz-stig-V-281316.conf
+          sysctl -w 'kernel.yama.ptrace_scope=1' >/dev/null 2>&1 || true
+
+    - name: V-281317
+      commands:
+        - |
+          mkdir -p /etc/systemd/coredump.conf.d
+          printf '[Coredump]\nProcessSizeMax=0\n' > /etc/systemd/coredump.conf.d/99-stig-V-281317.conf
+
+    - name: V-281318
+      commands:
+        - |
+          mkdir -p /etc/systemd/coredump.conf.d
+          printf '[Coredump]\nStorage=none\n' > /etc/systemd/coredump.conf.d/99-stig-V-281318.conf
+
+    - name: V-281319
+      commands:
+        - |
+          mkdir -p /etc/security/limits.d
+          printf '* hard core 0\n' > /etc/security/limits.d/core_dumps.conf
+
+    - name: V-281335
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?kernel[./]unprivileged_bpf_disabled[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'kernel.unprivileged_bpf_disabled = 1' > /etc/sysctl.d/99-zz-stig-V-281335.conf
+          sysctl -w 'kernel.unprivileged_bpf_disabled=1' >/dev/null 2>&1 || true
+
+    - name: V-281337
+      commands:
+        - |
+          mkdir -p /etc/sysctl.d
+          for f in /etc/sysctl.d/*.conf /etc/sysctl.conf; do [ ! -f "$f" ] || sed -ri '/^[[:space:]]*-?net[./]core[./]bpf_jit_harden[[:space:]]*=/d' "$f"; done
+          printf '%s\n' 'net.core.bpf_jit_harden = 2' > /etc/sysctl.d/99-zz-stig-V-281337.conf
+          sysctl -w 'net.core.bpf_jit_harden=2' >/dev/null 2>&1 || true
