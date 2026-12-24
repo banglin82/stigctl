@@ -49,7 +49,9 @@ func newValidateCommand() *cobra.Command {
 			}
 			facts := host.Detect()
 
-			varsFile, cleanup, err := writeEffectiveGossVars(ruleDoc, exceptionDoc, profile, facts.Hostname)
+			now := time.Now()
+
+			varsFile, cleanup, err := writeEffectiveGossVars(ruleDoc, exceptionDoc, profile, facts.Hostname, now)
 			if err != nil {
 				return err
 			}
@@ -69,7 +71,7 @@ func newValidateCommand() *cobra.Command {
 			merged := policy.Merge(ruleDoc, exceptionDoc, scanned, policy.Context{
 				Profile:  profile,
 				Hostname: facts.Hostname,
-				Now:      time.Now(),
+				Now:      now,
 			})
 
 			for _, result := range merged {

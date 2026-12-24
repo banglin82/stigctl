@@ -25,6 +25,7 @@ func writeEffectiveGossVars(
 	exceptionDoc exceptions.Document,
 	profile string,
 	hostname string,
+	now time.Time,
 ) (string, func(), error) {
 	file, err := os.CreateTemp("", "stigctl-goss-vars-*.yaml")
 	if err != nil {
@@ -39,7 +40,7 @@ func writeEffectiveGossVars(
 	enabled := policy.EnabledRules(ruleDoc, exceptionDoc, policy.Context{
 		Profile:  profile,
 		Hostname: hostname,
-		Now:      time.Now(),
+		Now:      now,
 	})
 	if err := validation.WriteVars(path, validation.Vars{
 		Profile:      profile,

@@ -187,9 +187,12 @@ func first(values ...string) string {
 }
 
 func expandHome(path string) string {
-	if path == "~" || strings.HasPrefix(path, "~/") {
+	if path == "~" || strings.HasPrefix(path, "~/") || strings.HasPrefix(path, `~\`) {
 		if home, err := os.UserHomeDir(); err == nil {
-			return filepath.Join(home, strings.TrimPrefix(path, "~/"))
+			if path == "~" {
+				return home
+			}
+			return filepath.Join(home, path[2:])
 		}
 	}
 	return path

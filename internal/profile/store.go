@@ -4,10 +4,13 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 
 	"gopkg.in/yaml.v3"
 )
+
+var safeID = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
 
 type Store struct {
 	Root string
@@ -21,6 +24,9 @@ func NewStore(root string) Store {
 }
 
 func (s Store) Resolve(id string) (Document, error) {
+	if !safeID.MatchString(id) {
+		return Document{}, fmt.Errorf("profile %q: invalid id", id)
+	}
 	path := filepath.Join(s.Root, "profiles", id+".yaml")
 	data, err := os.ReadFile(path)
 	if err != nil {

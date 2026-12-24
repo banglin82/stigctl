@@ -4,9 +4,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 )
+
+var safeSegment = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
 
 type Resolved struct {
 	Ref      string
@@ -29,6 +32,10 @@ func (s Store) Resolve(ref string) (Resolved, error) {
 	product, release, ok := strings.Cut(ref, ":")
 	if !ok || product == "" || release == "" {
 		return Resolved{}, fmt.Errorf("invalid baseline %q: expected <product>:<release>, for example rhel9:v2r9", ref)
+	}
+
+	if !safeSegment.MatchString(product) || !safeSegment.MatchString(release) {
+		return Resolved{}, fmt.Errorf("invalid baseline %q: product and release must start with a letter or number and contain only letters, numbers, dot, underscore, or dash", ref)
 	}
 
 	path := filepath.Join(s.Root, "stig", product, release)

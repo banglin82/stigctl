@@ -143,6 +143,26 @@ func TestApplyYesSkipsTerminalPrompt(t *testing.T) {
 	}
 }
 
+func TestApplyWithNoPlannedStepsReturnsWithoutPrompting(t *testing.T) {
+	output := filepath.Join(t.TempDir(), "none")
+	root := writeApplyBaseline(t, true, output, filepath.Join(t.TempDir(), "second"))
+	setApplyTestEnvironment(t, root, true)
+
+	stdout, stderr, err := executeApply(t, "", "test:v1", "--rules", "V-1")
+	if err != nil {
+		t.Fatalf("apply with no planned steps error = %v", err)
+	}
+	if stderr != "" {
+		t.Fatalf("stderr = %q, want no prompt", stderr)
+	}
+	if !strings.Contains(stdout, "no remediation steps to apply\n") {
+		t.Fatalf("stdout = %q, want no-steps message", stdout)
+	}
+	if _, err := os.Stat(output); !os.IsNotExist(err) {
+		t.Fatalf("apply created %s", output)
+	}
+}
+
 func executeApply(t *testing.T, input string, args ...string) (string, string, error) {
 	t.Helper()
 	var stdout, stderr bytes.Buffer

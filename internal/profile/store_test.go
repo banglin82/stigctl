@@ -29,6 +29,15 @@ func TestResolve(t *testing.T) {
 	}
 }
 
+func TestResolveRejectsTraversal(t *testing.T) {
+	store := NewStore(t.TempDir())
+	for _, id := range []string{"", ".", "..", "../server", `..\server`, "a/b", ".hidden"} {
+		if _, err := store.Resolve(id); err == nil || !strings.Contains(err.Error(), "invalid id") {
+			t.Errorf("Resolve(%q) error = %v, want invalid id", id, err)
+		}
+	}
+}
+
 func TestList(t *testing.T) {
 	root := t.TempDir()
 	profileDir := filepath.Join(root, "profiles")
