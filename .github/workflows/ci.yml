@@ -84,7 +84,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.13.2
+          version: v2.16.0
 
   goss-lint:
     name: Goss configuration lint
