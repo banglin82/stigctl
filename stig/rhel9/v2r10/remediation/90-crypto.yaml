@@ -1,0 +1,63 @@
+name: RHEL 9 STIG - Cryptography
+
+stages:
+  stig:
+    - name: V-258236
+      commands:
+        - dnf -y reinstall crypto-policies
+        - update-crypto-policies --set FIPS
+
+    - name: V-258241
+      commands:
+        - update-crypto-policies --set FIPS
+
+    - name: V-270177
+      commands:
+        - dnf -y reinstall crypto-policies
+        - update-crypto-policies --set FIPS
+
+    - name: V-270178
+      commands:
+        - dnf -y reinstall crypto-policies
+        - update-crypto-policies --set FIPS
+
+    - name: V-257989
+      commands:
+        - dnf -y reinstall crypto-policies
+        - update-crypto-policies --set FIPS
+
+    - name: V-257991
+      commands:
+        - dnf -y reinstall crypto-policies
+        - update-crypto-policies --set FIPS
+
+    - name: V-258232
+      commands:
+        - |
+          if rpm -q libreswan >/dev/null 2>&1; then
+            touch /etc/ipsec.conf
+            grep -Eq '^[[:space:]]*include[[:space:]]+/etc/crypto-policies/back-ends/libreswan\.config[[:space:]]*$' /etc/ipsec.conf ||
+              printf '\ninclude /etc/crypto-policies/back-ends/libreswan.config\n' >> /etc/ipsec.conf
+          fi
+
+    - name: V-258242
+      commands:
+        - |
+          if rpm -q bind >/dev/null 2>&1; then
+            touch /etc/named.conf
+            grep -Eq '^[[:space:]]*include[[:space:]]+"/etc/crypto-policies/back-ends/bind\.config";[[:space:]]*$' /etc/named.conf ||
+              printf '\ninclude "/etc/crypto-policies/back-ends/bind.config";\n' >> /etc/named.conf
+          fi
+
+    - name: V-288833
+      commands:
+        - |
+          f=/etc/pki/tls/openssl.cnf
+          inc='.include = /etc/crypto-policies/back-ends/opensslcnf.config'
+          if ! grep -Eq '^[[:space:]]*\.include[[:space:]]*=?[[:space:]]*/etc/crypto-policies/back-ends/opensslcnf\.config[[:space:]]*$' "$f"; then
+            if grep -Eq '^[[:space:]]*\[[[:space:]]*crypto_policy[[:space:]]*\]' "$f"; then
+              sed -ri "/^[[:space:]]*\[[[:space:]]*crypto_policy[[:space:]]*\]/a $inc" "$f"
+            else
+              printf '\n[ crypto_policy ]\n%s\n' "$inc" >> "$f"
+            fi
+          fi

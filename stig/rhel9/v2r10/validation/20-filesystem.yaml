@@ -1,0 +1,313 @@
+command:
+  V-257885:
+    title: "RHEL 9 /var/log directory must have mode 0755 or less permissive."
+    meta: { stig_id: V-257885 }
+    exec: "test $(( 8#$(stat -c %a /var/log) & 8#0022 )) -eq 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257885") }}
+
+  V-257886:
+    title: "RHEL 9 /var/log/messages file must have mode 0640 or less permissive."
+    meta: { stig_id: V-257886 }
+    exec: "test -e /var/log/messages && test $(( 8#$(stat -c %a /var/log/messages) & 8#0137 )) -eq 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257886") }}
+
+  V-257887:
+    title: "RHEL 9 audit tools must have a mode of 0755 or less permissive."
+    meta: { stig_id: V-257887 }
+    exec: |
+      found=0
+      for tool in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules; do
+        test -e "$tool" || continue
+        found=1
+        test $(( 8#$(stat -c %a "$tool") & 8#0022 )) -eq 0 || exit 1
+      done
+      test "$found" -eq 1
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257887") }}
+
+  V-257891:
+    title: "RHEL 9 /etc/group file must have mode 0644 or less permissive."
+    meta: { stig_id: V-257891 }
+    exec: "test $(( 8#$(stat -c %a /etc/group) & 8#0133 )) -eq 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257891") }}
+
+  V-257892:
+    title: "RHEL 9 /etc/group- file must have mode 0644 or less permissive."
+    meta: { stig_id: V-257892 }
+    exec: "test -e /etc/group- && test $(( 8#$(stat -c %a /etc/group-) & 8#0133 )) -eq 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257892") }}
+
+  V-257893:
+    title: "RHEL 9 /etc/gshadow file must have mode 0000 or less permissive."
+    meta: { stig_id: V-257893 }
+    exec: "test \"$(stat -c %a /etc/gshadow)\" = 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257893") }}
+
+  V-257894:
+    title: "RHEL 9 /etc/gshadow- file must have mode 0000 or less permissive."
+    meta: { stig_id: V-257894 }
+    exec: "test -e /etc/gshadow- && test \"$(stat -c %a /etc/gshadow-)\" = 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257894") }}
+
+  V-257895:
+    title: "RHEL 9 /etc/passwd file must have mode 0644 or less permissive."
+    meta: { stig_id: V-257895 }
+    exec: "test $(( 8#$(stat -c %a /etc/passwd) & 8#0133 )) -eq 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257895") }}
+
+  V-257896:
+    title: "RHEL 9 /etc/passwd- file must have mode 0644 or less permissive."
+    meta: { stig_id: V-257896 }
+    exec: "test -e /etc/passwd- && test $(( 8#$(stat -c %a /etc/passwd-) & 8#0133 )) -eq 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257896") }}
+
+  V-257897:
+    title: "RHEL 9 /etc/shadow- file must have mode 0000 or less permissive."
+    meta: { stig_id: V-257897 }
+    exec: "test -e /etc/shadow- && test \"$(stat -c %a /etc/shadow-)\" = 0"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257897") }}
+
+  V-257898:
+    title: "RHEL 9 /etc/group file must be owned by root."
+    meta: { stig_id: V-257898 }
+    exec: "test \"$(stat -c %U /etc/group)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257898") }}
+
+  V-257899:
+    title: "RHEL 9 /etc/group file must be group-owned by root."
+    meta: { stig_id: V-257899 }
+    exec: "test \"$(stat -c %G /etc/group)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257899") }}
+
+  V-257900:
+    title: "RHEL 9 /etc/group- file must be owned by root."
+    meta: { stig_id: V-257900 }
+    exec: "test -e /etc/group- && test \"$(stat -c %U /etc/group-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257900") }}
+
+  V-257901:
+    title: "RHEL 9 /etc/group- file must be group-owned by root."
+    meta: { stig_id: V-257901 }
+    exec: "test -e /etc/group- && test \"$(stat -c %G /etc/group-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257901") }}
+
+  V-257902:
+    title: "RHEL 9 /etc/gshadow file must be owned by root."
+    meta: { stig_id: V-257902 }
+    exec: "test \"$(stat -c %U /etc/gshadow)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257902") }}
+
+  V-257903:
+    title: "RHEL 9 /etc/gshadow file must be group-owned by root."
+    meta: { stig_id: V-257903 }
+    exec: "test \"$(stat -c %G /etc/gshadow)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257903") }}
+
+  V-257904:
+    title: "RHEL 9 /etc/gshadow- file must be owned by root."
+    meta: { stig_id: V-257904 }
+    exec: "test -e /etc/gshadow- && test \"$(stat -c %U /etc/gshadow-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257904") }}
+
+  V-257905:
+    title: "RHEL 9 /etc/gshadow- file must be group-owned by root."
+    meta: { stig_id: V-257905 }
+    exec: "test -e /etc/gshadow- && test \"$(stat -c %G /etc/gshadow-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257905") }}
+
+  V-257906:
+    title: "RHEL 9 /etc/passwd file must be owned by root."
+    meta: { stig_id: V-257906 }
+    exec: "test \"$(stat -c %U /etc/passwd)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257906") }}
+
+  V-257907:
+    title: "RHEL 9 /etc/passwd file must be group-owned by root."
+    meta: { stig_id: V-257907 }
+    exec: "test \"$(stat -c %G /etc/passwd)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257907") }}
+
+  V-257908:
+    title: "RHEL 9 /etc/passwd- file must be owned by root."
+    meta: { stig_id: V-257908 }
+    exec: "test -e /etc/passwd- && test \"$(stat -c %U /etc/passwd-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257908") }}
+
+  V-257909:
+    title: "RHEL 9 /etc/passwd- file must be group-owned by root."
+    meta: { stig_id: V-257909 }
+    exec: "test -e /etc/passwd- && test \"$(stat -c %G /etc/passwd-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257909") }}
+
+  V-257910:
+    title: "RHEL 9 /etc/shadow file must be owned by root."
+    meta: { stig_id: V-257910 }
+    exec: "test \"$(stat -c %U /etc/shadow)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257910") }}
+
+  V-257911:
+    title: "RHEL 9 /etc/shadow file must be group-owned by root."
+    meta: { stig_id: V-257911 }
+    exec: "test \"$(stat -c %G /etc/shadow)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257911") }}
+
+  V-257912:
+    title: "RHEL 9 /etc/shadow- file must be owned by root."
+    meta: { stig_id: V-257912 }
+    exec: "test -e /etc/shadow- && test \"$(stat -c %U /etc/shadow-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257912") }}
+
+  V-257913:
+    title: "RHEL 9 /etc/shadow- file must be group-owned by root."
+    meta: { stig_id: V-257913 }
+    exec: "test -e /etc/shadow- && test \"$(stat -c %G /etc/shadow-)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257913") }}
+
+  V-257914:
+    title: "RHEL 9 /var/log directory must be owned by root."
+    meta: { stig_id: V-257914 }
+    exec: "test \"$(stat -c %U /var/log)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257914") }}
+
+  V-257915:
+    title: "RHEL 9 /var/log directory must be group-owned by root."
+    meta: { stig_id: V-257915 }
+    exec: "test \"$(stat -c %G /var/log)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257915") }}
+
+  V-257916:
+    title: "RHEL 9 /var/log/messages file must be owned by root."
+    meta: { stig_id: V-257916 }
+    exec: "test -e /var/log/messages && test \"$(stat -c %U /var/log/messages)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257916") }}
+
+  V-257917:
+    title: "RHEL 9 /var/log/messages file must be group-owned by root."
+    meta: { stig_id: V-257917 }
+    exec: "test -e /var/log/messages && test \"$(stat -c %G /var/log/messages)\" = root"
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257917") }}
+
+  V-257888:
+    title: "RHEL 9 permissions of cron configuration files and directories must not be modified from operating system defaults."
+    meta: { stig_id: V-257888 }
+    exec: |
+      rpm -V cronie crontabs 2>/dev/null |
+        awk '$NF ~ "^/etc/(cron|crontab)" && substr($1,2,1) != "." { bad=1 } END { exit bad }'
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257888") }}
+
+  V-257926:
+    title: "RHEL 9 cron configuration files directory must be owned by root."
+    meta: { stig_id: V-257926 }
+    exec: |
+      for path in /etc/cron.d /etc/cron.daily /etc/cron.hourly /etc/cron.monthly /etc/cron.weekly /etc/crontab; do
+        test ! -e "$path" || test -z "$(find "$path" -xdev ! -user root -print -quit 2>/dev/null)" || exit 1
+      done
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257926") }}
+
+  V-257927:
+    title: "RHEL 9 cron configuration files directory must be group-owned by root."
+    meta: { stig_id: V-257927 }
+    exec: |
+      for path in /etc/cron.d /etc/cron.daily /etc/cron.hourly /etc/cron.monthly /etc/cron.weekly /etc/crontab; do
+        test ! -e "$path" || test -z "$(find "$path" -xdev ! -group root -print -quit 2>/dev/null)" || exit 1
+      done
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257927") }}
+
+  V-257879:
+    title: "RHEL 9 local disk partitions must implement cryptographic mechanisms for information requiring at-rest protection."
+    meta:
+      stig_id: V-257879
+    exec: |
+      src="$(findmnt -n -o SOURCE / 2>/dev/null)"
+      test -n "$src" || exit 1
+      case "$src" in
+        /dev/*)
+          lsblk -s -n -o TYPE "$src" 2>/dev/null | grep -qx crypt
+          ;;
+        *)
+          exit 1
+          ;;
+      esac
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257879") }}
+
+  V-257919:
+    title: "RHEL 9 system commands must be group-owned by root or a system account."
+    meta: { stig_id: V-257919 }
+    exec: |
+      bad=""
+      while IFS= read -r path; do
+        gid="$(stat -Lc %g "$path" 2>/dev/null || echo 99999)"
+        if test "$gid" -ge 1000; then bad="$path gid=$gid"; break; fi
+      done < <(find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -xdev -type f -print 2>/dev/null)
+      echo "evidence=invalid_system_command_group=${bad:-none}"
+      test -z "$bad"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-257919") }}
+
+  V-257921:
+    title: "RHEL 9 library files must be group-owned by root or a system account."
+    meta: { stig_id: V-257921 }
+    exec: |
+      bad=""
+      while IFS= read -r path; do
+        gid="$(stat -c %g "$path" 2>/dev/null || echo 99999)"
+        if test "$gid" -ge 1000; then bad="$path gid=$gid"; break; fi
+      done < <(find /lib /lib64 /usr/lib /usr/lib64 -xdev -type f -name '*.so*' -print 2>/dev/null)
+      echo "evidence=invalid_library_file_group=${bad:-none}"
+      test -z "$bad"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-257921") }}
+
+  V-257923:
+    title: "RHEL 9 library directories must be group-owned by root or a system account."
+    meta: { stig_id: V-257923 }
+    exec: |
+      bad=""
+      while IFS= read -r path; do
+        gid="$(stat -c %g "$path" 2>/dev/null || echo 99999)"
+        if test "$gid" -ge 1000; then bad="$path gid=$gid"; break; fi
+      done < <(find /lib /lib64 /usr/lib /usr/lib64 -xdev -type d -print 2>/dev/null)
+      echo "evidence=invalid_library_directory_group=${bad:-none}"
+      test -z "$bad"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-257923") }}
+
