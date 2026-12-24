@@ -56,13 +56,23 @@ command:
     title: "RHEL 9 debug-shell systemd service must be disabled."
     meta:
       stig_id: V-257786
-    exec: "test \"$(systemctl show debug-shell.service -p LoadState --value)\" = masked"
+    exec: |
+      val="$(systemctl show debug-shell.service -p LoadState --value 2>/dev/null)"
+      echo "evidence=debug_shell_load_state=${val:-<none>}"
+      test "$(systemctl show debug-shell.service -p LoadState --value)" = masked
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257786") }}
   V-257818-mask:
     title: "The kdump service on RHEL 9 must be disabled."
     meta:
       stig_id: V-257818
-    exec: "test \"$(systemctl show kdump -p LoadState --value)\" = masked"
+    exec: |
+      val="$(systemctl show kdump -p LoadState --value 2>/dev/null)"
+      echo "evidence=kdump_load_state=${val:-<none>}"
+      test "$(systemctl show kdump -p LoadState --value)" = masked
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257818") }}

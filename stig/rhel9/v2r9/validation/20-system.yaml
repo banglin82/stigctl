@@ -4,9 +4,13 @@ command:
     meta:
       stig_id: V-257777
     exec: |
+      val="$(head -n1 /etc/redhat-release 2>/dev/null)"
+      echo "evidence=redhat_release=${val:-<none>}"
       test -r /etc/redhat-release &&
       grep -Eq '^Red Hat Enterprise Linux release 9([.][0-9]+)?([[:space:]]|$)' /etc/redhat-release
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257777") }}
 
   V-257784:
@@ -14,40 +18,64 @@ command:
     meta:
       stig_id: V-257784
     exec: |
+      val="$(grep -RhsEi '^[[:space:]]*CtrlAltDelBurstAction[[:space:]]*=' /etc/systemd/system.conf /etc/systemd/system.conf.d 2>/dev/null | tr '\n' ';')"
+      echo "evidence=ctrl_alt_del_burst_lines=${val:-<none>}"
       grep -RhsEi '^[[:space:]]*CtrlAltDelBurstAction[[:space:]]*=[[:space:]]*none[[:space:]]*$'         /etc/systemd/system.conf /etc/systemd/system.conf.d 2>/dev/null | grep -q .
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257784") }}
 
   V-257785:
     title: "The x86 Ctrl-Alt-Delete key sequence must be disabled on RHEL 9."
     meta:
       stig_id: V-257785
-    exec: "test \"$(systemctl show ctrl-alt-del.target -p LoadState --value)\" = masked"
+    exec: |
+      val="$(systemctl show ctrl-alt-del.target -p LoadState --value 2>/dev/null)"
+      echo "evidence=ctrl_alt_del_load_state=${val:-<none>}"
+      test "$(systemctl show ctrl-alt-del.target -p LoadState --value)" = masked
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257785") }}
 
   V-257955:
     title: "There must be no shosts.equiv files on RHEL 9."
     meta:
       stig_id: V-257955
-    exec: "test -z \"$(find / -name shosts.equiv -type f -print -quit 2>/dev/null)\""
+    exec: |
+      found="$(find / -name shosts.equiv -type f -print -quit 2>/dev/null)"
+      echo "evidence=shosts_equiv=${found:-<none>}"
+      test -z "$found"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257955") }}
 
   V-257956:
     title: "There must be no .shosts files on RHEL 9."
     meta:
       stig_id: V-257956
-    exec: "test -z \"$(find / -name .shosts -type f -print -quit 2>/dev/null)\""
+    exec: |
+      found="$(find / -name .shosts -type f -print -quit 2>/dev/null)"
+      echo "evidence=dot_shosts=${found:-<none>}"
+      test -z "$found"
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257956") }}
 
   V-258059:
     title: "The root account must be the only account having unrestricted access to RHEL 9 system."
     meta:
       stig_id: V-258059
-    exec: "test \"$(awk -F: '$3 == 0 {print $1}' /etc/passwd)\" = root"
+    exec: |
+      val="$(awk -F: '$3 == 0 {print $1}' /etc/passwd 2>/dev/null | tr '\n' ' ')"
+      echo "evidence=uid_0_accounts=${val:-<none>}"
+      test "$(awk -F: '$3 == 0 {print $1}' /etc/passwd)" = root
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258059") }}
 
   V-258094:
@@ -64,8 +92,12 @@ command:
     meta:
       stig_id: V-257820
     exec: |
+      val="$(grep -E '^[[:space:]]*gpgcheck[[:space:]]*=' /etc/dnf/dnf.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=dnf_gpgcheck_lines=${val:-<none>}"
       grep -Eq '^[[:space:]]*gpgcheck[[:space:]]*=[[:space:]]*1[[:space:]]*$' /etc/dnf/dnf.conf
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257820") }}
 
   V-257821:
@@ -73,8 +105,12 @@ command:
     meta:
       stig_id: V-257821
     exec: |
+      val="$(grep -E '^[[:space:]]*localpkg_gpgcheck[[:space:]]*=' /etc/dnf/dnf.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=dnf_localpkg_gpgcheck_lines=${val:-<none>}"
       grep -Eq '^[[:space:]]*localpkg_gpgcheck[[:space:]]*=[[:space:]]*1[[:space:]]*$' /etc/dnf/dnf.conf
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257821") }}
 
   V-257822:
@@ -82,6 +118,20 @@ command:
     meta:
       stig_id: V-257822
     exec: |
+      count=0
+      bad=""
+      for repo in /etc/yum.repos.d/*.repo; do
+        test -e "$repo" || continue
+        count=$((count + 1))
+        val="$(awk '
+          function finish() { if (section != "" && value != "1") printf "%s:%s gpgcheck=%s;", FILENAME, section, (value == "" ? "<missing>" : value) }
+          /^[[:space:]]*\[[^]]+\][[:space:]]*$/ { finish(); section=$0; value=""; next }
+          /^[[:space:]]*gpgcheck[[:space:]]*=/ { value=$0; sub(/^[^=]*=/, "", value); gsub(/[[:space:]]/, "", value); if (section == "") section="<no-section>" }
+          END { finish() }
+        ' "$repo" 2>/dev/null)"
+        bad="$bad$val"
+      done
+      echo "evidence=repo_files=$count noncompliant_sections=${bad:-<none>}"
       found=0
       for repo in /etc/yum.repos.d/*.repo; do
         test -e "$repo" || continue
@@ -108,6 +158,8 @@ command:
       done
       test "$found" -eq 1
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257822") }}
 
   V-257789:
@@ -115,17 +167,25 @@ command:
     meta:
       stig_id: V-257789
     exec: |
+      ev_cfg=""
+      for candidate in /boot/grub2/grub.cfg /etc/grub2.cfg /etc/grub2-efi.cfg; do
+        test -r "$candidate" && ev_cfg="$candidate" && break
+      done
+      ev_line="$(test -n "$ev_cfg" && grep -E '^[[:space:]]*set[[:space:]]+superusers=' "$ev_cfg" | head -n1)"
+      echo "evidence=grub_cfg=${ev_cfg:-<none>} superusers_line=${ev_line:-<none>}"
       cfg=""
       for candidate in /boot/grub2/grub.cfg /etc/grub2.cfg /etc/grub2-efi.cfg; do
         test -r "$candidate" && cfg="$candidate" && break
       done
       test -n "$cfg" || exit 1
       superuser="$(grep -E '^[[:space:]]*set[[:space:]]+superusers=' "$cfg" | head -n1 | sed -E 's/.*superusers=["'\'']?([^"'\'']+)["'\'']?.*/\1/')"
-      test -n "$superuser"
+      test -n "$superuser" || exit 1
       case "$superuser" in
         root|admin|administrator) exit 1 ;;
       esac
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257789") }}
 
   V-257835:
@@ -133,6 +193,10 @@ command:
     meta:
       stig_id: V-257835
     exec: |
+      pkg="$(rpm -q tftp-server 2>/dev/null)"
+      unit="$(systemctl cat tftp.service 2>/dev/null | grep -E 'ExecStart=' | tr '\n' ';')"
+      args="$(grep -E '^[[:space:]]*server_args[[:space:]]*=' /etc/xinetd.d/tftp 2>/dev/null | tr '\n' ';')"
+      echo "evidence=package=${pkg:-<none>} exec_start=${unit:-<none>} xinetd_server_args=${args:-<none>}"
       if ! rpm -q tftp-server >/dev/null 2>&1; then
         exit 0
       fi
@@ -144,6 +208,8 @@ command:
       test -r /etc/xinetd.d/tftp &&
         grep -Eq '^[[:space:]]*server_args[[:space:]]*=.*(^|[[:space:]])-s[[:space:]]+/var/lib/tftpboot([[:space:]]|$)' /etc/xinetd.d/tftp
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-257835") }}
 
   V-258018:
@@ -151,6 +217,9 @@ command:
     meta:
       stig_id: V-258018
     exec: |
+      pkg="$(rpm -q gdm 2>/dev/null)"
+      val="$(grep -E '^[[:space:]]*AutomaticLogin(Enable)?[[:space:]]*=' /etc/gdm/custom.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=package=${pkg:-<none>} automatic_login_lines=${val:-<none>}"
       if ! rpm -q gdm >/dev/null 2>&1; then
         exit 0
       fi
@@ -158,4 +227,6 @@ command:
       grep -Eq '^[[:space:]]*AutomaticLoginEnable[[:space:]]*=[[:space:]]*false[[:space:]]*$' /etc/gdm/custom.conf &&
       ! grep -Eq '^[[:space:]]*AutomaticLogin[[:space:]]*=' /etc/gdm/custom.conf
     exit-status: 0
+    stdout:
+      - "evidence="
     skip: {{ not (index .Vars.enabled_rules "V-258018") }}
