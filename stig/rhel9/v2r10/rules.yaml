@@ -1,0 +1,5948 @@
+schema_version: 1
+
+rules:
+  V-257825:
+    title: RHEL 9 subscription-manager package must be installed.
+    rule_id: SV-257825r1268241
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257825
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257825
+  V-257827:
+    title: RHEL 9 must not have the sendmail package installed.
+    rule_id: SV-257827r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257827
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257827
+  V-257828:
+    title: RHEL 9 must not have the nfs-utils package installed.
+    rule_id: SV-257828r1044894
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257828
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257828
+  V-257831:
+    title: RHEL 9 must not have the telnet-server package installed.
+    rule_id: SV-257831r1044898
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257831
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257831
+  V-257832:
+    title: RHEL 9 must not have the gssproxy package installed.
+    rule_id: SV-257832r1155653
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257832
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257832
+  V-257833:
+    title: RHEL 9 must not have the iprutils package installed.
+    rule_id: SV-257833r1044902
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257833
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257833
+  V-257834:
+    title: RHEL 9 must not have the tuned package installed.
+    rule_id: SV-257834r1044904
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257834
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257834
+  V-257838:
+    title: RHEL 9 must have the openssl-pkcs11 package installed.
+    rule_id: SV-257838r1268228
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257838
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257838
+  V-257839:
+    title: RHEL 9 must have the gnutls-utils package installed.
+    rule_id: SV-257839r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257839
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257839
+  V-257840:
+    title: RHEL 9 must have the nss-tools package installed.
+    rule_id: SV-257840r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257840
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257840
+  V-257841:
+    title: RHEL 9 must have the rng-tools package installed.
+    rule_id: SV-257841r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257841
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257841
+  V-257842:
+    title: RHEL 9 must have the s-nail package installed.
+    rule_id: SV-257842r1044916
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257842
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257842
+  V-257935:
+    title: RHEL 9 must have the firewalld package installed.
+    rule_id: SV-257935r1262137
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257935
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257935
+  V-257943:
+    title: RHEL 9 must have the chrony package installed.
+    rule_id: SV-257943r1045001
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257943
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257943
+  V-257954:
+    title: RHEL 9 libreswan package must be installed.
+    rule_id: SV-257954r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257954
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257954
+  V-257980:
+    title: RHEL 9 must have the openssh-clients package installed.
+    rule_id: SV-257980r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257980
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257980
+  V-258035:
+    title: RHEL 9 must have the USBGuard package installed.
+    rule_id: SV-258035r1045125
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258035
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258035
+  V-258082:
+    title: RHEL 9 policycoreutils-python-utils package must be installed.
+    rule_id: SV-258082r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258082
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258082
+  V-258083:
+    title: RHEL 9 must have the sudo package installed.
+    rule_id: SV-258083r1045168
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258083
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258083
+  V-258124:
+    title: RHEL 9 must have the pcsc-lite package installed.
+    rule_id: SV-258124r1268242
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258124
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258124
+  V-258126:
+    title: RHEL 9 must have the opensc package installed.
+    rule_id: SV-258126r1268242
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258126
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258126
+  V-258134:
+    title: RHEL 9 must have the AIDE package installed.
+    rule_id: SV-258134r1262119
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258134
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258134
+  V-258140:
+    title: RHEL 9 must have the rsyslog package installed.
+    rule_id: SV-258140r1106460
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258140
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258140
+  V-258151:
+    title: RHEL 9 audit package must be installed.
+    rule_id: SV-258151r1268225
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258151
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258151
+  V-258175:
+    title: RHEL 9 audispd-plugins package must be installed.
+    rule_id: SV-258175r1045310
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258175
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258175
+  V-258234:
+    title: RHEL 9 must have the crypto-policies package installed.
+    rule_id: SV-258234r1184292
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258234
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258234
+  V-272488:
+    title: RHEL 9 must have the Postfix package installed.
+    rule_id: SV-272488r1155665
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-272488
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-272488
+  V-257782:
+    title: RHEL 9 must enable the hardware random number generator entropy gatherer service.
+    rule_id: SV-257782r1268251
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-257782
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: service
+      test: V-257782
+  V-257783:
+    title: RHEL 9 systemd-journald service must be enabled.
+    rule_id: SV-257783r991562
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-257783
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: service
+      test: V-257783
+  V-257786:
+    title: RHEL 9 debug-shell systemd service must be disabled.
+    rule_id: SV-257786r1044834
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-257786
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: command
+      test: V-257786-mask
+  V-257818:
+    title: The kdump service on RHEL 9 must be disabled.
+    rule_id: SV-257818r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-257818
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: command
+      test: V-257818-mask
+  V-257936:
+    title: The firewalld service on RHEL 9 must be active.
+    rule_id: SV-257936r1262138
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-257936
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: service
+      test: V-257936
+  V-257944:
+    title: RHEL 9 chronyd service must be enabled.
+    rule_id: SV-257944r1038944
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-257944
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: service
+      test: V-257944
+  V-258142:
+    title: The rsyslog service on RHEL 9 must be active.
+    rule_id: SV-258142r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-258142
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: service
+      test: V-258142
+  V-258152:
+    title: RHEL 9 audit service must be enabled.
+    rule_id: SV-258152r1268225
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-258152
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: service
+      test: V-258152
+  V-257797:
+    title: RHEL 9 must restrict access to the kernel message buffer.
+    rule_id: SV-257797r1262133
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257797
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257797
+  V-257798:
+    title: RHEL 9 must prevent kernel profiling by nonprivileged users.
+    rule_id: SV-257798r1262134
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257798
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257798
+  V-257799:
+    title: RHEL 9 must prevent the loading of a new kernel for later execution.
+    rule_id: SV-257799r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257799
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257799
+  V-257800:
+    title: RHEL 9 must restrict exposed kernel pointer addresses access.
+    rule_id: SV-257800r1198253
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257800
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257800
+  V-257801:
+    title: RHEL 9 must enable kernel parameters to enforce discretionary access control (DAC) on hardlinks.
+    rule_id: SV-257801r1155703
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257801
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257801
+  V-257802:
+    title: RHEL 9 must enable kernel parameters to enforce discretionary access (DAC) control on symlinks.
+    rule_id: SV-257802r1155706
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257802
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257802
+  V-257803:
+    title: RHEL 9 must disable the kernel.core_pattern.
+    rule_id: SV-257803r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257803
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257803
+  V-257809:
+    title: RHEL 9 must implement address space layout randomization (ASLR) to protect its memory from unauthorized code execution.
+    rule_id: SV-257809r1208769
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257809
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257809
+  V-257810:
+    title: RHEL 9 must disable access to network bpf system call from nonprivileged processes.
+    rule_id: SV-257810r1198253
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257810
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257810
+  V-257811:
+    title: RHEL 9 must restrict usage of ptrace to descendant processes.
+    rule_id: SV-257811r1198253
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257811
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257811
+  V-257816:
+    title: RHEL 9 must disable the use of user namespaces.
+    rule_id: SV-257816r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257816
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257816
+  V-257942:
+    title: RHEL 9 must enable hardening for the Berkeley Packet Filter just-in-time compiler.
+    rule_id: SV-257942r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257942
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: kernel-param
+      test: V-257942
+  V-257957:
+    title: RHEL 9 must be configured to use TCP syncookies.
+    rule_id: SV-257957r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257957
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257957
+  V-257958:
+    title: RHEL 9 must ignore Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirect messages.
+    rule_id: SV-257958r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257958
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257958
+  V-257959:
+    title: RHEL 9 must not forward Internet Protocol version 4 (IPv4) source-routed packets.
+    rule_id: SV-257959r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257959
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257959
+  V-257960:
+    title: RHEL 9 must log IPv4 packets with impossible addresses.
+    rule_id: SV-257960r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257960
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257960
+  V-257961:
+    title: RHEL 9 must log IPv4 packets with impossible addresses by default.
+    rule_id: SV-257961r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257961
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257961
+  V-257962:
+    title: RHEL 9 must use reverse path filtering on all IPv4 interfaces.
+    rule_id: SV-257962r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257962
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257962
+  V-257963:
+    title: RHEL 9 must prevent IPv4 Internet Control Message Protocol (ICMP) redirect messages from being accepted.
+    rule_id: SV-257963r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257963
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257963
+  V-257964:
+    title: RHEL 9 must not forward IPv4 source-routed packets by default.
+    rule_id: SV-257964r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257964
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257964
+  V-257965:
+    title: RHEL 9 must use a reverse-path filter for IPv4 network traffic when possible by default.
+    rule_id: SV-257965r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257965
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257965
+  V-257966:
+    title: RHEL 9 must not respond to Internet Control Message Protocol (ICMP) echoes sent to a broadcast address.
+    rule_id: SV-257966r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257966
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257966
+  V-257967:
+    title: RHEL 9 must limit the number of bogus Internet Control Message Protocol (ICMP) response errors logs.
+    rule_id: SV-257967r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257967
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257967
+  V-257968:
+    title: RHEL 9 must not send Internet Control Message Protocol (ICMP) redirects.
+    rule_id: SV-257968r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257968
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257968
+  V-257969:
+    title: RHEL 9 must not allow interfaces to perform Internet Control Message Protocol (ICMP) redirects by default.
+    rule_id: SV-257969r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257969
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257969
+  V-257970:
+    title: RHEL 9 must not enable IPv4 packet forwarding unless the system is a router.
+    rule_id: SV-257970r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257970
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257970
+  V-257971:
+    title: RHEL 9 must not accept router advertisements on all IPv6 interfaces.
+    rule_id: SV-257971r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257971
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257971
+  V-257972:
+    title: RHEL 9 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages.
+    rule_id: SV-257972r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257972
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257972
+  V-257973:
+    title: RHEL 9 must not forward IPv6 source-routed packets.
+    rule_id: SV-257973r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257973
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257973
+  V-257974:
+    title: RHEL 9 must not enable IPv6 packet forwarding unless the system is a router.
+    rule_id: SV-257974r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257974
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257974
+  V-257975:
+    title: RHEL 9 must not accept router advertisements on all IPv6 interfaces by default.
+    rule_id: SV-257975r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257975
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257975
+  V-257976:
+    title: RHEL 9 must prevent IPv6 Internet Control Message Protocol (ICMP) redirect messages from being accepted.
+    rule_id: SV-257976r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257976
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257976
+  V-257977:
+    title: RHEL 9 must not forward IPv6 source-routed packets by default.
+    rule_id: SV-257977r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257977
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: kernel-param
+      test: V-257977
+  V-257804:
+    title: RHEL 9 must be configured to disable the Asynchronous Transfer Mode kernel module.
+    rule_id: SV-257804r1044853
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257804
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: command
+      test: V-257804
+  V-257805:
+    title: RHEL 9 must be configured to disable the Controller Area Network kernel module.
+    rule_id: SV-257805r1044856
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257805
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: command
+      test: V-257805
+  V-257806:
+    title: RHEL 9 must be configured to disable the FireWire kernel module.
+    rule_id: SV-257806r1044859
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257806
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: command
+      test: V-257806
+  V-257807:
+    title: RHEL 9 must disable the Stream Control Transmission Protocol (SCTP) kernel module.
+    rule_id: SV-257807r1044862
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257807
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: command
+      test: V-257807
+  V-257808:
+    title: RHEL 9 must disable the Transparent Inter Process Communication (TIPC) kernel module.
+    rule_id: SV-257808r1044865
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-257808
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: command
+      test: V-257808
+  V-257777:
+    title: RHEL 9 must be a vendor-supported release.
+    rule_id: SV-257777r1268251
+    severity: high
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257777
+  V-257784:
+    title: The systemd Ctrl-Alt-Delete burst key sequence in RHEL 9 must be disabled.
+    rule_id: SV-257784r1262100
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257784
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257784
+  V-257785:
+    title: The x86 Ctrl-Alt-Delete key sequence must be disabled on RHEL 9.
+    rule_id: SV-257785r1044833
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257785
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257785
+  V-257826:
+    title: RHEL 9 must not have a File Transfer Protocol (FTP) server package installed.
+    rule_id: SV-257826r1208770
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-257826
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-257826
+  V-257955:
+    title: There must be no shosts.equiv files on RHEL 9.
+    rule_id: SV-257955r1268251
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257955
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257955
+  V-257956:
+    title: There must be no .shosts files on RHEL 9.
+    rule_id: SV-257956r1268251
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257956
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257956
+  V-258059:
+    title: The root account must be the only account having unrestricted access to RHEL 9 system.
+    rule_id: SV-258059r1268251
+    severity: high
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-258059
+  V-258094:
+    title: RHEL 9 must not allow blank or null passwords.
+    rule_id: SV-258094r1268251
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-258094
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-258094
+  V-257984:
+    title: RHEL 9 SSHD must not allow blank passwords.
+    rule_id: SV-257984r1268229
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/50-auth.yaml
+      step: V-257984
+    validation:
+      type: goss
+      file: validation/50-auth.yaml
+      resource: command
+      test: V-257984
+  V-257986:
+    title: RHEL 9 must enable the Pluggable Authentication Module (PAM) interface for SSHD.
+    rule_id: SV-257986r1045030
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/50-auth.yaml
+      step: V-257986
+    validation:
+      type: goss
+      file: validation/50-auth.yaml
+      resource: command
+      test: V-257986
+  V-258078:
+    title: RHEL 9 must use a Linux Security Module configured to enforce limits on system services.
+    rule_id: SV-258078r958944
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/50-auth.yaml
+      step: V-258078
+    validation:
+      type: goss
+      file: validation/50-auth.yaml
+      resource: command
+      test: V-258078
+  V-258230:
+    title: RHEL 9 must enable FIPS mode.
+    rule_id: SV-258230r1268222
+    severity: high
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-258230
+  V-258236:
+    title: RHEL 9 cryptographic policy must not be overridden.
+    rule_id: SV-258236r1101920
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-258236
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-258236
+  V-258241:
+    title: RHEL 9 must implement a FIPS 140-3-compliant systemwide cryptographic policy.
+    rule_id: SV-258241r1262108
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-258241
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-258241
+  V-257820:
+    title: RHEL 9 must check the GPG signature of software packages originating from external software repositories before installation.
+    rule_id: SV-257820r1286923
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257820
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257820
+  V-257821:
+    title: RHEL 9 must check the GPG signature of locally installed software packages before installation.
+    rule_id: SV-257821r1286926
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257821
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257821
+  V-257822:
+    title: RHEL 9 must have GPG signature verification enabled for all software repositories.
+    rule_id: SV-257822r1286929
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257822
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257822
+  V-270177:
+    title: The RHEL 9 SSH client must be configured to use only DoW-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.
+    rule_id: SV-270177r1268237
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-270177
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-270177
+  V-270178:
+    title: The RHEL 9 SSH client must be configured to use only DoW-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.
+    rule_id: SV-270178r1268237
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-270178
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-270178
+  V-257989:
+    title: The RHEL 9 SSH server must be configured to use only DoW-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+    rule_id: SV-257989r1268237
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-257989
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-257989
+  V-257991:
+    title: The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+    rule_id: SV-257991r1268237
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-257991
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-257991
+  V-257789:
+    title: RHEL 9 must require a unique superusers name upon booting into single-user and maintenance modes.
+    rule_id: SV-257789r1268226
+    severity: high
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257789
+  V-257835:
+    title: The Trivial File Transfer Protocol (TFTP) server must not be installed unless it is required, and if required, the RHEL 9 TFTP daemon must be configured to operate in secure mode.
+    rule_id: SV-257835r1268251
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-257835
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-257835
+  V-257879:
+    title: RHEL 9 local disk partitions must implement cryptographic mechanisms to prevent unauthorized disclosure or modification of all information that requires at rest protection.
+    rule_id: SV-257879r1045454
+    severity: high
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257879
+  V-258018:
+    title: RHEL 9 must not allow unattended or automatic logon via the graphical user interface.
+    rule_id: SV-258018r1045090
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-258018
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-258018
+  V-258232:
+    title: RHEL 9 IP tunnels must use FIPS 140-3 approved cryptographic algorithms.
+    rule_id: SV-258232r1268222
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-258232
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-258232
+  V-258242:
+    title: RHEL 9 must implement DoW-approved encryption in the bind package.
+    rule_id: SV-258242r1262158
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-258242
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-258242
+  V-257978:
+    title: All RHEL 9 networked systems must have SSH installed.
+    rule_id: SV-257978r1045013
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257978
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: package
+      test: V-257978
+  V-257979:
+    title: All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmission.
+    rule_id: SV-257979r958908
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257979
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: service
+      test: V-257979
+  V-257982:
+    title: RHEL 9 must log SSH connection attempts and failures to the server.
+    rule_id: SV-257982r1268219
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257982
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257982
+  V-257983:
+    title: RHEL 9 SSHD must accept public key authentication.
+    rule_id: SV-257983r1268228
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257983
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257983
+  V-257985:
+    title: RHEL 9 must not permit direct logons to the root account using remote access via SSH.
+    rule_id: SV-257985r1069364
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257985
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257985
+  V-257992:
+    title: RHEL 9 must not allow a noncertificate trusted host SSH logon to the system.
+    rule_id: SV-257992r1045047
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257992
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257992
+  V-257993:
+    title: RHEL 9 must not allow users to override SSH environment variables.
+    rule_id: SV-257993r1045049
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257993
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257993
+  V-257994:
+    title: RHEL 9 must force a frequent session key renegotiation for SSH connections to the server.
+    rule_id: SV-257994r1045051
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257994
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257994
+  V-257995:
+    title: RHEL 9 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive.
+    rule_id: SV-257995r1045053
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257995
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257995
+  V-257996:
+    title: RHEL 9 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive.
+    rule_id: SV-257996r1134915
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257996
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257996
+  V-257997:
+    title: RHEL 9 SSH server configuration file must be group-owned by root.
+    rule_id: SV-257997r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257997
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257997
+  V-257998:
+    title: The RHEL 9 SSH server configuration file must be owned by root.
+    rule_id: SV-257998r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257998
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257998
+  V-257999:
+    title: RHEL 9 SSH server configuration files' permissions must not be modified.
+    rule_id: SV-257999r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-257999
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-257999
+  V-258000:
+    title: RHEL 9 SSH private host key files must have mode 0600 or less permissive.
+    rule_id: SV-258000r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258000
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258000
+  V-258001:
+    title: RHEL 9 SSH public host key files must have mode 0644 or less permissive.
+    rule_id: SV-258001r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258001
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258001
+  V-258003:
+    title: RHEL 9 SSH daemon must not allow GSSAPI authentication.
+    rule_id: SV-258003r1045065
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258003
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258003
+  V-258004:
+    title: RHEL 9 SSH daemon must not allow Kerberos authentication.
+    rule_id: SV-258004r1045067
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258004
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258004
+  V-258005:
+    title: RHEL 9 SSH daemon must not allow rhosts authentication.
+    rule_id: SV-258005r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258005
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258005
+  V-258006:
+    title: RHEL 9 SSH daemon must not allow known hosts authentication.
+    rule_id: SV-258006r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258006
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258006
+  V-258007:
+    title: RHEL 9 SSH daemon must disable remote X connections for interactive users.
+    rule_id: SV-258007r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258007
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258007
+  V-258008:
+    title: RHEL 9 SSH daemon must perform strict mode checking of home directory configuration files.
+    rule_id: SV-258008r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258008
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258008
+  V-258009:
+    title: RHEL 9 SSH daemon must display the date and time of the last successful account logon upon an SSH logon.
+    rule_id: SV-258009r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258009
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258009
+  V-258011:
+    title: RHEL 9 SSH daemon must prevent remote hosts from connecting to the proxy display.
+    rule_id: SV-258011r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-258011
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-258011
+  V-258041:
+    title: RHEL 9 user account passwords for new users or password changes must have a 180-day maximum password lifetime restriction in /etc/login.defs.
+    rule_id: SV-258041r1268211
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258041
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258041
+  V-258091:
+    title: RHEL 9 must ensure the password complexity module in the system-auth file is configured for three retries or less.
+    rule_id: SV-258091r1208774
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258091
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258091
+  V-258095:
+    title: RHEL 9 must configure the use of the pam_faillock.so module in the /etc/pam.d/system-auth file.
+    rule_id: SV-258095r1045189
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258095
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258095
+  V-258096:
+    title: RHEL 9 must configure the use of the pam_faillock.so module in the /etc/pam.d/password-auth file.
+    rule_id: SV-258096r1045191
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258096
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258096
+  V-258097:
+    title: RHEL 9 must ensure the password complexity module is enabled in the password-auth file.
+    rule_id: SV-258097r1045193
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258097
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258097
+  V-258098:
+    title: RHEL 9 must ensure the password complexity module is enabled in the system-auth file.
+    rule_id: SV-258098r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258098
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258098
+  V-258101:
+    title: RHEL 9 must enforce password complexity rules for the root account.
+    rule_id: SV-258101r1045204
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258101
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258101
+  V-258102:
+    title: RHEL 9 must enforce password complexity by requiring that at least one lowercase character be used.
+    rule_id: SV-258102r1045207
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258102
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258102
+  V-258103:
+    title: RHEL 9 must enforce password complexity by requiring that at least one numeric character be used.
+    rule_id: SV-258103r1045210
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258103
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258103
+  V-258104:
+    title: RHEL 9 passwords for new users or password changes must have a 24 hours minimum password lifetime restriction in /etc/login.defs.
+    rule_id: SV-258104r1015104
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258104
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258104
+  V-258107:
+    title: RHEL 9 passwords must be created with a minimum of 15 characters.
+    rule_id: SV-258107r1262152
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258107
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258107
+  V-258109:
+    title: RHEL 9 must enforce password complexity by requiring that at least one special character be used.
+    rule_id: SV-258109r1045220
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258109
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258109
+  V-258110:
+    title: RHEL 9 must prevent the use of dictionary words for passwords.
+    rule_id: SV-258110r1045223
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258110
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258110
+  V-258111:
+    title: RHEL 9 must enforce password complexity by requiring that at least one uppercase character be used.
+    rule_id: SV-258111r1045226
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258111
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258111
+  V-258112:
+    title: RHEL 9 must require the change of at least eight characters when passwords are changed.
+    rule_id: SV-258112r1045229
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258112
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258112
+  V-258113:
+    title: RHEL 9 must require the maximum number of repeating characters of the same character class be limited to four when passwords are changed.
+    rule_id: SV-258113r1045232
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258113
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258113
+  V-258114:
+    title: RHEL 9 must require the maximum number of repeating characters be limited to three when passwords are changed.
+    rule_id: SV-258114r1045235
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258114
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258114
+  V-258115:
+    title: RHEL 9 must require the change of at least four character classes when passwords are changed.
+    rule_id: SV-258115r1045238
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258115
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258115
+  V-258117:
+    title: RHEL 9 must be configured to use the shadow file to store only encrypted representations of passwords.
+    rule_id: SV-258117r1015116
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258117
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258117
+  V-257885:
+    title: RHEL 9 /var/log directory must have mode 0755 or less permissive.
+    rule_id: SV-257885r1044953
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257885
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257885
+  V-257886:
+    title: RHEL 9 /var/log/messages file must have mode 0640 or less permissive.
+    rule_id: SV-257886r1044955
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257886
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257886
+  V-257887:
+    title: RHEL 9 audit tools must have a mode of 0755 or less permissive.
+    rule_id: SV-257887r991557
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257887
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257887
+  V-257891:
+    title: RHEL 9 /etc/group file must have mode 0644 or less permissive to prevent unauthorized access.
+    rule_id: SV-257891r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257891
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257891
+  V-257892:
+    title: RHEL 9 /etc/group- file must have mode 0644 or less permissive to prevent unauthorized access.
+    rule_id: SV-257892r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257892
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257892
+  V-257893:
+    title: RHEL 9 /etc/gshadow file must have mode 0000 or less permissive to prevent unauthorized access.
+    rule_id: SV-257893r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257893
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257893
+  V-257894:
+    title: RHEL 9 /etc/gshadow- file must have mode 0000 or less permissive to prevent unauthorized access.
+    rule_id: SV-257894r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257894
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257894
+  V-257895:
+    title: RHEL 9 /etc/passwd file must have mode 0644 or less permissive to prevent unauthorized access.
+    rule_id: SV-257895r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257895
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257895
+  V-257896:
+    title: RHEL 9 /etc/passwd- file must have mode 0644 or less permissive to prevent unauthorized access.
+    rule_id: SV-257896r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257896
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257896
+  V-257897:
+    title: RHEL 9 /etc/shadow- file must have mode 0000 or less permissive to prevent unauthorized access.
+    rule_id: SV-257897r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257897
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257897
+  V-257898:
+    title: RHEL 9 /etc/group file must be owned by root.
+    rule_id: SV-257898r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257898
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257898
+  V-257899:
+    title: RHEL 9 /etc/group file must be group-owned by root.
+    rule_id: SV-257899r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257899
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257899
+  V-257900:
+    title: RHEL 9 /etc/group- file must be owned by root.
+    rule_id: SV-257900r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257900
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257900
+  V-257901:
+    title: RHEL 9 /etc/group- file must be group-owned by root.
+    rule_id: SV-257901r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257901
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257901
+  V-257902:
+    title: RHEL 9 /etc/gshadow file must be owned by root.
+    rule_id: SV-257902r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257902
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257902
+  V-257903:
+    title: RHEL 9 /etc/gshadow file must be group-owned by root.
+    rule_id: SV-257903r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257903
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257903
+  V-257904:
+    title: RHEL 9 /etc/gshadow- file must be owned by root.
+    rule_id: SV-257904r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257904
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257904
+  V-257905:
+    title: RHEL 9 /etc/gshadow- file must be group-owned by root.
+    rule_id: SV-257905r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257905
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257905
+  V-257906:
+    title: RHEL 9 /etc/passwd file must be owned by root.
+    rule_id: SV-257906r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257906
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257906
+  V-257907:
+    title: RHEL 9 /etc/passwd file must be group-owned by root.
+    rule_id: SV-257907r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257907
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257907
+  V-257908:
+    title: RHEL 9 /etc/passwd- file must be owned by root.
+    rule_id: SV-257908r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257908
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257908
+  V-257909:
+    title: RHEL 9 /etc/passwd- file must be group-owned by root.
+    rule_id: SV-257909r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257909
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257909
+  V-257910:
+    title: RHEL 9 /etc/shadow file must be owned by root.
+    rule_id: SV-257910r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257910
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257910
+  V-257911:
+    title: RHEL 9 /etc/shadow file must be group-owned by root.
+    rule_id: SV-257911r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257911
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257911
+  V-257912:
+    title: RHEL 9 /etc/shadow- file must be owned by root.
+    rule_id: SV-257912r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257912
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257912
+  V-257913:
+    title: RHEL 9 /etc/shadow- file must be group-owned by root.
+    rule_id: SV-257913r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257913
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257913
+  V-257914:
+    title: RHEL 9 /var/log directory must be owned by root.
+    rule_id: SV-257914r1044969
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257914
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257914
+  V-257915:
+    title: RHEL 9 /var/log directory must be group-owned by root.
+    rule_id: SV-257915r1044971
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257915
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257915
+  V-257916:
+    title: RHEL 9 /var/log/messages file must be owned by root.
+    rule_id: SV-257916r1101916
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257916
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257916
+  V-257917:
+    title: RHEL 9 /var/log/messages file must be group-owned by root.
+    rule_id: SV-257917r1101914
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257917
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257917
+  V-257924:
+    title: RHEL 9 audit tools must be owned by root.
+    rule_id: SV-257924r991557
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-257924
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-257924
+  V-257925:
+    title: RHEL 9 audit tools must be group-owned by root.
+    rule_id: SV-257925r991557
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-257925
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-257925
+  V-258141:
+    title: RHEL 9 must have the packages required for encrypting offloaded audit logs installed.
+    rule_id: SV-258141r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-258141
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: package
+      test: V-258141
+  V-258143:
+    title: RHEL 9 must be configured so that the rsyslog daemon does not accept log messages from other servers unless the server is being used for log aggregation.
+    rule_id: SV-258143r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/60-logging.yaml
+      step: V-258143
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258143
+  V-258144:
+    title: All RHEL 9 remote access methods must be monitored.
+    rule_id: SV-258144r1268219
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/60-logging.yaml
+      step: V-258144
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258144
+  V-258146:
+    title: RHEL 9 must authenticate the remote logging server for offloading audit logs via rsyslog.
+    rule_id: SV-258146r1045288
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/60-logging.yaml
+      step: V-258146
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258146
+  V-258147:
+    title: RHEL 9 must encrypt the transfer of audit records offloaded onto a different system or media from the system being audited via rsyslog.
+    rule_id: SV-258147r1045290
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/60-logging.yaml
+      step: V-258147
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258147
+  V-258148:
+    title: RHEL 9 must encrypt via the gtls driver the transfer of audit records offloaded onto a different system or media from the system being audited via rsyslog.
+    rule_id: SV-258148r1045292
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/60-logging.yaml
+      step: V-258148
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258148
+  V-258149:
+    title: RHEL 9 must be configured to forward audit records via TCP to a different system or media from the system being audited via rsyslog.
+    rule_id: SV-258149r1155580
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258149
+  V-258150:
+    title: RHEL 9 must use cron logging.
+    rule_id: SV-258150r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/60-logging.yaml
+      step: V-258150
+    validation:
+      type: goss
+      file: validation/60-logging.yaml
+      resource: command
+      test: V-258150
+  V-258165:
+    title: RHEL 9 audit logs must be group-owned by root or by a restricted logging group to prevent unauthorized read access.
+    rule_id: SV-258165r958434
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258165
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258165
+  V-258166:
+    title: RHEL 9 audit log directory must be owned by root to prevent unauthorized read access.
+    rule_id: SV-258166r1045303
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258166
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258166
+  V-258167:
+    title: RHEL 9 audit logs file must have mode 0600 or less permissive to prevent unauthorized access to the audit log.
+    rule_id: SV-258167r1155630
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258167
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258167
+  V-258168:
+    title: RHEL 9 must periodically flush audit records to disk to prevent the loss of audit records.
+    rule_id: SV-258168r958428
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258168
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258168
+  V-258169:
+    title: RHEL 9 must produce audit records containing information to establish the identity of any individual or process associated with the event.
+    rule_id: SV-258169r991556
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258169
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258169
+  V-258170:
+    title: RHEL 9 must write audit records to disk.
+    rule_id: SV-258170r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258170
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258170
+  V-258171:
+    title: RHEL 9 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited.
+    rule_id: SV-258171r1262122
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258171
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258171
+  V-257888:
+    title: RHEL 9 permissions of cron configuration files and directories must not be modified from the operating system defaults.
+    rule_id: SV-257888r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257888
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257888
+  V-257926:
+    title: RHEL 9 cron configuration files directory must be owned by root.
+    rule_id: SV-257926r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257926
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257926
+  V-257927:
+    title: RHEL 9 cron configuration files directory must be group-owned by root.
+    rule_id: SV-257927r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257927
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257927
+  V-258072:
+    title: RHEL 9 must define default permissions for the bash shell.
+    rule_id: SV-258072r1184320
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258072
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258072
+  V-258073:
+    title: RHEL 9 must define default permissions for the c shell.
+    rule_id: SV-258073r1184322
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258073
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258073
+  V-258074:
+    title: RHEL 9 must define default permissions for all authenticated users in such a way that the user can only read and modify their own files.
+    rule_id: SV-258074r991590
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258074
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258074
+  V-258075:
+    title: RHEL 9 must define default permissions for the system default profile.
+    rule_id: SV-258075r1184324
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258075
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258075
+  V-258084:
+    title: RHEL 9 must require reauthentication when using the "sudo" command.
+    rule_id: SV-258084r1262115
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258084
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258084
+  V-258085:
+    title: RHEL 9 must use the invoking user's password for privilege escalation when using "sudo".
+    rule_id: SV-258085r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258085
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258085
+  V-258106:
+    title: RHEL 9 must require users to provide a password for privilege escalation.
+    rule_id: SV-258106r1102061
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258106
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258106
+  V-258164:
+    title: RHEL 9 audit system must audit local events.
+    rule_id: SV-258164r1268225
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258164
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258164
+  V-272496:
+    title: RHEL 9 must elevate the SELinux context when an administrator calls the sudo command.
+    rule_id: SV-272496r1155582
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-272496
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-272496
+  V-258176:
+    title: RHEL 9 must audit uses of the "execve" system call.
+    rule_id: SV-258176r1155595
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258176
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258176
+
+  V-258177:
+    title: RHEL 9 must audit all uses of the chmod, fchmod, and fchmodat system calls.
+    rule_id: SV-258177r1155597
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258177
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258177
+
+  V-258178:
+    title: RHEL 9 must audit all uses of the chown, fchown, fchownat, and lchown system calls.
+    rule_id: SV-258178r1155599
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258178
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258178
+
+  V-258179:
+    title: RHEL 9 must audit all uses of the setxattr, fsetxattr, lsetxattr, removexattr, fremovexattr, and lremovexattr system calls.
+    rule_id: SV-258179r1155601
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258179
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258179
+
+  V-258180:
+    title: RHEL 9 must audit all uses of umount system calls.
+    rule_id: SV-258180r1045325
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258180
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258180
+
+  V-258181:
+    title: RHEL 9 must audit all uses of the chacl command.
+    rule_id: SV-258181r1045328
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258181
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258181
+
+  V-258182:
+    title: RHEL 9 must audit all uses of the setfacl command.
+    rule_id: SV-258182r1045331
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258182
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258182
+
+  V-258183:
+    title: RHEL 9 must audit all uses of the chcon command.
+    rule_id: SV-258183r1045334
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258183
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258183
+
+  V-258184:
+    title: RHEL 9 must audit all uses of the semanage command.
+    rule_id: SV-258184r1045337
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258184
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258184
+
+  V-258185:
+    title: RHEL 9 must audit all uses of the setfiles command.
+    rule_id: SV-258185r1045340
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258185
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258185
+
+  V-258186:
+    title: RHEL 9 must audit all uses of the setsebool command.
+    rule_id: SV-258186r1045343
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258186
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258186
+
+  V-258187:
+    title: RHEL 9 must audit all uses of the rename, unlink, rmdir, renameat, and unlinkat system calls.
+    rule_id: SV-258187r1155603
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258187
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258187
+
+  V-258188:
+    title: RHEL 9 must audit all uses of the truncate, ftruncate, creat, open, openat, and open_by_handle_at system calls.
+    rule_id: SV-258188r1155605
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258188
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258188
+
+  V-258189:
+    title: RHEL 9 must audit all uses of the delete_module system call.
+    rule_id: SV-258189r1155607
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258189
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258189
+
+  V-258190:
+    title: RHEL 9 must audit all uses of the init_module and finit_module system calls.
+    rule_id: SV-258190r1155609
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258190
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258190
+
+  V-258191:
+    title: RHEL 9 must audit all uses of the chage command.
+    rule_id: SV-258191r1045358
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258191
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258191
+
+  V-258192:
+    title: RHEL 9 must audit all uses of the chsh command.
+    rule_id: SV-258192r1045361
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258192
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258192
+
+  V-258193:
+    title: RHEL 9 must audit all uses of the crontab command.
+    rule_id: SV-258193r1045364
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258193
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258193
+
+  V-258194:
+    title: RHEL 9 must audit all uses of the gpasswd command.
+    rule_id: SV-258194r1262123
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258194
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258194
+
+  V-258195:
+    title: RHEL 9 must audit all uses of the kmod command.
+    rule_id: SV-258195r1045370
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258195
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258195
+
+  V-258196:
+    title: RHEL 9 must audit all uses of the newgrp command.
+    rule_id: SV-258196r1045373
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258196
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258196
+
+  V-258197:
+    title: RHEL 9 must audit all uses of the pam_timestamp_check command.
+    rule_id: SV-258197r1045376
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258197
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258197
+
+  V-258198:
+    title: RHEL 9 must audit all uses of the passwd command.
+    rule_id: SV-258198r1262124
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258198
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258198
+
+  V-258199:
+    title: RHEL 9 must audit all uses of the postdrop command.
+    rule_id: SV-258199r1045382
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258199
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258199
+
+  V-258200:
+    title: RHEL 9 must audit all uses of the postqueue command.
+    rule_id: SV-258200r1045385
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258200
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258200
+
+  V-258201:
+    title: RHEL 9 must audit all uses of the ssh-agent command.
+    rule_id: SV-258201r1045388
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258201
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258201
+
+  V-258202:
+    title: RHEL 9 must audit all uses of the ssh-keysign command.
+    rule_id: SV-258202r1045391
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258202
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258202
+
+  V-258203:
+    title: RHEL 9 must audit all uses of the su command.
+    rule_id: SV-258203r1045394
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258203
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258203
+
+  V-258204:
+    title: RHEL 9 must audit all uses of the sudo command.
+    rule_id: SV-258204r1045397
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258204
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258204
+
+  V-258205:
+    title: RHEL 9 must audit all uses of the sudoedit command.
+    rule_id: SV-258205r1045400
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258205
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258205
+
+  V-258206:
+    title: RHEL 9 must audit all uses of the unix_chkpwd command.
+    rule_id: SV-258206r1045403
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258206
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258206
+
+  V-258207:
+    title: RHEL 9 must audit all uses of the unix_update command.
+    rule_id: SV-258207r1045406
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258207
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258207
+
+  V-258208:
+    title: RHEL 9 must audit all uses of the userhelper command.
+    rule_id: SV-258208r1045409
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258208
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258208
+
+  V-258209:
+    title: RHEL 9 must audit all uses of the usermod command.
+    rule_id: SV-258209r1045412
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258209
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258209
+
+  V-258210:
+    title: RHEL 9 must audit all uses of the mount command.
+    rule_id: SV-258210r1045415
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258210
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258210
+
+  V-258211:
+    title: Successful/unsuccessful uses of the init command in RHEL 9 must generate an audit record.
+    rule_id: SV-258211r1045418
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258211
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258211
+
+  V-258212:
+    title: Successful/unsuccessful uses of the poweroff command in RHEL 9 must generate an audit record.
+    rule_id: SV-258212r1045421
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258212
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258212
+
+  V-258213:
+    title: Successful/unsuccessful uses of the reboot command in RHEL 9 must generate an audit record.
+    rule_id: SV-258213r1045424
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258213
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258213
+
+  V-258214:
+    title: Successful/unsuccessful uses of the shutdown command in RHEL 9 must generate an audit record.
+    rule_id: SV-258214r1045427
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258214
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258214
+
+  V-258215:
+    title: Successful/unsuccessful uses of the umount system call in RHEL 9 must generate an audit record.
+    rule_id: SV-258215r1155611
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258215
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258215
+
+  V-258216:
+    title: Successful/unsuccessful uses of the umount2 system call in RHEL 9 must generate an audit record.
+    rule_id: SV-258216r1155613
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258216
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258216
+
+  V-258217:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.
+    rule_id: SV-258217r1210919
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258217
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258217
+
+  V-258218:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.d/directory.
+    rule_id: SV-258218r1210920
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258218
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258218
+
+  V-258219:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/group.
+    rule_id: SV-258219r1210921
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258219
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258219
+
+  V-258220:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/gshadow.
+    rule_id: SV-258220r1210922
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258220
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258220
+
+  V-258221:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/security/opasswd.
+    rule_id: SV-258221r1262128
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258221
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258221
+
+  V-258222:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/passwd.
+    rule_id: SV-258222r1210924
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258222
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258222
+
+  V-258223:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/shadow.
+    rule_id: SV-258223r1210925
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258223
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258223
+
+  V-258224:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/faillock.
+    rule_id: SV-258224r1210926
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258224
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258224
+
+  V-258225:
+    title: RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/lastlog.
+    rule_id: SV-258225r1210927
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258225
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258225
+
+  V-258228:
+    title: RHEL 9 audit system must protect logon UIDs from unauthorized change.
+    rule_id: SV-258228r991572
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258228
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258228
+
+  V-258229:
+    title: RHEL 9 audit system must protect auditing rules from unauthorized change.
+    rule_id: SV-258229r958434
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258229
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258229
+
+  V-279936:
+    title: RHEL 9 must audit any script or executable called by cron as root or by any privileged user.
+    rule_id: SV-279936r1210929
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-279936
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-279936
+  V-258153:
+    title: RHEL 9 audit system must take appropriate action when an error writing to the audit storage volume occurs.
+    rule_id: SV-258153r1038966
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258153
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258153
+
+  V-258154:
+    title: RHEL 9 audit system must take appropriate action when the audit storage volume is full.
+    rule_id: SV-258154r1038966
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258154
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258154
+
+  V-258156:
+    title: RHEL 9 must take action when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity.
+    rule_id: SV-258156r1106364
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258156
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258156
+
+  V-258157:
+    title: RHEL 9 must notify the system administrator (SA) and information system security officer (ISSO) (at a minimum) when allocated audit record storage volume reaches 75 percent utilization.
+    rule_id: SV-258157r1134932
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258157
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258157
+
+  V-258158:
+    title: RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the audit record storage capacity.
+    rule_id: SV-258158r1263516
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258158
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258158
+
+  V-258159:
+    title: RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the repository maximum audit record storage capacity.
+    rule_id: SV-258159r971542
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258159
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258159
+
+  V-258160:
+    title: RHEL 9 audit system must take appropriate action when the audit files have reached maximum size.
+    rule_id: SV-258160r1038966
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258160
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258160
+
+  V-258161:
+    title: RHEL 9 must label all offloaded audit logs before sending them to the central log server.
+    rule_id: SV-258161r958416
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258161
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258161
+
+  V-258162:
+    title: RHEL 9 must take appropriate action when the internal event queue is full.
+    rule_id: SV-258162r1184331
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258162
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258162
+
+  V-258163:
+    title: RHEL 9 System Administrator (SA) and/or information system security officer (ISSO) (at a minimum) must be alerted of an audit processing failure event.
+    rule_id: SV-258163r958424
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258163
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258163
+
+  V-258173:
+    title: RHEL 9 must allocate an audit_backlog_limit of sufficient size to capture processes that start prior to the audit daemon.
+    rule_id: SV-258173r1101933
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258173
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258173
+
+  V-258155:
+    title: RHEL 9 must allocate audit record storage capacity to store at least one week's worth of audit records.
+    rule_id: SV-258155r1045300
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258155
+
+  V-258174:
+    title: RHEL 9 must have mail aliases to notify the information system security officer (ISSO) and system administrator (SA) (at a minimum) in the event of an audit processing failure.
+    rule_id: SV-258174r958424
+    severity: medium
+    status: manual
+    remediation: {}
+    validation: {}
+  V-257778:
+    title: RHEL 9 vendor packaged system security patches and updates must be installed and up to date.
+    rule_id: SV-257778r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257778
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257778
+
+  V-257779:
+    title: RHEL 9 must display the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a command line user logon.
+    rule_id: SV-257779r1268215
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257779
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257779
+
+  V-257781:
+    title: The graphical display manager must not be the default target on RHEL 9 unless approved.
+    rule_id: SV-257781r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257781
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257781
+
+  V-257788:
+    title: RHEL 9 must disable the ability of systemd to spawn an interactive boot process.
+    rule_id: SV-257788r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257788
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257788
+
+  V-257790:
+    title: RHEL 9 /boot/grub2/grub.cfg file must be group-owned by root.
+    rule_id: SV-257790r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257790
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257790
+
+  V-257791:
+    title: RHEL 9 /boot/grub2/grub.cfg file must be owned by root.
+    rule_id: SV-257791r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257791
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257791
+
+  V-257792:
+    title: RHEL 9 must disable virtual system calls.
+    rule_id: SV-257792r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257792
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257792
+
+  V-257793:
+    title: RHEL 9 must clear the page allocator to prevent use-after-free attacks.
+    rule_id: SV-257793r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257793
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257793
+
+  V-257794:
+    title: RHEL 9 must clear memory when it is freed to prevent use-after-free attacks.
+    rule_id: SV-257794r1069362
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257794
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257794
+
+  V-257795:
+    title: RHEL 9 must enable mitigations against processor-based vulnerabilities.
+    rule_id: SV-257795r1044845
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257795
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257795
+
+  V-257796:
+    title: RHEL 9 must enable auditing of processes that start prior to the audit daemon.
+    rule_id: SV-257796r1044847
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/15-boot-system.yaml
+      step: V-257796
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257796
+
+  V-257787:
+    title: RHEL 9 must require authentication upon booting into single-user and maintenance modes.
+    rule_id: SV-257787r1268226
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/15-boot-system.yaml
+      resource: command
+      test: V-257787
+  V-257812:
+    title: RHEL 9 must disable core dump backtraces.
+    rule_id: SV-257812r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257812
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257812
+
+  V-257813:
+    title: RHEL 9 must disable storing core dumps.
+    rule_id: SV-257813r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257813
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257813
+
+  V-257814:
+    title: RHEL 9 must disable core dumps for all users.
+    rule_id: SV-257814r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257814
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257814
+
+  V-257815:
+    title: RHEL 9 must disable acquiring, saving, and processing core dumps.
+    rule_id: SV-257815r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257815
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257815
+
+  V-257817:
+    title: RHEL 9 must implement nonexecutable data to protect its memory from unauthorized code execution.
+    rule_id: SV-257817r1069383
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257817
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257817
+
+  V-257819:
+    title: RHEL 9 must ensure cryptographic verification of vendor software packages.
+    rule_id: SV-257819r1268241
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257819
+
+  V-257823:
+    title: RHEL 9 must be configured so that the cryptographic hashes of system files match vendor values.
+    rule_id: SV-257823r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257823
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257823
+
+  V-257824:
+    title: RHEL 9 must remove all software components after updated versions have been installed.
+    rule_id: SV-257824r1286932
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257824
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257824
+
+  V-257830:
+    title: RHEL 9 must not install packages from the Extra Packages for Enterprise Linux (EPEL) repository.
+    rule_id: SV-257830r1134906
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257830
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257830
+
+  V-257837:
+    title: A graphical display manager must not be installed on RHEL 9 unless approved.
+    rule_id: SV-257837r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257837
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257837
+
+  V-257880:
+    title: RHEL 9 must disable mounting of cramfs.
+    rule_id: SV-257880r1044951
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257880
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257880
+
+  V-257882:
+    title: RHEL 9 system commands must have mode 755 or less permissive.
+    rule_id: SV-257882r991560
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257882
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257882
+
+  V-257883:
+    title: RHEL 9 library directories must have mode 755 or less permissive.
+    rule_id: SV-257883r991560
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257883
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257883
+
+  V-257884:
+    title: RHEL 9 library files must have mode 755 or less permissive.
+    rule_id: SV-257884r1106306
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257884
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257884
+
+  V-257889:
+    title: All RHEL 9 local initialization files must have mode 0740 or less permissive.
+    rule_id: SV-257889r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257889
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257889
+
+  V-257890:
+    title: All RHEL 9 local interactive user home directories must have mode 0750 or less permissive.
+    rule_id: SV-257890r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257890
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257890
+
+  V-257918:
+    title: RHEL 9 system commands must be owned by root.
+    rule_id: SV-257918r1044977
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257918
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257918
+
+  V-257920:
+    title: RHEL 9 library files must be owned by root.
+    rule_id: SV-257920r1101926
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257920
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257920
+
+  V-257922:
+    title: RHEL 9 library directories must be owned by root.
+    rule_id: SV-257922r1044988
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257922
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257922
+
+  V-257929:
+    title: A sticky bit must be set on all RHEL 9 public directories.
+    rule_id: SV-257929r1268233
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257929
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257929
+
+  V-257930:
+    title: All RHEL 9 local files and directories must have a valid group owner.
+    rule_id: SV-257930r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257930
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257930
+
+  V-257931:
+    title: All RHEL 9 local files and directories must have a valid owner.
+    rule_id: SV-257931r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257931
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257931
+
+  V-257932:
+    title: RHEL 9 must be configured so that all system device files are correctly labeled to prevent unauthorized modification.
+    rule_id: SV-257932r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257932
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257932
+
+  V-257934:
+    title: RHEL 9 /etc/shadow file must have mode 0000 to prevent unauthorized access.
+    rule_id: SV-257934r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257934
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257934
+
+  V-257941:
+    title: RHEL 9 network interfaces must not be in promiscuous mode.
+    rule_id: SV-257941r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257941
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257941
+
+  V-257946:
+    title: RHEL 9 must disable the chrony daemon from acting as a server.
+    rule_id: SV-257946r1184307
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257946
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257946
+
+  V-257947:
+    title: RHEL 9 must disable network management of the chrony daemon.
+    rule_id: SV-257947r958480
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257947
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257947
+
+  V-257948:
+    title: RHEL 9 systems using Domain Name Servers (DNS) resolution must have at least two name servers configured.
+    rule_id: SV-257948r1268251
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257948
+
+  V-257949:
+    title: RHEL 9 must configure a DNS processing mode in Network Manager.
+    rule_id: SV-257949r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257949
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257949
+
+  V-257951:
+    title: RHEL 9 must be configured to prevent unrestricted mail relaying.
+    rule_id: SV-257951r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257951
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257951
+
+  V-257953:
+    title: RHEL 9 must forward mail from postmaster to the root account using a postfix alias.
+    rule_id: SV-257953r958424
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257953
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257953
+
+  V-257981:
+    title: RHEL 9 must display the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a SSH logon.
+    rule_id: SV-257981r1268215
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-257981
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257981
+
+  V-257919:
+    title: RHEL 9 system commands must be group-owned by root or a system account.
+    rule_id: SV-257919r1044979
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257919
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257919
+
+  V-257921:
+    title: RHEL 9 library files must be group-owned by root or a system account.
+    rule_id: SV-257921r1106308
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257921
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257921
+
+  V-257923:
+    title: RHEL 9 library directories must be group-owned by root or a system account.
+    rule_id: SV-257923r1044991
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/20-filesystem.yaml
+      step: V-257923
+    validation:
+      type: goss
+      file: validation/20-filesystem.yaml
+      resource: command
+      test: V-257923
+
+  V-257928:
+    title: All RHEL 9 world-writable directories must be owned by root, sys, bin, or an application user.
+    rule_id: SV-257928r1268251
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257928
+
+  V-257937:
+    title: The RHEL 9 firewall must employ a deny-all, allow-by-exception policy for allowing connections to other systems.
+    rule_id: SV-257937r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257937
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: command
+      test: V-257937
+
+  V-257939:
+    title: RHEL 9 must protect against or limit the effects of denial-of-service (DoS) attacks by ensuring rate-limiting measures on impacted network interfaces are implemented.
+    rule_id: SV-257939r1044997
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/80-network.yaml
+      step: V-257939
+    validation:
+      type: goss
+      file: validation/80-network.yaml
+      resource: command
+      test: V-257939
+
+  V-257940:
+    title: RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List (CAL) and vulnerability assessments.
+    rule_id: SV-257940r1106312
+    severity: medium
+    status: manual
+    remediation: {}
+    validation: {}
+
+  V-257945:
+    title: RHEL 9 must securely compare internal information system clocks at least every 24 hours.
+    rule_id: SV-257945r1262140
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-257945
+
+  V-257950:
+    title: RHEL 9 must not have unauthorized IP tunnels configured.
+    rule_id: SV-257950r1268251
+    severity: medium
+    status: manual
+    remediation: {}
+    validation: {}
+  V-258012:
+    title: RHEL 9 must enable the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a graphical user logon.
+    rule_id: SV-258012r1268215
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258012
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258012
+
+  V-258013:
+    title: RHEL 9 must prevent a user from overriding the banner-message-enable setting for the graphical user interface.
+    rule_id: SV-258013r1268215
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258013
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258013
+
+  V-258014:
+    title: RHEL 9 must disable the graphical user interface automount function unless required.
+    rule_id: SV-258014r1045084
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258014
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258014
+
+  V-258015:
+    title: RHEL 9 must prevent a user from overriding the disabling of the graphical user interface automount function.
+    rule_id: SV-258015r1045086
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258015
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258015
+
+  V-258016:
+    title: RHEL 9 must disable the graphical user interface autorun function unless required.
+    rule_id: SV-258016r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258016
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258016
+
+  V-258017:
+    title: RHEL 9 must prevent a user from overriding the disabling of the graphical user interface autorun function.
+    rule_id: SV-258017r1155688
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258017
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258017
+
+  V-258019:
+    title: RHEL 9 must be able to initiate directly a session lock for all connection types using smart card when the smart card is removed.
+    rule_id: SV-258019r1045092
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258019
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258019
+
+  V-258020:
+    title: RHEL 9 must prevent a user from overriding the disabling of the graphical user smart card removal action.
+    rule_id: SV-258020r1045094
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258020
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258020
+
+  V-258021:
+    title: RHEL 9 must enable a user session lock until that user re-establishes access using established identification and authentication procedures for graphical user sessions.
+    rule_id: SV-258021r1015088
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258021
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258021
+
+  V-258022:
+    title: RHEL 9 must prevent a user from overriding the screensaver lock-enabled setting for the graphical user interface.
+    rule_id: SV-258022r1045097
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258022
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258022
+
+  V-258023:
+    title: RHEL 9 must automatically lock graphical user sessions after 10 minutes of inactivity.
+    rule_id: SV-258023r1155656
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258023
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258023
+
+  V-258024:
+    title: RHEL 9 must prevent a user from overriding the session idle-delay setting for the graphical user interface.
+    rule_id: SV-258024r1045100
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258024
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258024
+
+  V-258025:
+    title: RHEL 9 must initiate a session lock for graphical user interfaces when the screensaver is activated.
+    rule_id: SV-258025r958402
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258025
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258025
+
+  V-258026:
+    title: RHEL 9 must prevent a user from overriding the session lock-delay setting for the graphical user interface.
+    rule_id: SV-258026r1045103
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258026
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258026
+
+  V-258027:
+    title: RHEL 9 must conceal, via the session lock, information previously visible on the display with a publicly viewable image.
+    rule_id: SV-258027r1045106
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258027
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258027
+
+  V-258028:
+    title: RHEL 9 effective dconf policy must match the policy keyfiles.
+    rule_id: SV-258028r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258028
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258028
+
+  V-258029:
+    title: RHEL 9 must disable the ability of a user to restart the system from the login screen.
+    rule_id: SV-258029r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258029
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258029
+
+  V-258030:
+    title: RHEL 9 must prevent a user from overriding the disable-restart-buttons setting for the graphical user interface.
+    rule_id: SV-258030r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258030
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258030
+
+  V-258031:
+    title: RHEL 9 must disable the ability of a user to accidentally press Ctrl-Alt-Del and cause a system to shut down or reboot.
+    rule_id: SV-258031r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258031
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258031
+
+  V-258032:
+    title: RHEL 9 must prevent a user from overriding the Ctrl-Alt-Del sequence settings for the graphical user interface.
+    rule_id: SV-258032r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258032
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258032
+
+  V-258033:
+    title: RHEL 9 must disable the user list at logon for graphical user interfaces.
+    rule_id: SV-258033r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258033
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258033
+
+  V-258034:
+    title: RHEL 9 must be configured to disable USB mass storage.
+    rule_id: SV-258034r1051267
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258034
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258034
+
+  V-258036:
+    title: RHEL 9 must have the USBGuard package enabled.
+    rule_id: SV-258036r1014861
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258036
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258036
+
+  V-258037:
+    title: RHEL 9 must enable Linux audit logging for the USBGuard daemon.
+    rule_id: SV-258037r1268225
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258037
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258037
+
+  V-258038:
+    title: RHEL 9 must block unauthorized peripherals before establishing a connection.
+    rule_id: SV-258038r1045128
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258038
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258038
+
+  V-258039:
+    title: RHEL 9 Bluetooth must be disabled.
+    rule_id: SV-258039r1262150
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258039
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258039
+
+  V-258040:
+    title: RHEL 9 wireless network adapters must be disabled.
+    rule_id: SV-258040r1262151
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-258040
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-258040
+  V-258042:
+    title: RHEL 9 user account passwords must have a 180-day maximum password lifetime restriction.
+    rule_id: SV-258042r1268211
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258042
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258042
+
+  V-258043:
+    title: All RHEL 9 local interactive user accounts must be assigned a home directory upon creation.
+    rule_id: SV-258043r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258043
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258043
+
+  V-258045:
+    title: RHEL 9 duplicate User IDs (UIDs) must not exist for interactive users.
+    rule_id: SV-258045r958482
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258045
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258045
+
+  V-258046:
+    title: RHEL 9 system accounts must not have an interactive login shell.
+    rule_id: SV-258046r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258046
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258046
+
+  V-258048:
+    title: All RHEL 9 interactive users must have a primary group that exists.
+    rule_id: SV-258048r1069380
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258048
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258048
+
+  V-258049:
+    title: RHEL 9 must disable account identifiers (individuals, groups, roles, and devices) after 35 days of inactivity.
+    rule_id: SV-258049r1015092
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258049
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258049
+
+  V-258051:
+    title: All RHEL 9 local interactive users must have a home directory assigned in the /etc/passwd file.
+    rule_id: SV-258051r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258051
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258051
+
+  V-258052:
+    title: All RHEL 9 local interactive user home directories defined in the /etc/passwd file must exist.
+    rule_id: SV-258052r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258052
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258052
+
+  V-258053:
+    title: All RHEL 9 local interactive user home directories must be group-owned by the home directory owner's primary group.
+    rule_id: SV-258053r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258053
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258053
+
+  V-258054:
+    title: RHEL 9 must automatically lock an account when three unsuccessful logon attempts occur.
+    rule_id: SV-258054r958736
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258054
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258054
+
+  V-258056:
+    title: RHEL 9 must automatically lock an account when three unsuccessful logon attempts occur during a 15-minute time period.
+    rule_id: SV-258056r1045143
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258056
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258056
+
+  V-258057:
+    title: RHEL 9 must maintain an account lock until the locked account is released by an administrator.
+    rule_id: SV-258057r1045146
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258057
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258057
+
+  V-258055:
+    title: RHEL 9 must automatically lock the root account until the root account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.
+    rule_id: SV-258055r1045140
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258055
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258055
+
+  V-258060:
+    title: RHEL 9 must ensure account lockouts persist.
+    rule_id: SV-258060r1045150
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258060
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258060
+
+  V-258061:
+    title: RHEL 9 groups must have unique Group ID (GID).
+    rule_id: SV-258061r958482
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258061
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258061
+
+  V-258068:
+    title: RHEL 9 must automatically exit interactive command shell user sessions after 10 minutes of inactivity.
+    rule_id: SV-258068r1101950
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258068
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258068
+
+  V-258069:
+    title: RHEL 9 must limit the number of concurrent sessions to ten for all accounts and/or account types.
+    rule_id: SV-258069r958398
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258069
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258069
+
+  V-258070:
+    title: RHEL 9 must log username information when unsuccessful logon attempts occur.
+    rule_id: SV-258070r1045153
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258070
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258070
+
+  V-258071:
+    title: RHEL 9 must enforce a delay of at least four seconds between logon prompts following a failed logon attempt.
+    rule_id: SV-258071r991588
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258071
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258071
+
+  V-258077:
+    title: RHEL 9 must terminate idle user sessions.
+    rule_id: SV-258077r1262114
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258077
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258077
+
+  V-258079:
+    title: RHEL 9 must enable the SELinux targeted policy.
+    rule_id: SV-258079r1045159
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258079
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258079
+
+  V-258081:
+    title: RHEL 9 must have policycoreutils package installed.
+    rule_id: SV-258081r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258081
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258081
+
+  V-258086:
+    title: RHEL 9 must require users to reauthenticate for privilege escalation.
+    rule_id: SV-258086r1102063
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258086
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258086
+
+  V-258087:
+    title: RHEL 9 must restrict privilege elevation to authorized personnel.
+    rule_id: SV-258087r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258087
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258087
+
+  V-258088:
+    title: RHEL 9 must restrict the use of the "su" command.
+    rule_id: SV-258088r1155643
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258088
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258088
+
+  V-258089:
+    title: RHEL 9 fapolicy module must be installed.
+    rule_id: SV-258089r1045179
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258089
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258089
+
+  V-258090:
+    title: RHEL 9 fapolicy module must be enabled.
+    rule_id: SV-258090r958808
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258090
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258090
+
+  V-258099:
+    title: RHEL 9 password-auth must be configured to use a sufficient number of hashing rounds.
+    rule_id: SV-258099r1045198
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258099
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258099
+
+  V-258100:
+    title: RHEL 9 system-auth must be configured to use a sufficient number of hashing rounds.
+    rule_id: SV-258100r1045201
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258100
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258100
+
+  V-258105:
+    title: RHEL 9 passwords must have a 24 hours minimum password lifetime restriction in /etc/shadow.
+    rule_id: SV-258105r1045212
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258105
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258105
+
+  V-258116:
+    title: RHEL 9 must be configured so that user and group account administration utilities are configured to store only encrypted representations of passwords.
+    rule_id: SV-258116r1262116
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258116
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258116
+
+  V-258118:
+    title: RHEL 9 must not be configured to bypass password requirements for privilege escalation.
+    rule_id: SV-258118r1050789
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258118
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258118
+
+  V-258120:
+    title: RHEL 9 must not have accounts configured with blank or null passwords.
+    rule_id: SV-258120r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258120
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258120
+
+  V-258125:
+    title: The pcscd socket on RHEL 9 must be active.
+    rule_id: SV-258125r1268242
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258125
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258125
+
+  V-258128:
+    title: RHEL 9 must require authentication to access emergency mode.
+    rule_id: SV-258128r1268226
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258128
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258128
+
+  V-258129:
+    title: RHEL 9 must require authentication to access single-user mode.
+    rule_id: SV-258129r1268226
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258129
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258129
+
+  V-258133:
+    title: RHEL 9 must prohibit the use of cached authenticators after one day.
+    rule_id: SV-258133r1045263
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258133
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258133
+
+  V-258135:
+    title: RHEL 9 must routinely check the baseline configuration for unauthorized changes and notify the system administrator when anomalies in the operation of any security functions are discovered.
+    rule_id: SV-258135r1045267
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258135
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258135
+
+  V-258136:
+    title: RHEL 9 must use a file integrity tool that is configured to use FIPS 140-3-approved cryptographic hashes for validating file contents and directories.
+    rule_id: SV-258136r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258136
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258136
+
+  V-258137:
+    title: RHEL 9 must use cryptographic mechanisms to protect the integrity of audit tools.
+    rule_id: SV-258137r1102081
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258137
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258137
+
+  V-258138:
+    title: RHEL 9 must be configured so that the file integrity tool verifies Access Control Lists (ACLs).
+    rule_id: SV-258138r1268251
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258138
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258138
+
+  V-258139:
+    title: RHEL 9 must be configured so that the file integrity tool verifies extended attributes.
+    rule_id: SV-258139r1268251
+    severity: low
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258139
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258139
+
+  V-258044:
+    title: RHEL 9 must set the umask value to 077 for all local interactive user accounts.
+    rule_id: SV-258044r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258044
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258044
+
+  V-258047:
+    title: RHEL 9 must automatically expire temporary accounts within 72 hours.
+    rule_id: SV-258047r1101951
+    severity: medium
+    status: manual
+    remediation: {}
+    validation: {}
+
+  V-258050:
+    title: Executable search paths within the initialization files of all local interactive RHEL 9 users must only contain paths that resolve to the system default or the users home directory.
+    rule_id: SV-258050r1268251
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258050
+
+  V-258058:
+    title: RHEL 9 must not have unauthorized accounts.
+    rule_id: SV-258058r1268251
+    severity: medium
+    status: manual
+    remediation: {}
+    validation: {}
+
+  V-258080:
+    title: RHEL 9 must configure SELinux context type to allow the use of a nondefault faillock tally directory.
+    rule_id: SV-258080r1045162
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258080
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258080
+
+  V-258121:
+    title: RHEL 9 must use the common access card (CAC) smart card driver.
+    rule_id: SV-258121r1155682
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258121
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258121
+
+  V-258122:
+    title: RHEL 9 must enable certificate based smart card authentication.
+    rule_id: SV-258122r1268242
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258122
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258122
+
+  V-258123:
+    title: RHEL 9 must implement certificate status checking for multifactor authentication.
+    rule_id: SV-258123r1268242
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-258123
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258123
+
+  V-258127:
+    title: RHEL 9, for PKI-based authentication, must enforce authorized access to the corresponding private key.
+    rule_id: SV-258127r1155648
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258127
+
+  V-258131:
+    title: RHEL 9, for PKI-based authentication, must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor.
+    rule_id: SV-258131r1262156
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258131
+
+  V-258132:
+    title: RHEL 9 must map the authenticated identity to the user or group account for PKI-based authentication.
+    rule_id: SV-258132r1134929
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-258132
+  V-258227:
+    title: RHEL 9 must take appropriate action when a critical audit processing failure occurs.
+    rule_id: SV-258227r1014992
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-258227
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-258227
+
+  V-258231:
+    title: RHEL 9 must employ FIPS 140-3-approved cryptographic hashing algorithms for all stored passwords.
+    rule_id: SV-258231r1208790
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258231
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258231
+
+  V-258233:
+    title: RHEL 9 pam_unix.so module must be configured in the password-auth file to use a FIPS 140-3 approved cryptographic hashing algorithm for system authentication.
+    rule_id: SV-258233r1262157
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-258233
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-258233
+
+  V-270174:
+    title: RHEL 9 must display the Standard Mandatory DoW Notice and Consent Banner before granting local or remote access to the system via a graphical user logon.
+    rule_id: SV-270174r1268215
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-270174
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-270174
+
+  V-270175:
+    title: RHEL 9 "/etc/audit/" must be owned by root.
+    rule_id: SV-270175r1268226
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-270175
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-270175
+
+  V-270176:
+    title: RHEL 9 "/etc/audit/" must be group-owned by root.
+    rule_id: SV-270176r1268226
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-270176
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-270176
+
+  V-270180:
+    title: The RHEL 9 fapolicy module must be configured to employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs.
+    rule_id: SV-270180r1184327
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-270180
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-270180
+  V-257843:
+    title: A separate RHEL 9 file system must be used for user home directories (such as /home or an equivalent).
+    rule_id: SV-257843r1268251
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257843
+
+  V-257844:
+    title: RHEL 9 must use a separate file system for /tmp.
+    rule_id: SV-257844r1268251
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257844
+
+  V-257845:
+    title: RHEL 9 must use a separate file system for /var.
+    rule_id: SV-257845r1268251
+    severity: low
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257845
+
+  V-257846:
+    title: RHEL 9 must use a separate file system for /var/log.
+    rule_id: SV-257846r1268251
+    severity: low
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257846
+
+  V-257847:
+    title: RHEL 9 must use a separate file system for the system audit data path.
+    rule_id: SV-257847r1044924
+    severity: low
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257847
+
+  V-257848:
+    title: RHEL 9 must use a separate file system for /var/tmp.
+    rule_id: SV-257848r1268251
+    severity: medium
+    status: automated
+    remediation: {}
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257848
+
+  V-257849:
+    title: The RHEL 9 file system automounter must be disabled.
+    rule_id: SV-257849r1262109
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257849
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257849
+
+  V-257850:
+    title: RHEL 9 must prevent device files from being interpreted on file systems that contain user home directories.
+    rule_id: SV-257850r1044930
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257850
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257850
+
+  V-257851:
+    title: RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that contain user home directories.
+    rule_id: SV-257851r1044932
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257851
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257851
+
+  V-257852:
+    title: RHEL 9 must prevent code from being executed on file systems that contain user home directories.
+    rule_id: SV-257852r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257852
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257852
+
+  V-257860:
+    title: RHEL 9 must mount /boot with the nodev option.
+    rule_id: SV-257860r1044940
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257860
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257860
+
+  V-257861:
+    title: RHEL 9 must prevent files with the setuid and setgid bit set from being executed on the /boot directory.
+    rule_id: SV-257861r1044941
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257861
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257861
+
+  V-257862:
+    title: RHEL 9 must prevent files with the setuid and setgid bit set from being executed on the /boot/efi directory.
+    rule_id: SV-257862r1184295
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257862
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257862
+
+  V-257863:
+    title: RHEL 9 must mount /dev/shm with the nodev option.
+    rule_id: SV-257863r1155633
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257863
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257863
+
+  V-257864:
+    title: RHEL 9 must mount /dev/shm with the noexec option.
+    rule_id: SV-257864r1155639
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257864
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257864
+
+  V-257865:
+    title: RHEL 9 must mount /dev/shm with the nosuid option.
+    rule_id: SV-257865r1184297
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257865
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257865
+
+  V-257866:
+    title: RHEL 9 must mount /tmp with the nodev option.
+    rule_id: SV-257866r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257866
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257866
+
+  V-257867:
+    title: RHEL 9 must mount /tmp with the noexec option.
+    rule_id: SV-257867r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257867
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257867
+
+  V-257868:
+    title: RHEL 9 must mount /tmp with the nosuid option.
+    rule_id: SV-257868r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257868
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257868
+
+  V-257869:
+    title: RHEL 9 must mount /var with the nodev option.
+    rule_id: SV-257869r1102009
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257869
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257869
+
+  V-257870:
+    title: RHEL 9 must mount /var/log with the nodev option.
+    rule_id: SV-257870r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257870
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257870
+
+  V-257871:
+    title: RHEL 9 must mount /var/log with the noexec option.
+    rule_id: SV-257871r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257871
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257871
+
+  V-257872:
+    title: RHEL 9 must mount /var/log with the nosuid option.
+    rule_id: SV-257872r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257872
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257872
+
+  V-257873:
+    title: RHEL 9 must mount /var/log/audit with the nodev option.
+    rule_id: SV-257873r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257873
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257873
+
+  V-257874:
+    title: RHEL 9 must mount /var/log/audit with the noexec option.
+    rule_id: SV-257874r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257874
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257874
+
+  V-257875:
+    title: RHEL 9 must mount /var/log/audit with the nosuid option.
+    rule_id: SV-257875r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257875
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257875
+
+  V-257876:
+    title: RHEL 9 must mount /var/tmp with the nodev option.
+    rule_id: SV-257876r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257876
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257876
+
+  V-257877:
+    title: RHEL 9 must mount /var/tmp with the noexec option.
+    rule_id: SV-257877r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257877
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257877
+
+  V-257878:
+    title: RHEL 9 must mount /var/tmp with the nosuid option.
+    rule_id: SV-257878r958804
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257878
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257878
+
+  V-257854:
+    title: RHEL 9 must prevent special devices on file systems that are imported via Network File System (NFS).
+    rule_id: SV-257854r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257854
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257854
+
+  V-257855:
+    title: RHEL 9  must prevent code from being executed on file systems that are imported via Network File System (NFS).
+    rule_id: SV-257855r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257855
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257855
+
+  V-257856:
+    title: RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that are imported via Network File System (NFS).
+    rule_id: SV-257856r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257856
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257856
+
+  V-257857:
+    title: RHEL 9 must prevent code from being executed on file systems that are used with removable media.
+    rule_id: SV-257857r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257857
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257857
+
+  V-257858:
+    title: RHEL 9 must prevent special devices on file systems that are used with removable media.
+    rule_id: SV-257858r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257858
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257858
+
+  V-257859:
+    title: RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that are used with removable media.
+    rule_id: SV-257859r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257859
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257859
+
+  V-257881:
+    title: RHEL 9 must prevent special devices on non-root local partitions.
+    rule_id: SV-257881r1268251
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/22-mounts.yaml
+      step: V-257881
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-257881
+  V-288832:
+    title: RHEL 9 must audit all uses of the useradd command.
+    rule_id: SV-288832r1262053
+    severity: medium
+    status: automated
+    remediation:
+      file: remediation/50-audit.yaml
+      step: V-288832
+    validation:
+      type: goss
+      file: validation/50-audit.yaml
+      resource: command
+      test: V-288832
+  V-288833:
+    title: RHEL 9 must implement DoW-approved encryption in the OpenSSL package.
+    rule_id: SV-288833r1268237
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-288833
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-288833

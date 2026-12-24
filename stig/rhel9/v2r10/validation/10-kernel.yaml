@@ -1,0 +1,132 @@
+kernel-param:
+  V-257797:
+    name: kernel.dmesg_restrict
+    title: "RHEL 9 must restrict access to the kernel message buffer."
+    meta:
+      stig_id: V-257797
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257797") }}
+  V-257798:
+    name: kernel.perf_event_paranoid
+    title: "RHEL 9 must prevent kernel profiling by nonprivileged users."
+    meta:
+      stig_id: V-257798
+    value: "2"
+    skip: {{ not (index .Vars.enabled_rules "V-257798") }}
+  V-257799:
+    name: kernel.kexec_load_disabled
+    title: "RHEL 9 must prevent the loading of a new kernel for later execution."
+    meta:
+      stig_id: V-257799
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257799") }}
+  V-257800:
+    name: kernel.kptr_restrict
+    title: "RHEL 9 must restrict exposed kernel pointer addresses access."
+    meta:
+      stig_id: V-257800
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257800") }}
+  V-257801:
+    name: fs.protected_hardlinks
+    title: "RHEL 9 must enable kernel parameters to enforce discretionary access control (DAC) on hardlinks."
+    meta:
+      stig_id: V-257801
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257801") }}
+  V-257802:
+    name: fs.protected_symlinks
+    title: "RHEL 9 must enable kernel parameters to enforce discretionary access (DAC) control on symlinks."
+    meta:
+      stig_id: V-257802
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257802") }}
+  V-257803:
+    name: kernel.core_pattern
+    title: "RHEL 9 must disable the kernel.core_pattern."
+    meta:
+      stig_id: V-257803
+    value: "|/bin/false"
+    skip: {{ not (index .Vars.enabled_rules "V-257803") }}
+  V-257809:
+    name: kernel.randomize_va_space
+    title: "RHEL 9 must implement address space layout randomization (ASLR) to protect its memory from unauthorized code execution."
+    meta:
+      stig_id: V-257809
+    value: "2"
+    skip: {{ not (index .Vars.enabled_rules "V-257809") }}
+  V-257810:
+    name: kernel.unprivileged_bpf_disabled
+    title: "RHEL 9 must disable access to network bpf system call from nonprivileged processes."
+    meta:
+      stig_id: V-257810
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257810") }}
+  V-257811:
+    name: kernel.yama.ptrace_scope
+    title: "RHEL 9 must restrict usage of ptrace to descendant processes."
+    meta:
+      stig_id: V-257811
+    value: "1"
+    skip: {{ not (index .Vars.enabled_rules "V-257811") }}
+  V-257816:
+    name: user.max_user_namespaces
+    title: "RHEL 9 must disable the use of user namespaces."
+    meta:
+      stig_id: V-257816
+    value: "0"
+    skip: {{ not (index .Vars.enabled_rules "V-257816") }}
+  V-257942:
+    name: net.core.bpf_jit_harden
+    title: "RHEL 9 must enable hardening for the Berkeley Packet Filter just-in-time compiler."
+    meta:
+      stig_id: V-257942
+    value: "2"
+    skip: {{ not (index .Vars.enabled_rules "V-257942") }}
+
+command:
+  V-257804:
+    title: "RHEL 9 must be configured to disable the Asynchronous Transfer Mode kernel module."
+    meta:
+      stig_id: V-257804
+    exec: |
+      grep -RhsE '^[[:space:]]*install[[:space:]]+atm[[:space:]]+/bin/false[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q . &&
+      grep -RhsE '^[[:space:]]*blacklist[[:space:]]+atm[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q .
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257804") }}
+  V-257805:
+    title: "RHEL 9 must be configured to disable the Controller Area Network kernel module."
+    meta:
+      stig_id: V-257805
+    exec: |
+      grep -RhsE '^[[:space:]]*install[[:space:]]+can[[:space:]]+/bin/false[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q . &&
+      grep -RhsE '^[[:space:]]*blacklist[[:space:]]+can[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q .
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257805") }}
+  V-257806:
+    title: "RHEL 9 must be configured to disable the FireWire kernel module."
+    meta:
+      stig_id: V-257806
+    exec: |
+      grep -RhsE '^[[:space:]]*install[[:space:]]+firewire-core[[:space:]]+/bin/false[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q . &&
+      grep -RhsE '^[[:space:]]*blacklist[[:space:]]+firewire-core[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q .
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257806") }}
+  V-257807:
+    title: "RHEL 9 must disable the Stream Control Transmission Protocol (SCTP) kernel module."
+    meta:
+      stig_id: V-257807
+    exec: |
+      grep -RhsE '^[[:space:]]*install[[:space:]]+sctp[[:space:]]+/bin/false[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q . &&
+      grep -RhsE '^[[:space:]]*blacklist[[:space:]]+sctp[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q .
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257807") }}
+  V-257808:
+    title: "RHEL 9 must disable the Transparent Inter Process Communication (TIPC) kernel module."
+    meta:
+      stig_id: V-257808
+    exec: |
+      grep -RhsE '^[[:space:]]*install[[:space:]]+tipc[[:space:]]+/bin/false[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q . &&
+      grep -RhsE '^[[:space:]]*blacklist[[:space:]]+tipc[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf 2>/dev/null | grep -q .
+    exit-status: 0
+    skip: {{ not (index .Vars.enabled_rules "V-257808") }}
