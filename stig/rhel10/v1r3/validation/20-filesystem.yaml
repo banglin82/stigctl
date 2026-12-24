@@ -1,0 +1,938 @@
+command:
+  V-281017:
+    title: "RHEL 10 must be configured so that the \"/etc/group\" file is owned by root."
+    meta: { stig_id: V-281017 }
+    exec: |
+      if [ ! -e /etc/group ]; then echo "evidence=path=/etc/group <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/group)"
+      echo "evidence=path=/etc/group value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281017") }}
+
+  V-281018:
+    title: "RHEL 10 must be configured so that the \"/etc/group\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281018 }
+    exec: |
+      if [ ! -e /etc/group ]; then echo "evidence=path=/etc/group <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/group)"
+      echo "evidence=path=/etc/group value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281018") }}
+
+  V-281019:
+    title: "RHEL 10 must be configured so that the \"/etc/group-\" file is owned by \"root\"."
+    meta: { stig_id: V-281019 }
+    exec: |
+      if [ ! -e /etc/group- ]; then echo "evidence=path=/etc/group- <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/group-)"
+      echo "evidence=path=/etc/group- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281019") }}
+
+  V-281020:
+    title: "RHEL 10 must be configured so that the \"/etc/group-\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281020 }
+    exec: |
+      if [ ! -e /etc/group- ]; then echo "evidence=path=/etc/group- <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/group-)"
+      echo "evidence=path=/etc/group- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281020") }}
+
+  V-281021:
+    title: "RHEL 10 must be configured so that the \"/etc/gshadow\" file is owned by \"root\"."
+    meta: { stig_id: V-281021 }
+    exec: |
+      if [ ! -e /etc/gshadow ]; then echo "evidence=path=/etc/gshadow <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/gshadow)"
+      echo "evidence=path=/etc/gshadow value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281021") }}
+
+  V-281022:
+    title: "RHEL 10 must be configured so that the \"/etc/gshadow\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281022 }
+    exec: |
+      if [ ! -e /etc/gshadow ]; then echo "evidence=path=/etc/gshadow <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/gshadow)"
+      echo "evidence=path=/etc/gshadow value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281022") }}
+
+  V-281023:
+    title: "RHEL 10 must be configured so that the \"/etc/gshadow-\" file is owned by \"root\"."
+    meta: { stig_id: V-281023 }
+    exec: |
+      if [ ! -e /etc/gshadow- ]; then echo "evidence=path=/etc/gshadow- <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/gshadow-)"
+      echo "evidence=path=/etc/gshadow- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281023") }}
+
+  V-281024:
+    title: "RHEL 10 must be configured so that the \"/etc/gshadow-\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281024 }
+    exec: |
+      if [ ! -e /etc/gshadow- ]; then echo "evidence=path=/etc/gshadow- <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/gshadow-)"
+      echo "evidence=path=/etc/gshadow- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281024") }}
+
+  V-281025:
+    title: "RHEL 10 must be configured so that the \"/etc/passwd\" file is owned by \"root\"."
+    meta: { stig_id: V-281025 }
+    exec: |
+      if [ ! -e /etc/passwd ]; then echo "evidence=path=/etc/passwd <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/passwd)"
+      echo "evidence=path=/etc/passwd value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281025") }}
+
+  V-281026:
+    title: "RHEL 10 must be configured so that the \"/etc/passwd\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281026 }
+    exec: |
+      if [ ! -e /etc/passwd ]; then echo "evidence=path=/etc/passwd <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/passwd)"
+      echo "evidence=path=/etc/passwd value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281026") }}
+
+  V-281027:
+    title: "RHEL 10 must be configured so that the \"/etc/passwd-\" file is owned by \"root\"."
+    meta: { stig_id: V-281027 }
+    exec: |
+      if [ ! -e /etc/passwd- ]; then echo "evidence=path=/etc/passwd- <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/passwd-)"
+      echo "evidence=path=/etc/passwd- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281027") }}
+
+  V-281028:
+    title: "RHEL 10 must be configured so that the \"/etc/passwd-\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281028 }
+    exec: |
+      if [ ! -e /etc/passwd- ]; then echo "evidence=path=/etc/passwd- <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/passwd-)"
+      echo "evidence=path=/etc/passwd- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281028") }}
+
+  V-281029:
+    title: "RHEL 10 must be configured so that the \"/etc/shadow\" file is owned by \"root\"."
+    meta: { stig_id: V-281029 }
+    exec: |
+      if [ ! -e /etc/shadow ]; then echo "evidence=path=/etc/shadow <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/shadow)"
+      echo "evidence=path=/etc/shadow value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281029") }}
+
+  V-281030:
+    title: "RHEL 10 must be configured so that the \"/etc/shadow\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281030 }
+    exec: |
+      if [ ! -e /etc/shadow ]; then echo "evidence=path=/etc/shadow <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/shadow)"
+      echo "evidence=path=/etc/shadow value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281030") }}
+
+  V-281031:
+    title: "RHEL 10 must be configured so that the \"/etc/shadow-\" file is owned by \"root\"."
+    meta: { stig_id: V-281031 }
+    exec: |
+      if [ ! -e /etc/shadow- ]; then echo "evidence=path=/etc/shadow- <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/shadow-)"
+      echo "evidence=path=/etc/shadow- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281031") }}
+
+  V-281032:
+    title: "RHEL 10 must be configured so that the \"/etc/shadow-\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281032 }
+    exec: |
+      if [ ! -e /etc/shadow- ]; then echo "evidence=path=/etc/shadow- <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/shadow-)"
+      echo "evidence=path=/etc/shadow- value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281032") }}
+
+  V-281033:
+    title: "RHEL 10 must be configured so that the \"/var/log\" directory is owned by \"root\"."
+    meta: { stig_id: V-281033 }
+    exec: |
+      if [ ! -e /var/log ]; then echo "evidence=path=/var/log <missing>"; exit 1; fi
+      val="$(stat -c %U /var/log)"
+      echo "evidence=path=/var/log value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281033") }}
+
+  V-281034:
+    title: "RHEL 10 must be configured so that the \"/var/log\" directory is group-owned by \"root\"."
+    meta: { stig_id: V-281034 }
+    exec: |
+      if [ ! -e /var/log ]; then echo "evidence=path=/var/log <missing>"; exit 1; fi
+      val="$(stat -c %G /var/log)"
+      echo "evidence=path=/var/log value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281034") }}
+
+  V-281035:
+    title: "RHEL 10 must be configured so that the \"/var/log/\"messages file is owned by root."
+    meta: { stig_id: V-281035 }
+    exec: |
+      if [ ! -e /var/log/messages ]; then echo "evidence=path=/var/log/messages <missing>"; exit 1; fi
+      val="$(stat -c %U /var/log/messages)"
+      echo "evidence=path=/var/log/messages value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281035") }}
+
+  V-281036:
+    title: "RHEL 10 must be configured so that the \"/var/log/messages\" file is group-owned by \"root\"."
+    meta: { stig_id: V-281036 }
+    exec: |
+      if [ ! -e /var/log/messages ]; then echo "evidence=path=/var/log/messages <missing>"; exit 1; fi
+      val="$(stat -c %G /var/log/messages)"
+      echo "evidence=path=/var/log/messages value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281036") }}
+
+  V-281037:
+    title: "RHEL 10 must be configured so that system commands are owned by \"root\"."
+    meta: { stig_id: V-281037 }
+    exec: |
+      bad="$(find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -user root 2>/dev/null | head -n5)"
+      echo "evidence=commands_not_owned_by_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281037") }}
+
+  V-281038:
+    title: "RHEL 10 must be configured so that system commands are group-owned by root or a system account."
+    meta: { stig_id: V-281038 }
+    exec: |
+      bad="$(find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -gid +999 2>/dev/null | head -n5)"
+      echo "evidence=commands_with_non_system_group=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281038") }}
+
+  V-281039:
+    title: "RHEL 10 must be configured so that library files are owned by \"root\"."
+    meta: { stig_id: V-281039 }
+    exec: |
+      bad="$(find -L /lib /lib64 /usr/lib /usr/lib64 ! -user root ! -type d 2>/dev/null | head -n5)"
+      echo "evidence=libraries_not_owned_by_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281039") }}
+
+  V-281040:
+    title: "RHEL 10 must be configured so that library files are group-owned by \"root\" or a system account."
+    meta: { stig_id: V-281040 }
+    exec: |
+      bad="$(find -L /lib /lib64 /usr/lib /usr/lib64 -gid +999 ! -type d 2>/dev/null | head -n5)"
+      echo "evidence=libraries_with_non_system_group=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281040") }}
+
+  V-281041:
+    title: "RHEL 10 must be configured so that library directories are owned by \"root\"."
+    meta: { stig_id: V-281041 }
+    exec: |
+      bad="$(find /lib /lib64 /usr/lib /usr/lib64 ! -user root -type d 2>/dev/null | head -n5)"
+      echo "evidence=library_dirs_not_owned_by_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281041") }}
+
+  V-281042:
+    title: "RHEL 10 must be configured so that library directories are group-owned by \"root\" or a system account."
+    meta: { stig_id: V-281042 }
+    exec: |
+      bad="$(find /lib /lib64 /usr/lib /usr/lib64 -gid +999 -type d 2>/dev/null | head -n5)"
+      echo "evidence=library_dirs_with_non_system_group=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281042") }}
+
+  V-281043:
+    title: "RHEL 10 must be configured so that cron configuration file directories are owned by root."
+    meta: { stig_id: V-281043 }
+    exec: |
+      bad="$(find /etc/cron* ! -user root 2>/dev/null | head -n5)"
+      echo "evidence=cron_not_owned_by_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281043") }}
+
+  V-281044:
+    title: "RHEL 10 must be configured so that cron configuration files directories are group-owned by root."
+    meta: { stig_id: V-281044 }
+    exec: |
+      bad="$(find /etc/cron* ! -group root 2>/dev/null | head -n5)"
+      echo "evidence=cron_not_group_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281044") }}
+
+  V-281045:
+    title: "RHEL 10 must be configured so that world-writable directories are owned by root, sys, bin, or an application user."
+    meta: { stig_id: V-281045 }
+    exec: |
+      bad="$(find / -xdev -type d -perm -0002 -uid +999 2>/dev/null | head -n5)"
+      echo "evidence=world_writable_dirs_with_user_owner=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281045") }}
+
+  V-281046:
+    title: "RHEL 10 must be configured so that all system device files are correctly labeled to prevent unauthorized modification."
+    meta: { stig_id: V-281046 }
+    exec: |
+      bad="$(find /dev \( -context '*:device_t:*' -o -context '*:unlabeled_t:*' \) \( -type c -o -type b \) 2>/dev/null | head -n5)"
+      echo "evidence=mislabeled_device_files=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281046") }}
+
+  V-281047:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) server configuration file is group-owned by \"root\"."
+    meta: { stig_id: V-281047 }
+    exec: |
+      bad="$(find /etc/ssh/sshd_config /etc/ssh/sshd_config.d ! -group root 2>/dev/null | head -n5)"
+      echo "evidence=sshd_config_not_group_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281047") }}
+
+  V-281048:
+    title: "RHEL 10 must be configured so that the Secure Shell (SSH) server configuration file is owned by \"root\"."
+    meta: { stig_id: V-281048 }
+    exec: |
+      bad="$(find /etc/ssh/sshd_config /etc/ssh/sshd_config.d ! -user root 2>/dev/null | head -n5)"
+      echo "evidence=sshd_config_not_owned_by_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281048") }}
+
+  V-281049:
+    title: "RHEL 10 must ensure that all local interactive user home directories are group-owned by the home directory owner's primary group."
+    meta: { stig_id: V-281049 }
+    exec: |
+      bad=""
+      while IFS=: read -r user _ uid gid _ home shell; do
+        [ "$uid" -ge 1000 ] && [ "$user" != nobody ] || continue
+        case "$shell" in */nologin|*/false) continue ;; esac
+        [ -d "$home" ] || continue
+        [ "$(stat -c %g "$home")" = "$gid" ] || bad="$bad$user:$home "
+      done < /etc/passwd
+      echo "evidence=home_group_mismatch=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281049") }}
+
+  V-281050:
+    title: "RHEL 10 must enforce group ownership of audit logs by \"root\" or by a restricted logging group to prevent unauthorized read access."
+    meta: { stig_id: V-281050 }
+    exec: |
+      group="$(awk -F= '/^[[:space:]]*log_group[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); g=$2} END {print g}' /etc/audit/auditd.conf 2>/dev/null)"
+      group="${group:-root}"
+      val="$(stat -c %G /var/log/audit/audit.log 2>/dev/null)"
+      echo "evidence=path=/var/log/audit/audit.log value=${val:-<missing>}"
+      [ "$val" = root ] || [ "$val" = "$group" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281050") }}
+
+  V-281051:
+    title: "RHEL 10 must enforce \"root\" ownership of the audit log directory to prevent unauthorized read access."
+    meta: { stig_id: V-281051 }
+    exec: |
+      val="$(stat -c %U /var/log/audit 2>/dev/null)"
+      echo "evidence=path=/var/log/audit value=${val:-<missing>}"
+      [ "$val" = root ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281051") }}
+
+  V-281052:
+    title: "RHEL 10 must enforce \"root\" ownership of audit logs to prevent unauthorized access."
+    meta: { stig_id: V-281052 }
+    exec: |
+      val="$(stat -c %U /var/log/audit/audit.log 2>/dev/null)"
+      echo "evidence=path=/var/log/audit/audit.log value=${val:-<missing>}"
+      [ "$val" = root ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281052") }}
+
+  V-281053:
+    title: "RHEL 10 must enforce group ownership by \"root\" or a restricted logging group for audit log files to prevent unauthorized access."
+    meta: { stig_id: V-281053 }
+    exec: |
+      group="$(awk -F= '/^[[:space:]]*log_group[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); g=$2} END {print g}' /etc/audit/auditd.conf 2>/dev/null)"
+      group="${group:-root}"
+      val="$(stat -c %G /var/log/audit/audit.log 2>/dev/null)"
+      echo "evidence=path=/var/log/audit/audit.log value=${val:-<missing>}"
+      [ "$val" = root ] || [ "$val" = "$group" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281053") }}
+
+  V-281054:
+    title: "RHEL 10 must set mode \"0600\" or less permissive for the audit logs file to prevent unauthorized access to the audit log."
+    meta: { stig_id: V-281054 }
+    exec: |
+      bad="$(find /var/log/audit -type f -perm /0177 2>/dev/null | head -n5)"
+      echo "evidence=audit_logs_more_permissive_than_0600=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281054") }}
+
+  V-281055:
+    title: "RHEL 10 must enforce the audit log directory to have a mode of \"0750\" or less permissive to prevent unauthorized read access."
+    meta: { stig_id: V-281055 }
+    exec: |
+      n=0; bad=""
+      for p in /var/log/audit; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07027)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0750 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281055") }}
+
+  V-281056:
+    title: "RHEL 10 must enforce root ownership of the \"/etc/audit/\" directory."
+    meta: { stig_id: V-281056 }
+    exec: |
+      if [ ! -e /etc/audit/ ]; then echo "evidence=path=/etc/audit/ <missing>"; exit 1; fi
+      val="$(stat -c %U /etc/audit/)"
+      echo "evidence=path=/etc/audit/ value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281056") }}
+
+  V-281057:
+    title: "RHEL 10 must enforce root group ownership of the \"/etc/audit/\" directory."
+    meta: { stig_id: V-281057 }
+    exec: |
+      if [ ! -e /etc/audit/ ]; then echo "evidence=path=/etc/audit/ <missing>"; exit 1; fi
+      val="$(stat -c %G /etc/audit/)"
+      echo "evidence=path=/etc/audit/ value=$val"
+      test "$val" = root
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281057") }}
+
+  V-281058:
+    title: "RHEL 10 must enforce mode \"755\" or less permissive for system commands."
+    meta: { stig_id: V-281058 }
+    exec: |
+      bad="$(find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -perm /022 -type f 2>/dev/null | head -n5)"
+      echo "evidence=group_or_world_writable_commands=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281058") }}
+
+  V-281059:
+    title: "RHEL 10 must enforce mode \"755\" or less permissive on library directories."
+    meta: { stig_id: V-281059 }
+    exec: |
+      bad="$(find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type d 2>/dev/null | head -n5)"
+      echo "evidence=group_or_world_writable_library_dirs=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281059") }}
+
+  V-281060:
+    title: "RHEL 10 must enforce mode \"755\" or less permissive for library files."
+    meta: { stig_id: V-281060 }
+    exec: |
+      bad="$(find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type f 2>/dev/null | head -n5)"
+      echo "evidence=group_or_world_writable_libraries=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281060") }}
+
+  V-281061:
+    title: "RHEL 10 must enforce mode \"0755\" or less permissive for the \"/var/log\" directory."
+    meta: { stig_id: V-281061 }
+    exec: |
+      n=0; bad=""
+      for p in /var/log; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07022)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0755 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281061") }}
+
+  V-281062:
+    title: "RHEL 10 must enforce mode \"0640\" or less permissive for the \"/var/log/messages\" file."
+    meta: { stig_id: V-281062 }
+    exec: |
+      n=0; bad=""
+      for p in /var/log/messages; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07137)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0640 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281062") }}
+
+  V-281063:
+    title: "RHEL 10 must be configured to prohibit modification of permissions for cron configuration files and directories from the operating system defaults."
+    meta: { stig_id: V-281063 }
+    exec: |
+      bad="$(rpm --verify cronie crontabs 2>/dev/null | awk '! ($2 == "c" && $1 ~ /^.\..\.\.\.\..\./) && substr($1,2,1) == "M" {print $NF}')"
+      echo "evidence=cron_mode_changes=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281063") }}
+
+  V-281064:
+    title: "RHEL 10 must enforce mode \"0740\" or less permissive for local initialization files."
+    meta: { stig_id: V-281064 }
+    exec: |
+      bad="$(find /home -maxdepth 2 -type f -name '.*' -perm /0037 2>/dev/null | head -n5)"
+      echo "evidence=permissive_init_files=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281064") }}
+
+  V-281065:
+    title: "RHEL 10 must enforce mode \"0750\" or less permissive for local interactive user home directories."
+    meta: { stig_id: V-281065 }
+    exec: |
+      bad=""
+      while IFS=: read -r user _ uid gid _ home shell; do
+        [ "$uid" -ge 1000 ] && [ "$user" != nobody ] || continue
+        case "$shell" in */nologin|*/false) continue ;; esac
+        [ -d "$home" ] || continue
+        mode="$(stat -Lc %a "$home")"; [ $((8#$mode & 8#027)) -eq 0 ] || bad="$bad$home=$mode "
+      done < /etc/passwd
+      echo "evidence=permissive_home_dirs=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281065") }}
+
+  V-281066:
+    title: "RHEL 10 must enforce mode \"0644\" or less permissive for the \"/etc/group\" file to prevent unauthorized access."
+    meta: { stig_id: V-281066 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/group; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07133)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0644 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281066") }}
+
+  V-281067:
+    title: "RHEL 10 must enforce mode \"0644\" or less permissive for the \"/etc/group-\" file to prevent unauthorized access."
+    meta: { stig_id: V-281067 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/group-; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07133)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0644 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281067") }}
+
+  V-281068:
+    title: "RHEL 10 must enforce mode \"0000\" or less permissive for the \"/etc/gshadow\" file to prevent unauthorized access."
+    meta: { stig_id: V-281068 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/gshadow; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07777)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281068") }}
+
+  V-281069:
+    title: "RHEL 10 must enforce mode \"0000\" or less permissive for the \"/etc/gshadow-\" file to prevent unauthorized access."
+    meta: { stig_id: V-281069 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/gshadow-; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07777)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281069") }}
+
+  V-281070:
+    title: "RHEL 10 must enforce mode \"0644\" or less permissive for the \"/etc/passwd\" file to prevent unauthorized access."
+    meta: { stig_id: V-281070 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/passwd; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07133)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0644 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281070") }}
+
+  V-281071:
+    title: "RHEL 10 must enforce mode \"0644\" or less permissive for \"/etc/passwd-\" file to prevent unauthorized access."
+    meta: { stig_id: V-281071 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/passwd-; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07133)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0644 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281071") }}
+
+  V-281072:
+    title: "RHEL 10 must enforce mode \"0000\" or less permissive for \"/etc/shadow-\" file to prevent unauthorized access."
+    meta: { stig_id: V-281072 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/shadow-; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07777)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281072") }}
+
+  V-281073:
+    title: "RHEL 10 must be configured so that a sticky bit is set on all public directories."
+    meta: { stig_id: V-281073 }
+    exec: |
+      bad="$(find / -xdev -type d -perm -0002 ! -perm -1000 2>/dev/null | head -n5)"
+      echo "evidence=world_writable_dirs_without_sticky_bit=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281073") }}
+
+  V-281074:
+    title: "RHEL 10 must be configured so that all local files and directories have a valid group owner."
+    meta: { stig_id: V-281074 }
+    exec: |
+      bad="$(find / -xdev -nogroup 2>/dev/null | head -n5)"
+      echo "evidence=files_without_group=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281074") }}
+
+  V-281075:
+    title: "RHEL 10 must be configured so that all local files and directories must have a valid owner."
+    meta: { stig_id: V-281075 }
+    exec: |
+      bad="$(find / -xdev -nouser 2>/dev/null | head -n5)"
+      echo "evidence=files_without_owner=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281075") }}
+
+  V-281076:
+    title: "RHEL 10 must enforce mode \"0000\" for \"/etc/shadow\" to prevent unauthorized access."
+    meta: { stig_id: V-281076 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/shadow; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07777)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281076") }}
+
+  V-281077:
+    title: "RHEL 10 must be configured so that audit tools are owned by \"root\"."
+    meta: { stig_id: V-281077 }
+    exec: |
+      n=0; bad=""
+      for t in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules; do
+        [ -e "$t" ] || continue
+        n=$((n + 1))
+        val="$(stat -c %U "$t")"
+        [ "$val" = root ] || bad="$bad$t=$val "
+      done
+      echo "evidence=checked=$n violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281077") }}
+
+  V-281078:
+    title: "RHEL 10 must be configured so that audit tools are group-owned by \"root\"."
+    meta: { stig_id: V-281078 }
+    exec: |
+      n=0; bad=""
+      for t in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules; do
+        [ -e "$t" ] || continue
+        n=$((n + 1))
+        val="$(stat -c %G "$t")"
+        [ "$val" = root ] || bad="$bad$t=$val "
+      done
+      echo "evidence=checked=$n violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281078") }}
+
+  V-281085:
+    title: "RHEL 10 must enforce mode \"0600\" or less permissive for Secure Shell (SSH) private host key files."
+    meta: { stig_id: V-281085 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/ssh/*_key; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07177)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0600 violations=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281085") }}
+
+  V-281094:
+    title: "RHEL 10 must enforce a mode of \"0755\" or less permissive for audit tools."
+    meta: { stig_id: V-281094 }
+    exec: |
+      n=0; bad=""
+      for p in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07022)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0755 violations=${bad:-none}"
+      [ "$n" -gt 0 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281094") }}
+
+  V-281095:
+    title: "RHEL 10 must prohibit local initialization files from executing world-writable programs."
+    meta: { stig_id: V-281095 }
+    exec: |
+      bad="$(find /home -perm -002 -type f -name '.[^.]*' 2>/dev/null | head -n5)"
+      echo "evidence=world_writable_init_files=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281095") }}
+
+  V-281253:
+    title: "RHEL 10 must be configured so that Secure Shell (SSH) public host key files have mode \"0644\" or less permissive."
+    meta: { stig_id: V-281253 }
+    exec: |
+      n=0; bad=""
+      for p in /etc/ssh/*.pub; do
+        [ -e "$p" ] || continue
+        n=$((n + 1))
+        mode="$(stat -Lc %a "$p")"
+        [ $((8#$mode & 07133)) -eq 0 ] || bad="$bad$p=$mode "
+      done
+      echo "evidence=checked=$n max_mode=0644 violations=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281253") }}
+
+  V-281262:
+    title: "RHEL 10 must be configured so that Secure Shell (SSH) server configuration files' permissions are not modified."
+    meta: { stig_id: V-281262 }
+    exec: |
+      bad="$(rpm --verify openssh-server 2>&1 | awk '! ($2 == "c" && $1 ~ /^.\..\.\.\.\..\./) {print $0}')"
+      echo "evidence=openssh_server_verify=$(printf '%s' "${bad:-none}" | tr '\n' ';')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281262") }}

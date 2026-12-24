@@ -1,0 +1,17 @@
+name: RHEL 10 STIG - Logging
+
+stages:
+  stig:
+    - name: V-280990
+      commands:
+        - |
+          mkdir -p /etc/rsyslog.d
+          printf '%s\n' 'auth.*;authpriv.*;daemon.* /var/log/secure' > /etc/rsyslog.d/60-stig-V-280990.conf
+          systemctl try-restart rsyslog.service 2>/dev/null || true
+
+    - name: V-280991
+      commands:
+        - |
+          mkdir -p /etc/rsyslog.d
+          printf '%s\n' 'cron.* /var/log/cron' > /etc/rsyslog.d/60-stig-V-280991.conf
+          systemctl try-restart rsyslog.service 2>/dev/null || true

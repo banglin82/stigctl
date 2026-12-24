@@ -1,0 +1,155 @@
+name: RHEL 10 STIG - SSH
+
+stages:
+  stig:
+    - name: V-281115
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'LogLevel VERBOSE' > /etc/ssh/sshd_config.d/00-stig-V-281115.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281115.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281216
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'UsePAM yes' > /etc/ssh/sshd_config.d/00-stig-V-281216.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281216.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281224
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'Banner /etc/issue' > /etc/ssh/sshd_config.d/00-stig-V-281224.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281224.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281254
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'GSSAPIAuthentication no' > /etc/ssh/sshd_config.d/00-stig-V-281254.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281254.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281255
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'KerberosAuthentication no' > /etc/ssh/sshd_config.d/00-stig-V-281255.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281255.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281256
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'IgnoreRhosts yes' > /etc/ssh/sshd_config.d/00-stig-V-281256.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281256.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281257
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'IgnoreUserKnownHosts yes' > /etc/ssh/sshd_config.d/00-stig-V-281257.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281257.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281258
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'X11Forwarding no' > /etc/ssh/sshd_config.d/00-stig-V-281258.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281258.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281259
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'StrictModes yes' > /etc/ssh/sshd_config.d/00-stig-V-281259.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281259.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281260
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'PrintLastLog yes' > /etc/ssh/sshd_config.d/00-stig-V-281260.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281260.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281261
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'X11UseLocalhost yes' > /etc/ssh/sshd_config.d/00-stig-V-281261.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281261.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281263
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'PubkeyAuthentication yes' > /etc/ssh/sshd_config.d/00-stig-V-281263.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281263.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281264
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'PermitEmptyPasswords no' > /etc/ssh/sshd_config.d/00-stig-V-281264.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281264.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281265
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'PermitRootLogin no' > /etc/ssh/sshd_config.d/00-stig-V-281265.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281265.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281266
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'HostbasedAuthentication no' > /etc/ssh/sshd_config.d/00-stig-V-281266.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281266.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281267
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'PermitUserEnvironment no' > /etc/ssh/sshd_config.d/00-stig-V-281267.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281267.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281268
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'RekeyLimit 1G 1h' > /etc/ssh/sshd_config.d/00-stig-V-281268.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281268.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281269
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'ClientAliveCountMax 1' > /etc/ssh/sshd_config.d/00-stig-V-281269.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281269.conf
+          systemctl try-restart sshd.service 2>/dev/null || true
+
+    - name: V-281296
+      commands:
+        - |
+          mkdir -p /etc/ssh/sshd_config.d
+          printf '%s\n' 'ClientAliveInterval 600' > /etc/ssh/sshd_config.d/00-stig-V-281296.conf
+          chmod 0600 /etc/ssh/sshd_config.d/00-stig-V-281296.conf
+          systemctl try-restart sshd.service 2>/dev/null || true

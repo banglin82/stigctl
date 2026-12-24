@@ -1,0 +1,170 @@
+command:
+  V-280094:
+    title: "RHEL 10 must disable the debug-shell systemd service."
+    meta: { stig_id: V-280094 }
+    exec: |
+      state="$(systemctl is-enabled debug-shell.service 2>/dev/null)"
+      echo "evidence=debug-shell.service_enabled_state=${state:-unknown}"
+      test "$state" = masked
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280094") }}
+
+  V-280956:
+    title: "RHEL 10 must have the \"firewalld\" service set to active."
+    meta: { stig_id: V-280956 }
+    exec: |
+      state="$(systemctl is-active firewalld 2>/dev/null)"
+      echo "evidence=firewalld_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280956") }}
+
+  V-280959:
+    title: "RHEL 10 must enable the chronyd service."
+    meta: { stig_id: V-280959 }
+    exec: |
+      state="$(systemctl is-active chronyd 2>/dev/null)"
+      echo "evidence=chronyd_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280959") }}
+
+  V-280963:
+    title: "RHEL 10 must have the USBGuard package enabled."
+    meta: { stig_id: V-280963 }
+    exec: |
+      state="$(systemctl is-active usbguard 2>/dev/null)"
+      echo "evidence=usbguard_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280963") }}
+
+  V-280970:
+    title: "RHEL 10 must enable the \"fapolicy\" module."
+    meta: { stig_id: V-280970 }
+    exec: |
+      state="$(systemctl is-active fapolicyd 2>/dev/null)"
+      echo "evidence=fapolicyd_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280970") }}
+
+  V-280973:
+    title: "RHEL 10 must have the \"pcscd\" socket set to active."
+    meta: { stig_id: V-280973 }
+    exec: |
+      state="$(systemctl is-active pcscd.socket 2>/dev/null)"
+      echo "evidence=pcscd.socket_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280973") }}
+
+  V-280984:
+    title: "RHEL 10 must have the rsyslog service set to active."
+    meta: { stig_id: V-280984 }
+    exec: |
+      state="$(systemctl is-active rsyslog 2>/dev/null)"
+      echo "evidence=rsyslog_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280984") }}
+
+  V-280994:
+    title: "RHEL 10 must enable the audit service."
+    meta: { stig_id: V-280994 }
+    exec: |
+      state="$(systemctl is-active auditd 2>/dev/null)"
+      echo "evidence=auditd_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280994") }}
+
+  V-281002:
+    title: "RHEL 10 must, for all networked systems, have and implement Secure Shell (SSH) to protect the confidentiality and integrity of transmitted and received information."
+    meta: { stig_id: V-281002 }
+    exec: |
+      state="$(systemctl is-active sshd 2>/dev/null)"
+      echo "evidence=sshd_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281002") }}
+
+  V-281096:
+    title: "RHEL 10 must enable the systemd-journald service."
+    meta: { stig_id: V-281096 }
+    exec: |
+      state="$(systemctl is-active systemd-journald 2>/dev/null)"
+      echo "evidence=systemd-journald_active=${state:-unknown}"
+      test "$state" = active
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281096") }}
+
+  V-281299:
+    title: "RHEL 10 must disable the x86 Ctrl-Alt-Delete key sequence."
+    meta: { stig_id: V-281299 }
+    exec: |
+      state="$(systemctl is-enabled ctrl-alt-del.target 2>/dev/null)"
+      echo "evidence=ctrl-alt-del.target_enabled_state=${state:-unknown}"
+      test "$state" = masked
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281299") }}
+
+  V-281320:
+    title: "RHEL 10 must disable acquiring, saving, and processing core dumps."
+    meta: { stig_id: V-281320 }
+    exec: |
+      state="$(systemctl is-enabled systemd-coredump.socket 2>/dev/null)"
+      echo "evidence=systemd-coredump.socket_enabled_state=${state:-unknown}"
+      test "$state" = masked
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281320") }}
+
+  V-281322:
+    title: "RHEL 10 must disable the kdump service."
+    meta: { stig_id: V-281322 }
+    exec: |
+      state="$(systemctl is-enabled kdump.service 2>/dev/null)"
+      echo "evidence=kdump.service_enabled_state=${state:-unknown}"
+      test "$state" = masked
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281322") }}
+
+  V-281323:
+    title: "RHEL 10 must disable file system automount function."
+    meta: { stig_id: V-281323 }
+    exec: |
+      state="$(systemctl is-enabled autofs.service 2>/dev/null)"
+      if ! rpm -q autofs >/dev/null 2>&1; then echo "evidence=autofs_installed=false"; exit 0; fi
+      echo "evidence=autofs_state=${state:-<none>}"
+      case "$state" in masked|disabled|not-found) exit 0 ;; esac
+      exit 1
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281323") }}

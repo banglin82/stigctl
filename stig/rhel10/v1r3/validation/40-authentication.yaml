@@ -1,0 +1,531 @@
+command:
+  V-281082:
+    title: "RHEL 10 must define default permissions for all authenticated users in such a way that the user can read and modify only their own files."
+    meta: { stig_id: V-281082 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*UMASK([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/login.defs | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=UMASK=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = '077' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281082") }}
+
+  V-281100:
+    title: "RHEL 10 must log username information when unsuccessful login attempts occur."
+    meta: { stig_id: V-281100 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*audit([[:space:]]|$)' /etc/security/faillock.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=audit_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*audit([[:space:]]|$)' /etc/security/faillock.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281100") }}
+
+  V-281169:
+    title: "RHEL 10 user account passwords for new users or password changes must have a 180-day maximum password lifetime restriction in /etc/login.defs."
+    meta: { stig_id: V-281169 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*PASS_MAX_DAYS([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/login.defs | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=PASS_MAX_DAYS=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 0 ] && [ "$val" -le 180 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281169") }}
+
+  V-281171:
+    title: "RHEL 10 must assign a home directory for local interactive user accounts upon creation."
+    meta: { stig_id: V-281171 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*CREATE_HOME([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/login.defs | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=CREATE_HOME=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'yes' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281171") }}
+
+  V-281175:
+    title: "RHEL 10 must disable account identifiers (individuals, groups, roles, and devices) after 35 days of inactivity."
+    meta: { stig_id: V-281175 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*INACTIVE([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/default/useradd | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=INACTIVE=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 0 ] && [ "$val" -le 35 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281175") }}
+
+  V-281179:
+    title: "RHEL 10 must enforce a delay of at least four seconds between login prompts following a failed login attempt."
+    meta: { stig_id: V-281179 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*FAIL_DELAY([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/login.defs | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=FAIL_DELAY=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 4 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281179") }}
+
+  V-281180:
+    title: "RHEL 10 must enforce a 24-hours minimum password lifetime restriction for passwords for new users or password changes in \"/etc/login.defs\"."
+    meta: { stig_id: V-281180 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*PASS_MIN_DAYS([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/login.defs | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=PASS_MIN_DAYS=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 1 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281180") }}
+
+  V-281181:
+    title: "RHEL 10 must enforce that passwords be created with a minimum of 15 characters."
+    meta: { stig_id: V-281181 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*minlen([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=minlen=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 15 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281181") }}
+
+  V-281182:
+    title: "RHEL 10 must enforce password complexity by requiring at least one special character to be used."
+    meta: { stig_id: V-281182 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*ocredit([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=ocredit=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge -999999 ] && [ "$val" -le -1 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281182") }}
+
+  V-281183:
+    title: "RHEL 10 must enforce password complexity by requiring that at least one lowercase character be used."
+    meta: { stig_id: V-281183 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*lcredit([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=lcredit=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge -999999 ] && [ "$val" -le -1 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281183") }}
+
+  V-281184:
+    title: "RHEL 10 must enforce password complexity by requiring that at least one uppercase character be used."
+    meta: { stig_id: V-281184 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*ucredit([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=ucredit=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge -999999 ] && [ "$val" -le -1 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281184") }}
+
+  V-281185:
+    title: "RHEL 10 must require the change of at least eight characters when passwords are changed."
+    meta: { stig_id: V-281185 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*difok([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=difok=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 8 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281185") }}
+
+  V-281187:
+    title: "RHEL 10 must require the maximum number of repeating characters of the same character class to be limited to four when passwords are changed."
+    meta: { stig_id: V-281187 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*maxclassrepeat([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=maxclassrepeat=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 1 ] && [ "$val" -le 4 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281187") }}
+
+  V-281188:
+    title: "RHEL 10 must require that the maximum number of repeating characters be limited to three when passwords are changed."
+    meta: { stig_id: V-281188 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*maxrepeat([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=maxrepeat=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 1 ] && [ "$val" -le 3 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281188") }}
+
+  V-281189:
+    title: "RHEL 10 must require the change of at least four character classes when passwords are changed."
+    meta: { stig_id: V-281189 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*minclass([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=minclass=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 4 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281189") }}
+
+  V-281190:
+    title: "RHEL 10 must enforce password complexity by requiring that at least one numeric character be used."
+    meta: { stig_id: V-281190 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*dcredit([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=dcredit=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge -999999 ] && [ "$val" -le -1 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281190") }}
+
+  V-281191:
+    title: "RHEL 10 must prevent the use of dictionary words for passwords."
+    meta: { stig_id: V-281191 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*dictcheck([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=dictcheck=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 1 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281191") }}
+
+  V-281193:
+    title: "RHEL 10 must enforce password complexity rules for the \"root\" account."
+    meta: { stig_id: V-281193 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*enforce_for_root([[:space:]]|$)' /etc/security/pwquality.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=enforce_for_root_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*enforce_for_root([[:space:]]|$)' /etc/security/pwquality.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281193") }}
+
+  V-281194:
+    title: "RHEL 10 must automatically lock an account when three unsuccessful login attempts occur."
+    meta: { stig_id: V-281194 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*deny([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/faillock.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=deny=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 1 ] && [ "$val" -le 3 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281194") }}
+
+  V-281195:
+    title: "RHEL 10 must automatically lock the root account until the root account is released by an administrator when three unsuccessful login attempts occur during a 15-minute time period."
+    meta: { stig_id: V-281195 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*even_deny_root([[:space:]]|$)' /etc/security/faillock.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=even_deny_root_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*even_deny_root([[:space:]]|$)' /etc/security/faillock.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281195") }}
+
+  V-281196:
+    title: "RHEL 10 must automatically lock an account when three unsuccessful login attempts occur during a 15-minute time period."
+    meta: { stig_id: V-281196 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*fail_interval([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/faillock.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=fail_interval=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 900 ] && [ "$val" -le 999999 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281196") }}
+
+  V-281197:
+    title: "RHEL 10 must maintain an account lock until the locked account is released by an administrator."
+    meta: { stig_id: V-281197 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*unlock_time([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/faillock.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=unlock_time=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281197") }}
+
+  V-281198:
+    title: "RHEL 10 must ensure account lockouts persist."
+    meta: { stig_id: V-281198 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*dir([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/faillock.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=dir=${val:-<unset>}"
+      [ -n "$line" ] && printf '%s' "$val" | grep -Eiq '^(/var/log/faillock)$'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281198") }}
+
+  V-281200:
+    title: "RHEL 10 must not allow blank or null passwords."
+    meta: { stig_id: V-281200 }
+    exec: |
+      val="$(grep -HE '^[^#]*nullok' /etc/pam.d/system-auth /etc/pam.d/password-auth 2>/dev/null | tr '\n' ';')"
+      echo "evidence=nullok_lines=${val:-none}"
+      [ -z "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281200") }}
+
+  V-281204:
+    title: "RHEL 10 must ensure the password complexity module in the system-auth file is configured for three or fewer retries."
+    meta: { stig_id: V-281204 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*retry([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=retry=${val:-<unset>}"
+      [ -n "$line" ] && [ "$val" -ge 1 ] && [ "$val" -le 3 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281204") }}
+
+  V-281205:
+    title: "RHEL 10 must restrict the use of the \"su\" command."
+    meta: { stig_id: V-281205 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*auth[[:space:]].*pam_wheel\.so' /etc/pam.d/su | tr '\n' ';')"
+      echo "evidence=su_pam_wheel=${val:-<none>}"
+      grep -Eq '^[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+.*use_uid' /etc/pam.d/su
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281205") }}
+
+  V-281206:
+    title: "RHEL 10 must be configured to not bypass password requirements for privilege escalation."
+    meta: { stig_id: V-281206 }
+    exec: |
+      val="$(grep -E '^[^#]*pam_succeed_if' /etc/pam.d/sudo | tr '\n' ';')"
+      echo "evidence=sudo_pam_succeed_if=${val:-none}"
+      [ -z "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281206") }}
+
+  V-281207:
+    title: "RHEL 10 must restrict privilege elevation to authorized personnel."
+    meta: { stig_id: V-281207 }
+    exec: |
+      val="$(grep -rhiE '^[[:space:]]*ALL[[:space:]]+ALL[[:space:]]*=[[:space:]]*\(ALL(:ALL)?\)[[:space:]]+ALL' /etc/sudoers /etc/sudoers.d 2>/dev/null | tr '\n' ';')"
+      echo "evidence=unrestricted_all_rules=${val:-none}"
+      [ -z "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281207") }}
+
+  V-281208:
+    title: "RHEL 10 must require users to reauthenticate for privilege escalation."
+    meta: { stig_id: V-281208 }
+    exec: |
+      val="$(grep -rhiE '^[^#]*!authenticate' /etc/sudoers /etc/sudoers.d 2>/dev/null | tr '\n' ';')"
+      echo "evidence=authenticate_disabled=${val:-none}"
+      [ -z "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281208") }}
+
+  V-281209:
+    title: "RHEL 10 must require reauthentication when using the \"sudo\" command."
+    meta: { stig_id: V-281209 }
+    exec: |
+      lines="$(grep -rHE '^[[:space:]]*Defaults.*timestamp_timeout' /etc/sudoers /etc/sudoers.d 2>/dev/null)"
+      files="$(printf '%s\n' "$lines" | awk -F: 'NF > 1 {print $1}' | sort -u | wc -l)"
+      bad="$(printf '%s\n' "$lines" | grep -v '^$' | grep -Ev 'timestamp_timeout[[:space:]]*=[[:space:]]*0([[:space:],]|$)')"
+      echo "evidence=timestamp_timeout_files=$files lines=$(printf '%s' "${lines:-<unset>}" | tr '\n' ';')"
+      [ "$files" -eq 1 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281209") }}
+
+  V-281210:
+    title: "RHEL 10 must use the invoking user's password for privilege escalation when using \"sudo\"."
+    meta: { stig_id: V-281210 }
+    exec: |
+      missing=""
+      for opt in targetpw rootpw runaspw; do
+        grep -rqsE "^[[:space:]]*Defaults[[:space:]].*!$opt" /etc/sudoers /etc/sudoers.d || missing="$missing!$opt "
+      done
+      echo "evidence=missing_defaults=${missing:-none}"
+      [ -z "$missing" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281210") }}
+
+  V-281211:
+    title: "RHEL 10 must require users to provide a password for privilege escalation."
+    meta: { stig_id: V-281211 }
+    exec: |
+      val="$(grep -rhiE '^[^#]*NOPASSWD' /etc/sudoers /etc/sudoers.d 2>/dev/null | tr '\n' ';')"
+      echo "evidence=nopasswd_rules=${val:-none}"
+      [ -z "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281211") }}
+
+  V-281212:
+    title: "RHEL 10 must configure the use of the pam_faillock.so module in the \"/etc/pam.d/system-auth\" file."
+    meta: { stig_id: V-281212 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*auth[[:space:]]+.*pam_faillock\.so' /etc/pam.d/system-auth | tr '\n' ';')"
+      echo "evidence=faillock_auth_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*auth[[:space:]]+.*pam_faillock\.so.*preauth' /etc/pam.d/system-auth && grep -Eq '^[[:space:]]*auth[[:space:]]+.*pam_faillock\.so.*authfail' /etc/pam.d/system-auth
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281212") }}
+
+  V-281213:
+    title: "RHEL 10 must configure the use of the pam_faillock.so module in the \"/etc/pam.d/password-auth\" file."
+    meta: { stig_id: V-281213 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*auth[[:space:]]+.*pam_faillock\.so' /etc/pam.d/password-auth | tr '\n' ';')"
+      echo "evidence=faillock_auth_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*auth[[:space:]]+.*pam_faillock\.so.*preauth' /etc/pam.d/password-auth && grep -Eq '^[[:space:]]*auth[[:space:]]+.*pam_faillock\.so.*authfail' /etc/pam.d/password-auth
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281213") }}
+
+  V-281214:
+    title: "RHEL 10 must ensure the password complexity module is enabled in the \"password-auth\" file."
+    meta: { stig_id: V-281214 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/password-auth | head -n5 | tr '\n' ';')"
+      echo "evidence=pam_pwquality=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281214") }}
+
+  V-281215:
+    title: "RHEL 10 must ensure the password complexity module is enabled in the \"system-auth\" file."
+    meta: { stig_id: V-281215 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/system-auth | head -n5 | tr '\n' ';')"
+      echo "evidence=pam_pwquality=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281215") }}
+
+  V-281217:
+    title: "RHEL 10 must ensure that the pam_unix.so module is configured in the password-auth file to use a FIPS 140-3-approved cryptographic hashing algorithm for system authentication."
+    meta: { stig_id: V-281217 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*password[[:space:]]+.*pam_unix\.so.*sha512' /etc/pam.d/password-auth | head -n5 | tr '\n' ';')"
+      echo "evidence=pam_unix_password=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281217") }}
+
+  V-281218:
+    title: "RHEL 10 must be configured to use a sufficient number of hashing rounds for the shadow password suite."
+    meta: { stig_id: V-281218 }
+    exec: |
+      val="$(sed -nE 's/^[[:space:]]*password[[:space:]].*pam_unix\.so.*rounds=([0-9]+).*/\1/p' /etc/pam.d/system-auth | tail -n1)"
+      echo "evidence=pam_unix_rounds=${val:-<unset>}"
+      [ -n "$val" ] && [ "$val" -ge 100000 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281218") }}
+
+  V-281219:
+    title: "RHEL 10 must be configured to use a FIPS 140-3-approved cryptographic hashing algorithm for system authentication by ensuring that the pam_unix.so module is configured in the \"system-auth\" file."
+    meta: { stig_id: V-281219 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*password[[:space:]]+.*pam_unix\.so.*sha512' /etc/pam.d/system-auth | head -n5 | tr '\n' ';')"
+      echo "evidence=pam_unix_password=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281219") }}
+
+  V-281220:
+    title: "RHEL 10 must be configured so that password-auth uses a sufficient number of hashing rounds."
+    meta: { stig_id: V-281220 }
+    exec: |
+      val="$(sed -nE 's/^[[:space:]]*password[[:space:]].*pam_unix\.so.*rounds=([0-9]+).*/\1/p' /etc/pam.d/password-auth | tail -n1)"
+      echo "evidence=pam_unix_rounds=${val:-<unset>}"
+      [ -n "$val" ] && [ "$val" -ge 100000 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281220") }}
+
+  V-281222:
+    title: "RHEL 10 must be configured to use the shadow file to store only encrypted representations of passwords."
+    meta: { stig_id: V-281222 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*ENCRYPT_METHOD([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/login.defs | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=ENCRYPT_METHOD=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'sha512' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281222") }}
+
+  V-281250:
+    title: "RHEL 10 must elevate the SELinux context when an administrator calls the sudo command."
+    meta: { stig_id: V-281250 }
+    exec: |
+      val="$(grep -shE '^[^#]*ROLE=sysadm_r' /etc/sudoers /etc/sudoers.d/* | head -n5 | tr '\n' ';')"
+      echo "evidence=sysadm_role_rules=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281250") }}

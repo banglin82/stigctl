@@ -28,6 +28,43 @@ stig/rhel9/v2r9/
 | `exceptions.yaml` | Approved [exceptions](/stigctl/guides/profiles-and-exceptions/) |
 | `remediation/`, `validation/` | Yip and Goss engine configuration |
 
+## Split rules into sub-files
+
+`rules.yaml` can hold every rule itself, or include sub-files, for example one per DISA category:
+
+```yaml
+# stig/rhel10/v1r3/rules.yaml
+schema_version: 1
+include:
+  - rules/cat1.yaml   # CAT I   (high)
+  - rules/cat2.yaml   # CAT II  (medium)
+  - rules/cat3.yaml   # CAT III (low)
+```
+
+```yaml
+# stig/rhel10/v1r3/rules/cat1.yaml
+schema_version: 1
+rules:
+  V-XXXXXX:
+    title: Rule title from the XCCDF.
+    rule_id: SV-XXXXXXrNNN
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-XXXXXX
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-XXXXXX
+```
+
+Include paths are relative to the including file and must stay inside the baseline directory; absolute
+paths, include cycles, and duplicate V-IDs are errors. `baseline sync` and `baseline import` write each
+rule back to `cat1`, `cat2`, or `cat3` according to its severity. Rules that match none of these files
+stay in `rules.yaml`. Saving does not support sub-files that include further files.
+
 ## Inspect baselines
 
 ```bash

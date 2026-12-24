@@ -1,0 +1,159 @@
+command:
+  V-280931:
+    title: "RHEL 10 must ensure cryptographic verification of vendor software packages."
+    meta: { stig_id: V-280931 }
+    exec: |
+      val="$(rpm -q --queryformat '%{SUMMARY}\n' gpg-pubkey 2>/dev/null | tr '\n' ';')"
+      echo "evidence=gpg_keys=${val:-<none>}"
+      printf '%s' "$val" | grep -qi 'red hat'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280931") }}
+
+  V-280932:
+    title: "RHEL 10 must check the GNU Privacy Guard (GPG) signature of software packages originating from external software repositories before installation."
+    meta: { stig_id: V-280932 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*gpgcheck[[:space:]]*=' /etc/dnf/dnf.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=dnf_gpgcheck_lines=${val:-<none>}"
+      grep -Eiq '^[[:space:]]*gpgcheck[[:space:]]*=[[:space:]]*(1|true|yes)[[:space:]]*$' /etc/dnf/dnf.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280932") }}
+
+  V-280933:
+    title: "RHEL 10 must check the GNU Privacy Guard (GPG) signature of locally installed software packages before installation."
+    meta: { stig_id: V-280933 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*localpkg_gpgcheck[[:space:]]*=' /etc/dnf/dnf.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=dnf_localpkg_gpgcheck_lines=${val:-<none>}"
+      grep -Eiq '^[[:space:]]*localpkg_gpgcheck[[:space:]]*=[[:space:]]*(1|true|yes)[[:space:]]*$' /etc/dnf/dnf.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280933") }}
+
+  V-280934:
+    title: "RHEL 10 must have GNU Privacy Guard (GPG) signature verification enabled for all software repositories."
+    meta: { stig_id: V-280934 }
+    exec: |
+      count=0; bad=""
+      for repo in /etc/yum.repos.d/*.repo; do
+        [ -e "$repo" ] || continue
+        count=$((count + 1))
+        out="$(awk '
+          function finish() { if (section != "" && !good) printf "%s:%s ", FILENAME, section }
+          /^[[:space:]]*\[[^]]+\][[:space:]]*$/ { finish(); section=$0; good=0; next }
+          /^[[:space:]]*gpgcheck[[:space:]]*=/ {
+            line=$0; sub(/^[^=]*=/, "", line); gsub(/[[:space:]]/, "", line)
+            if (tolower(line) ~ /^(1|true|yes)$/) good=1
+            else { printf "%s:%s gpgcheck=%s ", FILENAME, section, line; failed=1; exit 1 }
+          }
+          END { if (!failed) finish() }
+        ' "$repo" 2>/dev/null)"
+        bad="$bad$out"
+      done
+      echo "evidence=repo_files=$count noncompliant=${bad:-none}"
+      [ "$count" -ge 1 ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280934") }}
+
+  V-280942:
+    title: "RHEL 10 must remove all software components after updated versions have been installed."
+    meta: { stig_id: V-280942 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*clean_requirements_on_remove[[:space:]]*=' /etc/dnf/dnf.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=dnf_clean_requirements_on_remove_lines=${val:-<none>}"
+      grep -Eiq '^[[:space:]]*clean_requirements_on_remove[[:space:]]*=[[:space:]]*(1|true|yes)[[:space:]]*$' /etc/dnf/dnf.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280942") }}
+
+  V-281271:
+    title: "RHEL 10 must not have a \"shosts.equiv\" file on the system."
+    meta: { stig_id: V-281271 }
+    exec: |
+      bad="$(find / -xdev -name shosts.equiv 2>/dev/null | head -n5)"
+      echo "evidence=shosts_equiv=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281271") }}
+
+  V-281272:
+    title: "RHEL 10 must not have any \".shosts\" files on the system."
+    meta: { stig_id: V-281272 }
+    exec: |
+      bad="$(find / -xdev -name .shosts 2>/dev/null | head -n5)"
+      echo "evidence=dot_shosts=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281272") }}
+
+  V-281297:
+    title: "RHEL 10 must not default to the graphical display manager unless approved."
+    meta: { stig_id: V-281297 }
+    exec: |
+      val="$(systemctl get-default 2>/dev/null)"
+      echo "evidence=default_target=${val:-<none>}"
+      [ "$val" = multi-user.target ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281297") }}
+
+  V-281298:
+    title: "RHEL 10 must disable the systemd Ctrl-Alt-Delete burst key sequence."
+    meta: { stig_id: V-281298 }
+    exec: |
+      val="$(grep -RhsE '^[[:space:]]*CtrlAltDelBurstAction[[:space:]]*=' /etc/systemd/system.conf /etc/systemd/system.conf.d | tr '\n' ';')"
+      echo "evidence=ctrl_alt_del_burst=${val:-<none>}"
+      grep -RhsqE '^[[:space:]]*CtrlAltDelBurstAction[[:space:]]*=[[:space:]]*none[[:space:]]*$' /etc/systemd/system.conf /etc/systemd/system.conf.d
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281298") }}
+
+  V-281327:
+    title: "RHEL 10 must require authentication to access emergency mode."
+    meta: { stig_id: V-281327 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*ExecStart=.*systemd-sulogin-shell[[:space:]]+emergency' /usr/lib/systemd/system/emergency.service /etc/systemd/system/emergency.service.d/*.conf | head -n1)"
+      echo "evidence=emergency_sulogin=${val:-<missing>}"
+      [ -n "$val" ] && { [ ! -e /etc/systemd/system/emergency.service ] || grep -q 'systemd-sulogin-shell' /etc/systemd/system/emergency.service; }
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281327") }}
+
+  V-281328:
+    title: "RHEL 10 must require authentication to access single-user mode."
+    meta: { stig_id: V-281328 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*ExecStart=.*systemd-sulogin-shell[[:space:]]+rescue' /usr/lib/systemd/system/rescue.service /etc/systemd/system/rescue.service.d/*.conf | head -n1)"
+      echo "evidence=rescue_sulogin=${val:-<missing>}"
+      [ -n "$val" ] && { [ ! -e /etc/systemd/system/rescue.service ] || grep -q 'systemd-sulogin-shell' /etc/systemd/system/rescue.service; }
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281328") }}
+
+  V-282965:
+    title: "RHEL 10 must be a vendor-supported release."
+    meta: { stig_id: V-282965 }
+    exec: |
+      val="$(head -n1 /etc/redhat-release 2>/dev/null)"
+      echo "evidence=redhat_release=${val:-<none>}"
+      grep -Eq '^Red Hat Enterprise Linux release 10([.][0-9]+)?([[:space:]]|$)' /etc/redhat-release
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-282965") }}

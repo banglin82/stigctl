@@ -1,0 +1,195 @@
+schema_version: 1
+
+# Use status: exception for approved deviations from an applicable requirement.
+# Use status: not_applicable when the DISA check text explicitly allows N/A for
+# the target's documented role or architecture.
+#
+# The container-ci entries below exist only for the Rocky Linux 10 CI container.
+
+exceptions:
+  # The CI container runs Rocky Linux, not a subscribed RHEL system.
+  V-282965: &container_os_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "CI runs on Rocky Linux rather than a Red Hat Enterprise Linux subscription target."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-280931: *container_os_na
+
+  # Containers share the host kernel, so kernel state is exercised on real hosts only.
+  V-281009: &container_kernel_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "CI container does not own the host kernel."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-281305: *container_kernel_na
+  V-281306: *container_kernel_na
+  V-281307: *container_kernel_na
+  V-281309: *container_kernel_na
+  V-281310: *container_kernel_na
+  V-281311: *container_kernel_na
+  V-281315: *container_kernel_na
+  V-281316: *container_kernel_na
+  V-281335: *container_kernel_na
+  V-281337: *container_kernel_na
+  V-281340: *container_kernel_na
+  V-281342: *container_kernel_na
+  V-281343: *container_kernel_na
+  V-281344: *container_kernel_na
+  V-281345: *container_kernel_na
+  V-281347: *container_kernel_na
+  V-281349: *container_kernel_na
+  V-281350: *container_kernel_na
+  V-281353: *container_kernel_na
+  V-281354: *container_kernel_na
+  V-281356: *container_kernel_na
+  V-281357: *container_kernel_na
+  V-281358: *container_kernel_na
+  V-281360: *container_kernel_na
+  V-281308: *container_kernel_na
+  V-281341: *container_kernel_na
+  V-281346: *container_kernel_na
+  V-281348: *container_kernel_na
+  V-281351: *container_kernel_na
+  V-281352: *container_kernel_na
+  V-281355: *container_kernel_na
+  V-281359: *container_kernel_na
+
+  # No boot loader or installed kernel.
+  V-281086: &container_boot_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "CI container has no boot loader or installed kernel."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-281087: *container_boot_na
+  V-281097: *container_boot_na
+  V-281102: *container_boot_na
+  V-281166: *container_boot_na
+  V-281167: *container_boot_na
+  V-281301: *container_boot_na
+  V-281302: *container_boot_na
+  V-281303: *container_boot_na
+  V-281304: *container_boot_na
+
+  # No partition layout or fstab mounts of its own.
+  V-280935: &container_storage_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "CI container does not own the host partition layout."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-280936: *container_storage_na
+  V-280937: *container_storage_na
+  V-280938: *container_storage_na
+  V-280939: *container_storage_na
+  V-280940: *container_storage_na
+  V-280941: *container_storage_na
+  V-281088: *container_storage_na
+  V-281089: *container_storage_na
+  V-281090: *container_storage_na
+  V-281091: *container_storage_na
+  V-281092: *container_storage_na
+  V-281093: *container_storage_na
+  V-281232: *container_storage_na
+  V-281233: *container_storage_na
+  V-281234: *container_storage_na
+  V-281238: *container_storage_na
+  V-281239: *container_storage_na
+  V-281240: *container_storage_na
+  V-281241: *container_storage_na
+  V-281242: *container_storage_na
+  V-281243: *container_storage_na
+  V-281244: *container_storage_na
+  V-281245: *container_storage_na
+  V-281246: *container_storage_na
+  V-281247: *container_storage_na
+  V-281248: *container_storage_na
+  V-281235: *container_storage_na
+  V-281236: *container_storage_na
+  V-281237: *container_storage_na
+
+  # No running systemd, so services, firewall, USB and audit daemons cannot run.
+  V-280956: &container_service_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "CI container does not run systemd-managed services."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-280957: *container_service_na
+  V-280959: *container_service_na
+  V-280963: *container_service_na
+  V-280964: *container_service_na
+  V-280970: *container_service_na
+  V-280973: *container_service_na
+  V-280984: *container_service_na
+  V-280994: *container_service_na
+  V-281002: *container_service_na
+  V-281050: *container_service_na
+  V-281052: *container_service_na
+  V-281053: *container_service_na
+  V-281096: *container_service_na
+
+  # SELinux is enforced by the host.
+  V-281249: &container_selinux_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "CI container does not own the SELinux policy."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-281251: *container_selinux_na
+  V-281252: *container_selinux_na
+
+  # Site-specific values: log server, mail recipient, smartcard PKI, DNS and SELinux role mapping.
+  V-280985: &container_site_na
+    status: not_applicable
+    scope:
+      profiles: [container-ci]
+    justification:
+      reason: "Requires organization-specific infrastructure that CI does not provide."
+    approval:
+      owner: stigctl-ci
+      approved_by: stigctl-ci
+    lifecycle:
+      created: 2026-12-24
+  V-280987: *container_site_na
+  V-280988: *container_site_na
+  V-280989: *container_site_na
+  V-280998: *container_site_na
+  V-281250: *container_site_na
+  V-281324: *container_site_na
+  V-281325: *container_site_na
+  V-281329: *container_site_na
+  V-281330: *container_site_na
+  V-281338: *container_site_na

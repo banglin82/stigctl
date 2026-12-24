@@ -1,0 +1,332 @@
+command:
+  V-281079:
+    title: "RHEL 10 must set the umask value to \"077\" for all local interactive user accounts."
+    meta: { stig_id: V-281079 }
+    exec: |
+      bad="$(find /home -maxdepth 2 -type f -name '.[^.]*' ! -name .bash_history -exec grep -lE '^[[:space:]]*umask[[:space:]]' {} + 2>/dev/null | head -n5)"
+      echo "evidence=init_files_setting_umask=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281079") }}
+
+  V-281080:
+    title: "RHEL 10 must define default permissions for the bash shell."
+    meta: { stig_id: V-281080 }
+    exec: |
+      val="$(grep -E '(^|[;&|])[[:space:]]*umask[[:space:]]+[0-7]+' /etc/bashrc 2>/dev/null | sed -E 's/.*umask[[:space:]]+//' | tr '\n' ' ')"
+      echo "evidence=/etc/bashrc umask_values=${val:-<none>}"
+      [ -n "$val" ] || exit 1
+      for v in $val; do [ "$v" = 077 ] || [ "$v" = 0077 ] || exit 1; done
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281080") }}
+
+  V-281081:
+    title: "RHEL 10 must define default permissions for the c shell."
+    meta: { stig_id: V-281081 }
+    exec: |
+      val="$(grep -E '(^|[;&|])[[:space:]]*umask[[:space:]]+[0-7]+' /etc/csh.cshrc 2>/dev/null | sed -E 's/.*umask[[:space:]]+//' | tr '\n' ' ')"
+      echo "evidence=/etc/csh.cshrc umask_values=${val:-<none>}"
+      [ -n "$val" ] || exit 1
+      for v in $val; do [ "$v" = 077 ] || [ "$v" = 0077 ] || exit 1; done
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281081") }}
+
+  V-281083:
+    title: "RHEL 10 must define default permissions for the system default profile."
+    meta: { stig_id: V-281083 }
+    exec: |
+      val="$(grep -E '(^|[;&|])[[:space:]]*umask[[:space:]]+[0-7]+' /etc/profile 2>/dev/null | sed -E 's/.*umask[[:space:]]+//' | tr '\n' ' ')"
+      echo "evidence=/etc/profile umask_values=${val:-<none>}"
+      [ -n "$val" ] || exit 1
+      for v in $val; do [ "$v" = 077 ] || [ "$v" = 0077 ] || exit 1; done
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281083") }}
+
+  V-281084:
+    title: "RHEL 10 must enforce that all local initialization files configured by systemd-tmpfiles have mode \"0600\" or less permissive."
+    meta: { stig_id: V-281084 }
+    exec: |
+      bad=""
+      for f in .bash_logout .bash_profile .bashrc .cshrc .tcshrc; do
+        grep -shqE "^C[[:space:]]+/root/$f[[:space:]]+0?600[[:space:]]" /etc/tmpfiles.d/*.conf || bad="$bad$f "
+      done
+      echo "evidence=rootfiles_without_0600=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281084") }}
+
+  V-281168:
+    title: "RHEL 10 must not assign an interactive login shell for system accounts."
+    meta: { stig_id: V-281168 }
+    exec: |
+      bad="$(awk -F: '(($3 > 0 && $3 < 1000) && $1 !~ /^(halt|sync|shutdown)$/ && $7 !~ /(nologin|false)$/) {print $1":"$7}' /etc/passwd | head -n5)"
+      echo "evidence=interactive_system_accounts=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281168") }}
+
+  V-281170:
+    title: "RHEL 10 must, for user account passwords, have a 180-day maximum password lifetime restriction"
+    meta: { stig_id: V-281170 }
+    exec: |
+      bad="$(awk -F: 'NR==FNR {if ($3>=1000 && $1!="nobody" && $7 !~ /(nologin|false)$/) u[$1]=1; next} ($1 in u) && ($5 == "" || $5 <= 0 || $5 > 180) {print $1}' /etc/passwd /etc/shadow | head -n5)"
+      echo "evidence=max_days_violation=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281170") }}
+
+  V-281172:
+    title: "RHEL 10 must not allow duplicate user IDs (UIDs) to exist for interactive users."
+    meta: { stig_id: V-281172 }
+    exec: |
+      bad="$(awk -F: 'seen[$3]++ {print $1":"$3}' /etc/passwd | head -n5)"
+      echo "evidence=duplicate_uids=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281172") }}
+
+  V-281174:
+    title: "RHEL 10 must assign a primary group to all interactive users."
+    meta: { stig_id: V-281174 }
+    exec: |
+      bad="$(awk -F: 'NR==FNR {g[$3]=1; next} $3>=1000 && !($4 in g) {print $1":"$4}' /etc/group /etc/passwd | head -n5)"
+      echo "evidence=users_without_valid_group=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281174") }}
+
+  V-281176:
+    title: "RHEL 10 must be configured so that all local interactive user initialization file executable search path statements do not contain statements that will reference a working directory other than user home directories."
+    meta: { stig_id: V-281176 }
+    exec: |
+      bad="$(find /home -maxdepth 2 -type f -name '.[^.]*' ! -name .bash_history -exec grep -lE '^[[:space:]]*(export[[:space:]]+)?PATH=["'"'"']?([^"'"'"']*:)?(\.|\.\.)?(:|["'"'"']?$)' {} + 2>/dev/null | head -n5)"
+      echo "evidence=init_files_with_relative_path=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281176") }}
+
+  V-281177:
+    title: "RHEL 10 must assign a home directory to all local interactive users in the \"/etc/passwd\" file."
+    meta: { stig_id: V-281177 }
+    exec: |
+      bad="$(awk -F: '($3>=1000) && ($1!="nobody") && ($7 !~ /(nologin|false)$/) && $6=="" {print $1}' /etc/passwd | head -n5)"
+      echo "evidence=users_without_home_field=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281177") }}
+
+  V-281178:
+    title: "RHEL 10 must ensure that all local interactive user home directories defined in the \"/etc/passwd\" file must exist."
+    meta: { stig_id: V-281178 }
+    exec: |
+      bad=""
+      while IFS=: read -r user _ uid _ _ home shell; do
+        [ "$uid" -ge 1000 ] && [ "$user" != nobody ] || continue
+        case "$shell" in */nologin|*/false) continue ;; esac
+        [ -d "$home" ] || bad="$bad$user:$home "
+      done < /etc/passwd
+      echo "evidence=missing_home_dirs=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281178") }}
+
+  V-281186:
+    title: "RHEL 10 must enforce that passwords have a 24 hours/1 day minimum lifetime restriction in \"/etc/shadow\"."
+    meta: { stig_id: V-281186 }
+    exec: |
+      bad="$(awk -F: 'NR==FNR {if ($3>=1000 && $1!="nobody" && $7 !~ /(nologin|false)$/) u[$1]=1; next} ($1 in u) && ($4 == "" || $4 < 1) {print $1}' /etc/passwd /etc/shadow | head -n5)"
+      echo "evidence=min_days_violation=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281186") }}
+
+  V-281192:
+    title: "RHEL 10 must allow only the root account to have unrestricted access to the system."
+    meta: { stig_id: V-281192 }
+    exec: |
+      bad="$(awk -F: '$3 == 0 && $1 != "root" {print $1}' /etc/passwd | head -n5)"
+      echo "evidence=uid_0_accounts_other_than_root=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281192") }}
+
+  V-281201:
+    title: "RHEL 10 must not have accounts configured with blank or null passwords."
+    meta: { stig_id: V-281201 }
+    exec: |
+      bad="$(awk -F: '$2 == "" {print $1}' /etc/shadow | head -n5)"
+      echo "evidence=accounts_with_blank_password=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281201") }}
+
+  V-281202:
+    title: "RHEL 10 must have a unique group ID (GID) for each group in \"/etc/group\"."
+    meta: { stig_id: V-281202 }
+    exec: |
+      bad="$(awk -F: 'seen[$3]++ {print $1":"$3}' /etc/group | head -n5)"
+      echo "evidence=duplicate_gids=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281202") }}
+
+  V-281203:
+    title: "RHEL 10 must limit the number of concurrent sessions to 10 for all accounts and/or account types."
+    meta: { stig_id: V-281203 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*\*[[:space:]]+hard[[:space:]]+maxlogins[[:space:]]+([1-9]|10)[[:space:]]*$' /etc/security/limits.conf /etc/security/limits.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=maxlogins=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281203") }}
+
+  V-281221:
+    title: "RHEL 10 must employ FIPS 140-3-approved cryptographic hashing algorithms for all stored passwords."
+    meta: { stig_id: V-281221 }
+    exec: |
+      bad="$(awk -F: '$2 !~ /^[!*]/ && $2 != "" && $2 !~ /^\$(5|6)\$/ {print $1}' /etc/shadow)"
+      echo "evidence=accounts_with_non_fips_hash=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281221") }}
+
+  V-281223:
+    title: "RHEL 10 must be configured so that user and group account administration utilities are configured to store only encrypted representations of passwords."
+    meta: { stig_id: V-281223 }
+    exec: |
+      if ! rpm -q libuser >/dev/null 2>&1; then echo "evidence=libuser_installed=false"; exit 0; fi
+      v="$(awk -F= '/^[[:space:]]*\[/ {s=$0; gsub(/[[:space:]]/,"",s)} s=="[defaults]" && $1 ~ /^[[:space:]]*crypt_style[[:space:]]*$/ {gsub(/[[:space:]]/,"",$2); v=tolower($2)} END {print v}' /etc/libuser.conf 2>/dev/null)"
+      echo "evidence=defaults_crypt_style=${v:-missing}"
+      [ "$v" = sha512 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281223") }}
+
+  V-281295:
+    title: "RHEL 10 must automatically exit interactive command shell user sessions after 10 minutes of inactivity."
+    meta: { stig_id: V-281295 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*(declare[[:space:]]+-[a-z]*r[a-z]*[[:space:]]+|readonly[[:space:]]+|export[[:space:]]+)?TMOUT=(600|[1-5][0-9]{0,2}|[1-9][0-9]?)([[:space:];]|$)' /etc/profile /etc/profile.d/*.sh | head -n5 | tr '\n' ';')"
+      echo "evidence=tmout=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281295") }}
+
+  V-281324:
+    title: "RHEL 10 must enable certificate-based smart card authentication."
+    meta: { stig_id: V-281324 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*pam_cert_auth[[:space:]]*=[[:space:]]*[Tt]rue' /etc/sssd/sssd.conf /etc/sssd/conf.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=pam_cert_auth=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281324") }}
+
+  V-281325:
+    title: "RHEL 10 must implement certificate status checking for multifactor authentication."
+    meta: { stig_id: V-281325 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*certificate_verification[[:space:]]*=.*ocsp_dgst=sha(256|384|512)' /etc/sssd/sssd.conf /etc/sssd/conf.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=certificate_verification=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281325") }}
+
+  V-281326:
+    title: "RHEL 10 must, for PKI-based authentication, enforce authorized access to the corresponding private key."
+    meta: { stig_id: V-281326 }
+    exec: |
+      bad=""
+      for k in /home/*/.ssh/id_* /root/.ssh/id_*; do
+        [ -f "$k" ] || continue
+        case "$k" in *.pub) continue ;; esac
+        ssh-keygen -y -P '' -f "$k" >/dev/null 2>&1 && bad="$bad$k "
+      done
+      echo "evidence=private_keys_without_passphrase=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281326") }}
+
+  V-281329:
+    title: "RHEL 10 must, for PKI-based authentication, validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor."
+    meta: { stig_id: V-281329 }
+    exec: |
+      ca=/etc/sssd/pki/sssd_auth_ca_db.pem
+      issuer="$(openssl x509 -noout -issuer -in "$ca" 2>/dev/null)"
+      echo "evidence=$ca ${issuer:-<missing>}"
+      printf '%s' "$issuer" | grep -Eq 'O ?= ?U\.S\. Government'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281329") }}
+
+  V-281330:
+    title: "RHEL 10 must map the authenticated identity to the user or group account for public key infrastructure (PKI)-based authentication."
+    meta: { stig_id: V-281330 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*\[certmap/' /etc/sssd/sssd.conf /etc/sssd/conf.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=certmap_sections=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281330") }}
+
+  V-281331:
+    title: "RHEL 10 must prohibit the use of cached authenticators after one day."
+    meta: { stig_id: V-281331 }
+    exec: |
+      files="/etc/sssd/sssd.conf /etc/sssd/conf.d/*.conf"
+      cache="$(cat $files 2>/dev/null | sed -nE 's/^[[:space:]]*cache_credentials[[:space:]]*=[[:space:]]*//p' | tail -n1)"
+      days="$(cat $files 2>/dev/null | sed -nE 's/^[[:space:]]*offline_credentials_expiration[[:space:]]*=[[:space:]]*//p' | tail -n1)"
+      echo "evidence=cache_credentials=${cache:-<unset>} offline_credentials_expiration=${days:-<unset>}"
+      case "$cache" in [Tt]rue) [ "$days" = 1 ] ;; *) exit 0 ;; esac
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281331") }}

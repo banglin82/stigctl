@@ -1,0 +1,117 @@
+name: RHEL 10 STIG - Account access
+
+stages:
+  stig:
+    - name: V-281079
+      commands:
+        - |
+          find /home -maxdepth 2 -type f -name '.[^.]*' ! -name .bash_history -exec sed -ri '/^[[:space:]]*umask[[:space:]]/d' {} +
+
+    - name: V-281080
+      commands:
+        - |
+          test -f /etc/bashrc || touch /etc/bashrc
+          sed -ri 's/(umask[[:space:]]+)[0-7]+/\1077/g' /etc/bashrc
+          grep -Eq 'umask[[:space:]]+077' /etc/bashrc || printf 'umask 077\n' >> /etc/bashrc
+
+    - name: V-281081
+      commands:
+        - |
+          test -f /etc/csh.cshrc || touch /etc/csh.cshrc
+          sed -ri 's/(umask[[:space:]]+)[0-7]+/\1077/g' /etc/csh.cshrc
+          grep -Eq 'umask[[:space:]]+077' /etc/csh.cshrc || printf 'umask 077\n' >> /etc/csh.cshrc
+
+    - name: V-281083
+      commands:
+        - |
+          test -f /etc/profile || touch /etc/profile
+          sed -ri 's/(umask[[:space:]]+)[0-7]+/\1077/g' /etc/profile
+          grep -Eq 'umask[[:space:]]+077' /etc/profile || printf 'umask 077\n' >> /etc/profile
+
+    - name: V-281084
+      commands:
+        - |
+          mkdir -p /etc/tmpfiles.d
+          for f in .bash_logout .bash_profile .bashrc .cshrc .tcshrc; do
+            printf 'C /root/%s 600 root root - /usr/share/rootfiles/%s\n' "$f" "$f"
+          done > /etc/tmpfiles.d/60-stig-rootfiles.conf
+
+    - name: V-281168
+      commands:
+        - |
+          awk -F: '(($3 > 0 && $3 < 1000) && $1 !~ /^(halt|sync|shutdown)$/ && $7 !~ /(nologin|false)$/) {print $1}' /etc/passwd | while read -r u; do usermod -s /usr/sbin/nologin "$u"; done
+
+    - name: V-281170
+      commands:
+        - |
+          awk -F: 'NR==FNR {if ($3>=1000 && $1!="nobody" && $7 !~ /(nologin|false)$/) u[$1]=1; next} ($1 in u) && ($5 == "" || $5 <= 0 || $5 > 180) {print $1}' /etc/passwd /etc/shadow | while read -r u; do chage -M 180 "$u"; done
+
+    - name: V-281178
+      commands:
+        - |
+          while IFS=: read -r user _ uid gid _ home shell; do
+            [ "$uid" -ge 1000 ] && [ "$user" != nobody ] || continue
+            case "$shell" in */nologin|*/false) continue ;; esac
+            [ -d "$home" ] || install -d -m 0750 -o "$uid" -g "$gid" "$home"
+          done < /etc/passwd
+
+    - name: V-281186
+      commands:
+        - |
+          awk -F: 'NR==FNR {if ($3>=1000 && $1!="nobody" && $7 !~ /(nologin|false)$/) u[$1]=1; next} ($1 in u) && ($4 == "" || $4 < 1) {print $1}' /etc/passwd /etc/shadow | while read -r u; do chage -m 1 "$u"; done
+
+    - name: V-281201
+      commands:
+        - |
+          awk -F: '$2 == "" {print $1}' /etc/shadow | while read -r u; do passwd -l "$u"; done
+
+    - name: V-281203
+      commands:
+        - |
+          mkdir -p /etc/security/limits.d
+          printf '* hard maxlogins 10\n' > /etc/security/limits.d/maxlogins.conf
+
+    - name: V-281223
+      commands:
+        - |
+          if rpm -q libuser >/dev/null 2>&1; then
+          touch /etc/libuser.conf
+          sed -ri '/^[[:space:]]*crypt_style[[:space:]]*=/d' /etc/libuser.conf
+          grep -Eq '^\[defaults\]' /etc/libuser.conf || printf '\n[defaults]\n' >> /etc/libuser.conf
+          sed -ri '/^\[defaults\]/a crypt_style = sha512' /etc/libuser.conf
+          fi
+
+    - name: V-281295
+      commands:
+        - |
+          printf 'declare -xr TMOUT=600\n' > /etc/profile.d/tmout.sh
+          chmod 0644 /etc/profile.d/tmout.sh
+
+    - name: V-281324
+      commands:
+        - |
+          if rpm -q sssd-common >/dev/null 2>&1; then
+          mkdir -p /etc/sssd/conf.d
+          printf '%s\n' '[pam]' 'pam_cert_auth = True' > /etc/sssd/conf.d/60-stig-V-281324.conf
+          chmod 0600 /etc/sssd/conf.d/60-stig-V-281324.conf
+          systemctl try-restart sssd.service 2>/dev/null || true
+          fi
+
+    - name: V-281325
+      commands:
+        - |
+          if rpm -q sssd-common >/dev/null 2>&1; then
+          mkdir -p /etc/sssd/conf.d
+          printf '%s\n' '[sssd]' 'certificate_verification = ocsp_dgst=sha512' > /etc/sssd/conf.d/60-stig-V-281325.conf
+          chmod 0600 /etc/sssd/conf.d/60-stig-V-281325.conf
+          systemctl try-restart sssd.service 2>/dev/null || true
+          fi
+
+    - name: V-281331
+      commands:
+        - |
+          if rpm -q sssd-common >/dev/null 2>&1; then
+          mkdir -p /etc/sssd/conf.d
+          printf '[pam]\noffline_credentials_expiration = 1\n' > /etc/sssd/conf.d/60-stig-offline.conf
+          chmod 0600 /etc/sssd/conf.d/60-stig-offline.conf
+          fi

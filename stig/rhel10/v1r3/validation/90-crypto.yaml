@@ -1,0 +1,130 @@
+command:
+  V-281008:
+    title: "RHEL 10 must implement a FIPS 140-3-compliant systemwide cryptographic policy."
+    meta: { stig_id: V-281008 }
+    exec: |
+      policy="$(update-crypto-policies --show 2>/dev/null)"
+      state=/etc/crypto-policies/state/CURRENT.pol
+      hash_line="$(grep -E '^[[:space:]]*hash[[:space:]]*=' "$state" 2>/dev/null | head -n1)"
+      rsa="$(awk -F= '/^[[:space:]]*min_rsa_size[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' "$state" 2>/dev/null)"
+      echo "evidence=policy=${policy:-<none>} hash_line=${hash_line:-<none>} min_rsa_size=${rsa:-<none>}"
+      [ "$policy" = FIPS ] && [ -n "$hash_line" ] || exit 1
+      for alg in SHA2-224 SHA2-256 SHA2-384 SHA2-512 SHA3-256 SHA3-384 SHA3-512 SHAKE-256; do
+        printf '%s\n' "$hash_line" | grep -qw "$alg" || exit 1
+      done
+      printf '%s\n' "$hash_line" | grep -Eq 'SHA1|MD5' && exit 1
+      [ -n "$rsa" ] && [ "$rsa" -ge 2048 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281008") }}
+
+  V-281009:
+    title: "RHEL 10 must enable FIPS mode."
+    meta: { stig_id: V-281009 }
+    exec: |
+      val="$(cat /proc/sys/crypto/fips_enabled 2>/dev/null)"
+      echo "evidence=fips_enabled=${val:-<none>}"
+      [ "$val" = 1 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281009") }}
+
+  V-281010:
+    title: "RHEL 10 must be configured so that Secure Shell (SSH) clients use only DoW-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections."
+    meta: { stig_id: V-281010 }
+    exec: |
+      val="$(grep -Ei '^[[:space:]]*Ciphers[[:space:]]' /etc/crypto-policies/back-ends/openssh.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=Ciphers=${val:-<none>}"
+      [ "$(grep -Ei '^[[:space:]]*Ciphers[[:space:]]' /etc/crypto-policies/back-ends/openssh.config 2>/dev/null | sed -E 's/[[:space:]]+$//')" = 'Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281010") }}
+
+  V-281011:
+    title: "RHEL 10 must be configured so that Secure Shell (SSH) servers use only DoW-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections."
+    meta: { stig_id: V-281011 }
+    exec: |
+      val="$(grep -Ei '^[[:space:]]*Ciphers[[:space:]]' /etc/crypto-policies/back-ends/opensshserver.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=Ciphers=${val:-<none>}"
+      [ "$(grep -Ei '^[[:space:]]*Ciphers[[:space:]]' /etc/crypto-policies/back-ends/opensshserver.config 2>/dev/null | sed -E 's/[[:space:]]+$//')" = 'Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281011") }}
+
+  V-281012:
+    title: "RHEL 10 must be configured so that Secure Shell (SSH) clients use only DoW-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections."
+    meta: { stig_id: V-281012 }
+    exec: |
+      val="$(grep -Ei '^[[:space:]]*MACs[[:space:]]' /etc/crypto-policies/back-ends/openssh.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=MACs=${val:-<none>}"
+      [ "$(grep -Ei '^[[:space:]]*MACs[[:space:]]' /etc/crypto-policies/back-ends/openssh.config 2>/dev/null | sed -E 's/[[:space:]]+$//')" = 'MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281012") }}
+
+  V-281013:
+    title: "RHEL 10 must be configured so that Secure Shell (SSH) servers use only DoW-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections."
+    meta: { stig_id: V-281013 }
+    exec: |
+      val="$(grep -Ei '^[[:space:]]*MACs[[:space:]]' /etc/crypto-policies/back-ends/opensshserver.config 2>/dev/null | tr '\n' ';')"
+      echo "evidence=MACs=${val:-<none>}"
+      [ "$(grep -Ei '^[[:space:]]*MACs[[:space:]]' /etc/crypto-policies/back-ends/opensshserver.config 2>/dev/null | sed -E 's/[[:space:]]+$//')" = 'MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281013") }}
+
+  V-281014:
+    title: "RHEL 10 must use FIPS 140-3-approved cryptographic algorithms for IP tunnels."
+    meta: { stig_id: V-281014 }
+    exec: |
+      if ! rpm -q libreswan >/dev/null 2>&1; then echo "evidence=libreswan_installed=false"; exit 0; fi
+      val="$(grep -E '^[[:space:]]*\.?include' /etc/ipsec.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=include_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*include[[:space:]]+/etc/crypto-policies/back-ends/libreswan\.config[[:space:]]*$' /etc/ipsec.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281014") }}
+
+  V-281015:
+    title: "RHEL 10 must implement DoW-approved encryption in the bind package."
+    meta: { stig_id: V-281015 }
+    exec: |
+      if ! rpm -q bind >/dev/null 2>&1; then echo "evidence=bind_installed=false"; exit 0; fi
+      val="$(grep -E '^[[:space:]]*\.?include' /etc/named.conf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=include_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*include[[:space:]]+"/etc/crypto-policies/back-ends/bind\.config";' /etc/named.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281015") }}
+
+  V-281016:
+    title: "RHEL 10 cryptographic policy must not be overridden."
+    meta: { stig_id: V-281016 }
+    exec: |
+      out="$(update-crypto-policies --check 2>&1)"; rc=$?
+      echo "evidence=check_rc=$rc output=$(printf '%s' "${out:-<none>}" | tr '\n' ';')"
+      exit "$rc"
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281016") }}
+
+  V-288827:
+    title: "RHEL 10 must implement DoW-approved encryption in the OpenSSL package."
+    meta: { stig_id: V-288827 }
+    exec: |
+      val="$(grep -E '^[[:space:]]*\.?include' /etc/pki/tls/openssl.cnf 2>/dev/null | tr '\n' ';')"
+      echo "evidence=include_lines=${val:-<none>}"
+      grep -Eq '^[[:space:]]*\.include[[:space:]]*=?[[:space:]]*/etc/crypto-policies/back-ends/opensslcnf\.config[[:space:]]*$' /etc/pki/tls/openssl.cnf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-288827") }}

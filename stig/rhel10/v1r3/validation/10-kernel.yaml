@@ -1,0 +1,250 @@
+command:
+  V-281288:
+    title: "RHEL 10 must be configured to disable USB mass storage."
+    meta: { stig_id: V-281288 }
+    exec: |
+      val="$(grep -RhsE '^[[:space:]]*(install|blacklist)[[:space:]]+usb-storage([[:space:]]|$)' /etc/modprobe.d /etc/modprobe.conf | tr '\n' ';')"
+      echo "evidence=usb-storage_modprobe_lines=${val:-<none>}"
+      grep -RhsqE '^[[:space:]]*install[[:space:]]+usb-storage[[:space:]]+/bin/(false|true)[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf && grep -RhsqE '^[[:space:]]*blacklist[[:space:]]+usb-storage[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281288") }}
+
+  V-281289:
+    title: "RHEL 10 must disable Bluetooth."
+    meta: { stig_id: V-281289 }
+    exec: |
+      val="$(grep -RhsE '^[[:space:]]*(install|blacklist)[[:space:]]+bluetooth([[:space:]]|$)' /etc/modprobe.d /etc/modprobe.conf | tr '\n' ';')"
+      echo "evidence=bluetooth_modprobe_lines=${val:-<none>}"
+      grep -RhsqE '^[[:space:]]*install[[:space:]]+bluetooth[[:space:]]+/bin/(false|true)[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf && grep -RhsqE '^[[:space:]]*blacklist[[:space:]]+bluetooth[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281289") }}
+
+  V-281305:
+    title: "RHEL 10 must restrict access to the kernel message buffer."
+    meta: { stig_id: V-281305 }
+    exec: |
+      run="$(sysctl -n kernel.dmesg_restrict 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]dmesg_restrict[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.dmesg_restrict runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281305") }}
+
+  V-281306:
+    title: "RHEL 10 must prevent kernel profiling by nonprivileged users."
+    meta: { stig_id: V-281306 }
+    exec: |
+      run="$(sysctl -n kernel.perf_event_paranoid 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]perf_event_paranoid[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.perf_event_paranoid runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '2' ] && [ "$persisted" = '2' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281306") }}
+
+  V-281307:
+    title: "RHEL 10 must prevent the loading of a new kernel for later execution."
+    meta: { stig_id: V-281307 }
+    exec: |
+      run="$(sysctl -n kernel.kexec_load_disabled 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]kexec_load_disabled[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.kexec_load_disabled runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281307") }}
+
+  V-281308:
+    title: "RHEL 10 must restrict exposed kernel pointer address access."
+    meta: { stig_id: V-281308 }
+    exec: |
+      run="$(sysctl -n kernel.kptr_restrict 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]kptr_restrict[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.kptr_restrict runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281308") }}
+
+  V-281309:
+    title: "RHEL 10 must enable kernel parameters to enforce discretionary access control (DAC) on hardlinks."
+    meta: { stig_id: V-281309 }
+    exec: |
+      run="$(sysctl -n fs.protected_hardlinks 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?fs[./]protected_hardlinks[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=fs.protected_hardlinks runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281309") }}
+
+  V-281310:
+    title: "RHEL 10 must enable kernel parameters to enforce discretionary access control (DAC) on symlinks."
+    meta: { stig_id: V-281310 }
+    exec: |
+      run="$(sysctl -n fs.protected_symlinks 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?fs[./]protected_symlinks[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=fs.protected_symlinks runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281310") }}
+
+  V-281311:
+    title: "RHEL 10 must disable the \"kernel.core_pattern\"."
+    meta: { stig_id: V-281311 }
+    exec: |
+      run="$(sysctl -n kernel.core_pattern 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]core_pattern[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.core_pattern runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '|/bin/false' ] && [ "$persisted" = '|/bin/false' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281311") }}
+
+  V-281312:
+    title: "RHEL 10 must be configured to disable the Controller Area Network (CAN) kernel module."
+    meta: { stig_id: V-281312 }
+    exec: |
+      val="$(grep -RhsE '^[[:space:]]*(install|blacklist)[[:space:]]+can([[:space:]]|$)' /etc/modprobe.d /etc/modprobe.conf | tr '\n' ';')"
+      echo "evidence=can_modprobe_lines=${val:-<none>}"
+      grep -RhsqE '^[[:space:]]*install[[:space:]]+can[[:space:]]+/bin/(false|true)[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf && grep -RhsqE '^[[:space:]]*blacklist[[:space:]]+can[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281312") }}
+
+  V-281313:
+    title: "RHEL 10 must disable the Stream Control Transmission Protocol (SCTP) kernel module."
+    meta: { stig_id: V-281313 }
+    exec: |
+      val="$(grep -RhsE '^[[:space:]]*(install|blacklist)[[:space:]]+sctp([[:space:]]|$)' /etc/modprobe.d /etc/modprobe.conf | tr '\n' ';')"
+      echo "evidence=sctp_modprobe_lines=${val:-<none>}"
+      grep -RhsqE '^[[:space:]]*install[[:space:]]+sctp[[:space:]]+/bin/(false|true)[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf && grep -RhsqE '^[[:space:]]*blacklist[[:space:]]+sctp[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281313") }}
+
+  V-281314:
+    title: "RHEL 10 must disable the Transparent Inter Process Communication (TIPC) kernel module."
+    meta: { stig_id: V-281314 }
+    exec: |
+      val="$(grep -RhsE '^[[:space:]]*(install|blacklist)[[:space:]]+tipc([[:space:]]|$)' /etc/modprobe.d /etc/modprobe.conf | tr '\n' ';')"
+      echo "evidence=tipc_modprobe_lines=${val:-<none>}"
+      grep -RhsqE '^[[:space:]]*install[[:space:]]+tipc[[:space:]]+/bin/(false|true)[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf && grep -RhsqE '^[[:space:]]*blacklist[[:space:]]+tipc[[:space:]]*$' /etc/modprobe.d /etc/modprobe.conf
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281314") }}
+
+  V-281315:
+    title: "RHEL 10 must implement address space layout randomization (ASLR) to protect its memory from unauthorized code execution."
+    meta: { stig_id: V-281315 }
+    exec: |
+      run="$(sysctl -n kernel.randomize_va_space 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]randomize_va_space[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.randomize_va_space runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '2' ] && [ "$persisted" = '2' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281315") }}
+
+  V-281316:
+    title: "RHEL 10 must restrict usage of ptrace to descendant processes."
+    meta: { stig_id: V-281316 }
+    exec: |
+      run="$(sysctl -n kernel.yama.ptrace_scope 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]yama[./]ptrace_scope[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.yama.ptrace_scope runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281316") }}
+
+  V-281317:
+    title: "RHEL 10 must disable core dump backtraces."
+    meta: { stig_id: V-281317 }
+    exec: |
+      val="$(cat /usr/lib/systemd/coredump.conf /usr/lib/systemd/coredump.conf.d/*.conf /etc/systemd/coredump.conf /etc/systemd/coredump.conf.d/*.conf 2>/dev/null | sed -nE 's/^[[:space:]]*ProcessSizeMax[[:space:]]*=[[:space:]]*//p' | tail -n1)"
+      echo "evidence=ProcessSizeMax=${val:-<unset>}"
+      [ "$val" = 0 ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281317") }}
+
+  V-281318:
+    title: "RHEL 10 must disable storing core dumps."
+    meta: { stig_id: V-281318 }
+    exec: |
+      val="$(cat /usr/lib/systemd/coredump.conf /usr/lib/systemd/coredump.conf.d/*.conf /etc/systemd/coredump.conf /etc/systemd/coredump.conf.d/*.conf 2>/dev/null | sed -nE 's/^[[:space:]]*Storage[[:space:]]*=[[:space:]]*//p' | tail -n1)"
+      echo "evidence=Storage=${val:-<unset>}"
+      [ "$val" = none ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281318") }}
+
+  V-281319:
+    title: "RHEL 10 must disable core dumps for all users."
+    meta: { stig_id: V-281319 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*\*[[:space:]]+hard[[:space:]]+core[[:space:]]+0[[:space:]]*$' /etc/security/limits.conf /etc/security/limits.d/*.conf | head -n5 | tr '\n' ';')"
+      echo "evidence=core_limit=${val:-<none>}"
+      [ -n "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281319") }}
+
+  V-281335:
+    title: "RHEL 10 must disable access to the network bpf system call from nonprivileged processes."
+    meta: { stig_id: V-281335 }
+    exec: |
+      run="$(sysctl -n kernel.unprivileged_bpf_disabled 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?kernel[./]unprivileged_bpf_disabled[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=kernel.unprivileged_bpf_disabled runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281335") }}
+
+  V-281337:
+    title: "RHEL 10 must enable hardening for the Berkeley Packet Filter (BPF) just-in-time compiler."
+    meta: { stig_id: V-281337 }
+    exec: |
+      run="$(sysctl -n net.core.bpf_jit_harden 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]core[./]bpf_jit_harden[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.core.bpf_jit_harden runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '2' ] && [ "$persisted" = '2' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281337") }}

@@ -1,0 +1,454 @@
+command:
+  V-280957:
+    title: "RHEL 10 must employ a deny-all, allow-by-exception policy for allowing connections to other systems."
+    meta: { stig_id: V-280957 }
+    exec: |
+      running="$(firewall-cmd --state 2>/dev/null)"
+      zone="$(firewall-cmd --get-default-zone 2>/dev/null)"
+      target="$(firewall-cmd --permanent --info-zone="$zone" 2>/dev/null | awk '$1=="target:" {print $2}')"
+      echo "evidence=state=${running:-not-running} default_zone=${zone:-<none>} target=${target:-<none>}"
+      [ "$running" = running ] && [ "$target" = DROP ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280957") }}
+
+  V-280960:
+    title: "RHEL 10 must disable the chrony daemon from acting as a server."
+    meta: { stig_id: V-280960 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*port([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/chrony.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=port=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280960") }}
+
+  V-280961:
+    title: "RHEL 10 must disable network management of the chrony daemon."
+    meta: { stig_id: V-280961 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*cmdport([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/chrony.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=cmdport=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280961") }}
+
+  V-280986:
+    title: "RHEL 10 must be configured so that the rsyslog daemon does not accept log messages from other servers unless the server is being used for log aggregation."
+    meta: { stig_id: V-280986 }
+    exec: |
+      val="$(grep -shE '^[[:space:]]*(\$(InputTCPServerRun|UDPServerRun|InputRELPServerRun)|module\(load="(imtcp|imudp|imrelp)"|input\(type="(imtcp|imudp|imrelp)")' /etc/rsyslog.conf /etc/rsyslog.d/*.conf | tr '\n' ';')"
+      echo "evidence=remote_listener_lines=${val:-none}"
+      [ -z "$val" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-280986") }}
+
+  V-281290:
+    title: "RHEL 10 must disable wireless network adapters."
+    meta: { stig_id: V-281290 }
+    exec: |
+      dev="$(for d in /sys/class/net/*/wireless; do [ -e "$d" ] && basename "$(dirname "$d")"; done)"
+      on=""
+      for i in $dev; do [ $(( $(cat /sys/class/net/$i/flags) & 1 )) -eq 0 ] || on="$on$i "; done
+      echo "evidence=wireless_interfaces=${dev:-none} enabled=${on:-none}"
+      [ -z "$on" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281290") }}
+
+  V-281334:
+    title: "RHEL 10 must enforce that network interfaces not be in promiscuous mode."
+    meta: { stig_id: V-281334 }
+    exec: |
+      bad=""
+      for f in /sys/class/net/*/flags; do
+        [ $(( $(cat "$f") & 0x100 )) -eq 0 ] || bad="$bad$(basename "$(dirname "$f")") "
+      done
+      echo "evidence=promiscuous_interfaces=${bad:-none}"
+      [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281334") }}
+
+  V-281336:
+    title: "RHEL 10 must securely compare internal information system clocks at least every 24 hours."
+    meta: { stig_id: V-281336 }
+    exec: |
+      lines="$(grep -sE '^[[:space:]]*(server|pool)[[:space:]]' /etc/chrony.conf)"
+      bad="$(printf '%s\n' "$lines" | grep -v '^$' | awk '{ok=0; for (i=1;i<NF;i++) if ($i=="maxpoll" && $(i+1)<=16) ok=1; if (!ok) print $2}')"
+      echo "evidence=time_sources=$(printf '%s\n' "$lines" | grep -c .) without_maxpoll_16=$(printf '%s' "${bad:-none}" | tr '\n' ' ')"
+      [ -n "$lines" ] && [ -z "$bad" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281336") }}
+
+  V-281338:
+    title: "RHEL 10 must have at least two name servers configured for systems using Domain Name Server (DNS) resolution."
+    meta: { stig_id: V-281338 }
+    exec: |
+      dns="$(grep -c '^nameserver' /etc/resolv.conf 2>/dev/null)"
+      mode="$(sed -nE 's/^[[:space:]]*dns[[:space:]]*=[[:space:]]*//p' /etc/NetworkManager/NetworkManager.conf /etc/NetworkManager/conf.d/*.conf 2>/dev/null | tail -n1)"
+      echo "evidence=nameservers=${dns:-0} networkmanager_dns=${mode:-<unset>}"
+      if [ "$mode" = none ]; then [ "${dns:-0}" -eq 0 ] || [ "$dns" -ge 2 ]; else [ "${dns:-0}" -ge 2 ]; fi
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281338") }}
+
+  V-281339:
+    title: "RHEL 10 must not have unauthorized IP tunnels configured."
+    meta: { stig_id: V-281339 }
+    exec: |
+      state="$(systemctl is-active ipsec 2>/dev/null)"
+      conns="$(grep -rhsE '^[[:space:]]*conn[[:space:]]' /etc/ipsec.conf /etc/ipsec.d/*.conf | grep -v '%default' | tr '\n' ';')"
+      echo "evidence=ipsec_active=${state:-unknown} connections=${conns:-none}"
+      [ "$state" != active ] || [ -z "$conns" ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281339") }}
+
+  V-281340:
+    title: "RHEL 10 must be configured to use Transmission Control Protocol (TCP) syncookies."
+    meta: { stig_id: V-281340 }
+    exec: |
+      run="$(sysctl -n net.ipv4.tcp_syncookies 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]tcp_syncookies[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.tcp_syncookies runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281340") }}
+
+  V-281341:
+    title: "RHEL 10 must ignore Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirect messages."
+    meta: { stig_id: V-281341 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.all.accept_redirects 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]accept_redirects[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.all.accept_redirects runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281341") }}
+
+  V-281342:
+    title: "RHEL 10 must not forward Internet Protocol version 4 (IPv4) source-routed packets."
+    meta: { stig_id: V-281342 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.all.accept_source_route 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]accept_source_route[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.all.accept_source_route runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281342") }}
+
+  V-281343:
+    title: "RHEL 10 must log Internet Protocol version 4 (IPv4) packets with impossible addresses."
+    meta: { stig_id: V-281343 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.all.log_martians 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]log_martians[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.all.log_martians runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281343") }}
+
+  V-281344:
+    title: "RHEL 10 must log Internet Protocol version 4 (IPv4) packets with impossible addresses by default."
+    meta: { stig_id: V-281344 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.default.log_martians 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]log_martians[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.default.log_martians runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281344") }}
+
+  V-281345:
+    title: "RHEL 10 must use reverse path filtering on all Internet Protocol version 4 (IPv4) interfaces."
+    meta: { stig_id: V-281345 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.all.rp_filter 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]rp_filter[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.all.rp_filter runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281345") }}
+
+  V-281346:
+    title: "RHEL 10 must prevent Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirect messages from being accepted."
+    meta: { stig_id: V-281346 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.default.accept_redirects 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]accept_redirects[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.default.accept_redirects runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281346") }}
+
+  V-281347:
+    title: "RHEL 10 must not forward Internet Protocol version 4 (IPv4) source-routed packets by default."
+    meta: { stig_id: V-281347 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.default.accept_source_route 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]accept_source_route[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.default.accept_source_route runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281347") }}
+
+  V-281348:
+    title: "RHEL 10 must use a reverse-path filter for Internet Protocol version 4 (IPv4) network traffic when possible by default."
+    meta: { stig_id: V-281348 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.default.rp_filter 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]rp_filter[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.default.rp_filter runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281348") }}
+
+  V-281349:
+    title: "RHEL 10 must not respond to Internet Control Message Protocol (ICMP) echoes sent to a broadcast address."
+    meta: { stig_id: V-281349 }
+    exec: |
+      run="$(sysctl -n net.ipv4.icmp_echo_ignore_broadcasts 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]icmp_echo_ignore_broadcasts[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.icmp_echo_ignore_broadcasts runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281349") }}
+
+  V-281350:
+    title: "RHEL 10 must limit the number of bogus Internet Control Message Protocol (ICMP) response errors logs."
+    meta: { stig_id: V-281350 }
+    exec: |
+      run="$(sysctl -n net.ipv4.icmp_ignore_bogus_error_responses 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]icmp_ignore_bogus_error_responses[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.icmp_ignore_bogus_error_responses runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '1' ] && [ "$persisted" = '1' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281350") }}
+
+  V-281351:
+    title: "RHEL 10 must not send Internet Control Message Protocol (ICMP) redirects."
+    meta: { stig_id: V-281351 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.all.send_redirects 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]send_redirects[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.all.send_redirects runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281351") }}
+
+  V-281352:
+    title: "RHEL 10 must not allow interfaces to perform Internet Control Message Protocol (ICMP) redirects by default."
+    meta: { stig_id: V-281352 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.default.send_redirects 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]default[./]send_redirects[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.default.send_redirects runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281352") }}
+
+  V-281353:
+    title: "RHEL 10 must not enable Internet Protocol version 4 (IPv4) packet forwarding unless the system is a router."
+    meta: { stig_id: V-281353 }
+    exec: |
+      run="$(sysctl -n net.ipv4.conf.all.forwarding 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv4[./]conf[./]all[./]forwarding[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv4.conf.all.forwarding runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281353") }}
+
+  V-281354:
+    title: "RHEL 10 must not accept router advertisements on all Internet Protocol version 6 (IPv6) interfaces."
+    meta: { stig_id: V-281354 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.all.accept_ra 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]accept_ra[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.all.accept_ra runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281354") }}
+
+  V-281355:
+    title: "RHEL 10 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages."
+    meta: { stig_id: V-281355 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.all.accept_redirects 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]accept_redirects[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.all.accept_redirects runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281355") }}
+
+  V-281356:
+    title: "RHEL 10 must not forward Internet Protocol version 6 (IPv6) source-routed packets."
+    meta: { stig_id: V-281356 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.all.accept_source_route 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]accept_source_route[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.all.accept_source_route runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281356") }}
+
+  V-281357:
+    title: "RHEL 10 must not enable Internet Protocol version 6 (IPv6) packet forwarding unless the system is a router."
+    meta: { stig_id: V-281357 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.all.forwarding 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]all[./]forwarding[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.all.forwarding runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281357") }}
+
+  V-281358:
+    title: "RHEL 10 must not accept router advertisements on all Internet Protocol version 6 (IPv6) interfaces by default."
+    meta: { stig_id: V-281358 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.default.accept_ra 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]default[./]accept_ra[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.default.accept_ra runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281358") }}
+
+  V-281359:
+    title: "RHEL 10 must prevent Internet Protocol version 6 (IPv6) Internet Control Message Protocol (ICMP) redirect messages from being accepted."
+    meta: { stig_id: V-281359 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.default.accept_redirects 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]default[./]accept_redirects[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.default.accept_redirects runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281359") }}
+
+  V-281360:
+    title: "RHEL 10 must not forward Internet Protocol version 6 (IPv6) source-routed packets by default."
+    meta: { stig_id: V-281360 }
+    exec: |
+      run="$(sysctl -n net.ipv6.conf.default.accept_source_route 2>/dev/null)"
+      files="$(ls /usr/lib/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /run/sysctl.d/*.conf /etc/sysctl.d/*.conf 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -s -k1,1 | awk '{print $2}')"
+      persisted="$(cat $files /etc/sysctl.conf 2>/dev/null | sed -nE 's/^[[:space:]]*-?net[./]ipv6[./]conf[./]default[./]accept_source_route[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' | tail -n1)"
+      echo "evidence=net.ipv6.conf.default.accept_source_route runtime=${run:-<none>} configured=${persisted:-<unset>}"
+      [ "$run" = '0' ] && [ "$persisted" = '0' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281360") }}
+
+  V-281361:
+    title: "RHEL 10 must protect against or limit the effects of denial-of-service (DoS) attacks by ensuring that rate-limiting measures on impacted network interfaces are implemented."
+    meta: { stig_id: V-281361 }
+    exec: |
+      line="$(grep -shiE '^[[:space:]]*FirewallBackend([[:space:]]*=[[:space:]]*|[[:space:]]+)' /etc/firewalld/firewalld.conf | tail -n1)"
+      val="$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z_]+([[:space:]]*=[[:space:]]*|[[:space:]]+)//; s/[[:space:]]+$//; s/^"(.*)"$/\1/')"
+      echo "evidence=FirewallBackend=${val:-<unset>}"
+      [ -n "$line" ] && [ "$(printf '%s' "$val" | tr 'A-Z' 'a-z')" = 'nftables' ]
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281361") }}
+
+  V-281362:
+    title: "RHEL 10 must configure a DNS processing mode in Network Manager to avoid conflicts with other Domain Name Server (DNS) managers and to not leak DNS queries to untrusted networks."
+    meta: { stig_id: V-281362 }
+    exec: |
+      if ! rpm -q NetworkManager >/dev/null 2>&1; then echo "evidence=NetworkManager_installed=false"; exit 0; fi
+      mode="$(NetworkManager --print-config 2>/dev/null | sed -nE 's/^dns=//p' | head -n1)"
+      echo "evidence=networkmanager_dns=${mode:-<unset>}"
+      case "$mode" in none|default|systemd-resolved) exit 0 ;; esac
+      exit 1
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281362") }}
+
+  V-281363:
+    title: "RHEL 10 must be configured to operate in secure mode if the Trivial File Transfer Protocol (TFTP) server service is required."
+    meta: { stig_id: V-281363 }
+    exec: |
+      if ! rpm -q tftp-server >/dev/null 2>&1; then echo "evidence=tftp-server_installed=false"; exit 0; fi
+      val="$(systemctl cat tftp.service 2>/dev/null | grep -E '^ExecStart=' | tail -n1)"
+      echo "evidence=tftp_exec_start=${val:-<none>}"
+      printf '%s' "$val" | grep -Eq '[[:space:]](-s|--secure)[[:space:]]'
+    exit-status: 0
+    stdout:
+      - "evidence="
+    skip: {{ not (index .Vars.enabled_rules "V-281363") }}

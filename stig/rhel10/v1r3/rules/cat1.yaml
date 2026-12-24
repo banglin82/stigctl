@@ -1,0 +1,405 @@
+schema_version: 1
+rules:
+  V-280932:
+    title: RHEL 10 must check the GNU Privacy Guard (GPG) signature of software packages originating from external software repositories before installation.
+    rule_id: SV-280932r1275251
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-280932
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-280932
+  V-280933:
+    title: RHEL 10 must check the GNU Privacy Guard (GPG) signature of locally installed software packages before installation.
+    rule_id: SV-280933r1275252
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-280933
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-280933
+  V-280934:
+    title: RHEL 10 must have GNU Privacy Guard (GPG) signature verification enabled for all software repositories.
+    rule_id: SV-280934r1275255
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-280934
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-280934
+  V-280935:
+    title: RHEL 10 must implement cryptographic mechanisms to prevent unauthorized disclosure or modification of all information on local disk partitions that requires at-rest protection.
+    rule_id: SV-280935r1184775
+    severity: high
+    status: automated
+    remediation:
+      file: ""
+      step: ""
+    validation:
+      type: goss
+      file: validation/22-mounts.yaml
+      resource: command
+      test: V-280935
+  V-280944:
+    title: RHEL 10 must not have the "telnet-server" package installed.
+    rule_id: SV-280944r1184749
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-280944
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: command
+      test: V-280944
+  V-280949:
+    title: RHEL 10 must not have the "tftp" package installed.
+    rule_id: SV-280949r1195338
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-280949
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: command
+      test: V-280949
+  V-280951:
+    title: RHEL 10 must not have a File Transfer Protocol (FTP) server package installed.
+    rule_id: SV-280951r1273560
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-280951
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: command
+      test: V-280951
+  V-280978:
+    title: RHEL 10 must use cryptographic mechanisms to protect the integrity of audit tools.
+    rule_id: SV-280978r1165289
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/25-system-hardening.yaml
+      step: V-280978
+    validation:
+      type: goss
+      file: validation/25-system-hardening.yaml
+      resource: command
+      test: V-280978
+  V-281007:
+    title: RHEL 10 must have the "crypto-policies" package installed.
+    rule_id: SV-281007r1195399
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/00-packages.yaml
+      step: V-281007
+    validation:
+      type: goss
+      file: validation/00-packages.yaml
+      resource: command
+      test: V-281007
+  V-281008:
+    title: RHEL 10 must implement a FIPS 140-3-compliant systemwide cryptographic policy.
+    rule_id: SV-281008r1268222
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281008
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281008
+  V-281009:
+    title: RHEL 10 must enable FIPS mode.
+    rule_id: SV-281009r1268222
+    severity: high
+    status: automated
+    remediation:
+      file: ""
+      step: ""
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281009
+  V-281010:
+    title: RHEL 10 must be configured so that Secure Shell (SSH) clients use only DoW-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.
+    rule_id: SV-281010r1273569
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281010
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281010
+  V-281011:
+    title: RHEL 10 must be configured so that Secure Shell (SSH) servers use only DoW-approved encryption ciphers employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+    rule_id: SV-281011r1273570
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281011
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281011
+  V-281012:
+    title: RHEL 10 must be configured so that Secure Shell (SSH) clients use only DoW-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.
+    rule_id: SV-281012r1273571
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281012
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281012
+  V-281013:
+    title: RHEL 10 must be configured so that Secure Shell (SSH) servers use only DoW-approved Message Authentication Codes (MACs) employing FIPS 140-3-validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.
+    rule_id: SV-281013r1273572
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281013
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281013
+  V-281014:
+    title: RHEL 10 must use FIPS 140-3-approved cryptographic algorithms for IP tunnels.
+    rule_id: SV-281014r1268222
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281014
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281014
+  V-281015:
+    title: RHEL 10 must implement DoW-approved encryption in the bind package.
+    rule_id: SV-281015r1273573
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281015
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281015
+  V-281016:
+    title: RHEL 10 cryptographic policy must not be overridden.
+    rule_id: SV-281016r1273577
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-281016
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-281016
+  V-281211:
+    title: RHEL 10 must require users to provide a password for privilege escalation.
+    rule_id: SV-281211r1166585
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-281211
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-281211
+  V-281216:
+    title: RHEL 10 must enable the Pluggable Authentication Module (PAM) interface for SSHD.
+    rule_id: SV-281216r1166600
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-281216
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-281216
+  V-281221:
+    title: RHEL 10 must employ FIPS 140-3-approved cryptographic hashing algorithms for all stored passwords.
+    rule_id: SV-281221r1208797
+    severity: high
+    status: automated
+    remediation:
+      file: ""
+      step: ""
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-281221
+  V-281222:
+    title: RHEL 10 must be configured to use the shadow file to store only encrypted representations of passwords.
+    rule_id: SV-281222r1273622
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/40-authentication.yaml
+      step: V-281222
+    validation:
+      type: goss
+      file: validation/40-authentication.yaml
+      resource: command
+      test: V-281222
+  V-281223:
+    title: RHEL 10 must be configured so that user and group account administration utilities are configured to store only encrypted representations of passwords.
+    rule_id: SV-281223r1273596
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/45-account-access.yaml
+      step: V-281223
+    validation:
+      type: goss
+      file: validation/45-account-access.yaml
+      resource: command
+      test: V-281223
+  V-281267:
+    title: RHEL 10 must not allow users to override Secure Shell (SSH) environment variables.
+    rule_id: SV-281267r1184767
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-281267
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-281267
+  V-281268:
+    title: RHEL 10 must force a frequent session key renegotiation for Secure Shell (SSH) connections to the server.
+    rule_id: SV-281268r1184768
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/30-ssh.yaml
+      step: V-281268
+    validation:
+      type: goss
+      file: validation/30-ssh.yaml
+      resource: command
+      test: V-281268
+  V-281275:
+    title: RHEL 10 must not allow unattended or automatic login via the graphical user interface.
+    rule_id: SV-281275r1268226
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/35-desktop-device.yaml
+      step: V-281275
+    validation:
+      type: goss
+      file: validation/35-desktop-device.yaml
+      resource: command
+      test: V-281275
+  V-281298:
+    title: RHEL 10 must disable the systemd Ctrl-Alt-Delete burst key sequence.
+    rule_id: SV-281298r1273604
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/20-system.yaml
+      step: V-281298
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-281298
+  V-281299:
+    title: RHEL 10 must disable the x86 Ctrl-Alt-Delete key sequence.
+    rule_id: SV-281299r1166849
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/70-services.yaml
+      step: V-281299
+    validation:
+      type: goss
+      file: validation/70-services.yaml
+      resource: command
+      test: V-281299
+  V-281307:
+    title: RHEL 10 must prevent the loading of a new kernel for later execution.
+    rule_id: SV-281307r1268241
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/10-kernel.yaml
+      step: V-281307
+    validation:
+      type: goss
+      file: validation/10-kernel.yaml
+      resource: command
+      test: V-281307
+  V-282965:
+    title: RHEL 10 must be a vendor-supported release.
+    rule_id: SV-282965r1197252
+    severity: high
+    status: automated
+    remediation:
+      file: ""
+      step: ""
+    validation:
+      type: goss
+      file: validation/20-system.yaml
+      resource: command
+      test: V-282965
+  V-288827:
+    title: RHEL 10 must implement DoW-approved encryption in the OpenSSL package.
+    rule_id: SV-288827r1273576
+    severity: high
+    status: automated
+    remediation:
+      file: remediation/90-crypto.yaml
+      step: V-288827
+    validation:
+      type: goss
+      file: validation/90-crypto.yaml
+      resource: command
+      test: V-288827

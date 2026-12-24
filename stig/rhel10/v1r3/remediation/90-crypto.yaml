@@ -1,0 +1,56 @@
+name: RHEL 10 STIG - Cryptography
+
+stages:
+  stig:
+    - name: V-281008
+      commands:
+        - |
+          update-crypto-policies --set FIPS
+
+    - name: V-281010
+      commands:
+        - |
+          update-crypto-policies --set FIPS
+
+    - name: V-281011
+      commands:
+        - |
+          update-crypto-policies --set FIPS
+
+    - name: V-281012
+      commands:
+        - |
+          update-crypto-policies --set FIPS
+
+    - name: V-281013
+      commands:
+        - |
+          update-crypto-policies --set FIPS
+
+    - name: V-281014
+      commands:
+        - |
+          if rpm -q libreswan >/dev/null 2>&1; then
+          touch /etc/ipsec.conf
+          grep -Eq '^[[:space:]]*include[[:space:]]+/etc/crypto-policies/back-ends/libreswan\.config[[:space:]]*$' /etc/ipsec.conf || printf '\n%s\n' 'include /etc/crypto-policies/back-ends/libreswan.config' >> /etc/ipsec.conf
+          fi
+
+    - name: V-281015
+      commands:
+        - |
+          if rpm -q bind >/dev/null 2>&1; then
+          touch /etc/named.conf
+          grep -Eq '^[[:space:]]*include[[:space:]]+"/etc/crypto-policies/back-ends/bind\.config";' /etc/named.conf || printf '\n%s\n' 'include "/etc/crypto-policies/back-ends/bind.config";' >> /etc/named.conf
+          fi
+
+    - name: V-281016
+      commands:
+        - |
+          dnf -y reinstall crypto-policies
+          update-crypto-policies --set FIPS
+
+    - name: V-288827
+      commands:
+        - |
+          touch /etc/pki/tls/openssl.cnf
+          grep -Eq '^[[:space:]]*\.include[[:space:]]*=?[[:space:]]*/etc/crypto-policies/back-ends/opensslcnf\.config[[:space:]]*$' /etc/pki/tls/openssl.cnf || printf '\n%s\n' '.include = /etc/crypto-policies/back-ends/opensslcnf.config' >> /etc/pki/tls/openssl.cnf

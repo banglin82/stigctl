@@ -1,0 +1,349 @@
+name: RHEL 10 STIG - Filesystem
+
+stages:
+  stig:
+    - name: V-281017
+      commands:
+        - |
+          test ! -e /etc/group || chown root /etc/group
+
+    - name: V-281018
+      commands:
+        - |
+          test ! -e /etc/group || chgrp root /etc/group
+
+    - name: V-281019
+      commands:
+        - |
+          test ! -e /etc/group- || chown root /etc/group-
+
+    - name: V-281020
+      commands:
+        - |
+          test ! -e /etc/group- || chgrp root /etc/group-
+
+    - name: V-281021
+      commands:
+        - |
+          test ! -e /etc/gshadow || chown root /etc/gshadow
+
+    - name: V-281022
+      commands:
+        - |
+          test ! -e /etc/gshadow || chgrp root /etc/gshadow
+
+    - name: V-281023
+      commands:
+        - |
+          test ! -e /etc/gshadow- || chown root /etc/gshadow-
+
+    - name: V-281024
+      commands:
+        - |
+          test ! -e /etc/gshadow- || chgrp root /etc/gshadow-
+
+    - name: V-281025
+      commands:
+        - |
+          test ! -e /etc/passwd || chown root /etc/passwd
+
+    - name: V-281026
+      commands:
+        - |
+          test ! -e /etc/passwd || chgrp root /etc/passwd
+
+    - name: V-281027
+      commands:
+        - |
+          test ! -e /etc/passwd- || chown root /etc/passwd-
+
+    - name: V-281028
+      commands:
+        - |
+          test ! -e /etc/passwd- || chgrp root /etc/passwd-
+
+    - name: V-281029
+      commands:
+        - |
+          test ! -e /etc/shadow || chown root /etc/shadow
+
+    - name: V-281030
+      commands:
+        - |
+          test ! -e /etc/shadow || chgrp root /etc/shadow
+
+    - name: V-281031
+      commands:
+        - |
+          test ! -e /etc/shadow- || chown root /etc/shadow-
+
+    - name: V-281032
+      commands:
+        - |
+          test ! -e /etc/shadow- || chgrp root /etc/shadow-
+
+    - name: V-281033
+      commands:
+        - |
+          test ! -e /var/log || chown root /var/log
+
+    - name: V-281034
+      commands:
+        - |
+          test ! -e /var/log || chgrp root /var/log
+
+    - name: V-281035
+      commands:
+        - |
+          test ! -e /var/log/messages || chown root /var/log/messages
+
+    - name: V-281036
+      commands:
+        - |
+          test ! -e /var/log/messages || chgrp root /var/log/messages
+
+    - name: V-281037
+      commands:
+        - |
+          find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -user root -exec chown root {} + 2>/dev/null || true
+
+    - name: V-281038
+      commands:
+        - |
+          find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -gid +999 -exec chgrp root {} + 2>/dev/null || true
+
+    - name: V-281039
+      commands:
+        - |
+          find -L /lib /lib64 /usr/lib /usr/lib64 ! -user root ! -type d -exec chown root {} + 2>/dev/null || true
+
+    - name: V-281040
+      commands:
+        - |
+          find -L /lib /lib64 /usr/lib /usr/lib64 -gid +999 ! -type d -exec chgrp root {} + 2>/dev/null || true
+
+    - name: V-281041
+      commands:
+        - |
+          find /lib /lib64 /usr/lib /usr/lib64 ! -user root -type d -exec chown root {} +
+
+    - name: V-281042
+      commands:
+        - |
+          find /lib /lib64 /usr/lib /usr/lib64 -gid +999 -type d -exec chgrp root {} +
+
+    - name: V-281043
+      commands:
+        - |
+          chown -R root /etc/cron*
+
+    - name: V-281044
+      commands:
+        - |
+          chgrp -R root /etc/cron*
+
+    - name: V-281045
+      commands:
+        - |
+          find / -xdev -type d -perm -0002 -uid +999 -exec chown root {} +
+
+    - name: V-281046
+      commands:
+        - |
+          command -v restorecon >/dev/null 2>&1 && restorecon -R /dev || true
+
+    - name: V-281047
+      commands:
+        - |
+          chgrp -R root /etc/ssh/sshd_config /etc/ssh/sshd_config.d
+
+    - name: V-281048
+      commands:
+        - |
+          chown -R root /etc/ssh/sshd_config /etc/ssh/sshd_config.d
+
+    - name: V-281049
+      commands:
+        - |
+          while IFS=: read -r user _ uid gid _ home shell; do
+            [ "$uid" -ge 1000 ] && [ "$user" != nobody ] || continue
+            case "$shell" in */nologin|*/false) continue ;; esac
+            [ ! -d "$home" ] || chgrp "$gid" "$home"
+          done < /etc/passwd
+
+    - name: V-281050
+      commands:
+        - |
+          test ! -e /var/log/audit/audit.log || chgrp root /var/log/audit/audit.log
+
+    - name: V-281051
+      commands:
+        - |
+          test ! -e /var/log/audit || chown root /var/log/audit
+
+    - name: V-281052
+      commands:
+        - |
+          test ! -e /var/log/audit/audit.log || chown root /var/log/audit/audit.log
+
+    - name: V-281053
+      commands:
+        - |
+          test ! -e /var/log/audit/audit.log || chgrp root /var/log/audit/audit.log
+
+    - name: V-281054
+      commands:
+        - |
+          find /var/log/audit -type f -exec chmod u-xs,g-rwxs,o-rwxt {} +
+
+    - name: V-281055
+      commands:
+        - |
+          for p in /var/log/audit; do [ ! -e "$p" ] || chmod u-s,g-ws,o-rwxt "$p"; done
+
+    - name: V-281056
+      commands:
+        - |
+          test ! -e /etc/audit/ || chown root /etc/audit/
+
+    - name: V-281057
+      commands:
+        - |
+          test ! -e /etc/audit/ || chgrp root /etc/audit/
+
+    - name: V-281058
+      commands:
+        - |
+          find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -perm /022 -type f -exec chmod go-w {} +
+
+    - name: V-281059
+      commands:
+        - |
+          find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type d -exec chmod go-w {} +
+
+    - name: V-281060
+      commands:
+        - |
+          find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type f -exec chmod go-w {} +
+
+    - name: V-281061
+      commands:
+        - |
+          for p in /var/log; do [ ! -e "$p" ] || chmod u-s,g-ws,o-wt "$p"; done
+
+    - name: V-281062
+      commands:
+        - |
+          for p in /var/log/messages; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-rwxt "$p"; done
+
+    - name: V-281063
+      commands:
+        - |
+          rpm --setperms cronie crontabs
+
+    - name: V-281064
+      commands:
+        - |
+          find /home -maxdepth 2 -type f -name '.*' -exec chmod g-wxs,o-rwx {} +
+
+    - name: V-281065
+      commands:
+        - |
+          while IFS=: read -r user _ uid gid _ home shell; do
+            [ "$uid" -ge 1000 ] && [ "$user" != nobody ] || continue
+            case "$shell" in */nologin|*/false) continue ;; esac
+            [ ! -d "$home" ] || chmod g-w,o-rwx "$home"
+          done < /etc/passwd
+
+    - name: V-281066
+      commands:
+        - |
+          for p in /etc/group; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-wxt "$p"; done
+
+    - name: V-281067
+      commands:
+        - |
+          for p in /etc/group-; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-wxt "$p"; done
+
+    - name: V-281068
+      commands:
+        - |
+          for p in /etc/gshadow; do [ ! -e "$p" ] || chmod u-rwxs,g-rwxs,o-rwxt "$p"; done
+
+    - name: V-281069
+      commands:
+        - |
+          for p in /etc/gshadow-; do [ ! -e "$p" ] || chmod u-rwxs,g-rwxs,o-rwxt "$p"; done
+
+    - name: V-281070
+      commands:
+        - |
+          for p in /etc/passwd; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-wxt "$p"; done
+
+    - name: V-281071
+      commands:
+        - |
+          for p in /etc/passwd-; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-wxt "$p"; done
+
+    - name: V-281072
+      commands:
+        - |
+          for p in /etc/shadow-; do [ ! -e "$p" ] || chmod u-rwxs,g-rwxs,o-rwxt "$p"; done
+
+    - name: V-281073
+      commands:
+        - |
+          find / -xdev -type d -perm -0002 ! -perm -1000 -exec chmod +t {} +
+
+    - name: V-281074
+      commands:
+        - |
+          find / -xdev -nogroup -exec chgrp -h root {} + 2>/dev/null || true
+
+    - name: V-281075
+      commands:
+        - |
+          find / -xdev -nouser -exec chown -h root {} + 2>/dev/null || true
+
+    - name: V-281076
+      commands:
+        - |
+          for p in /etc/shadow; do [ ! -e "$p" ] || chmod u-rwxs,g-rwxs,o-rwxt "$p"; done
+
+    - name: V-281077
+      commands:
+        - |
+          for t in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules; do test ! -e "$t" || chown root "$t"; done
+
+    - name: V-281078
+      commands:
+        - |
+          for t in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules; do test ! -e "$t" || chgrp root "$t"; done
+
+    - name: V-281085
+      commands:
+        - |
+          for p in /etc/ssh/*_key; do [ ! -e "$p" ] || chmod u-xs,g-rwxs,o-rwxt "$p"; done
+
+    - name: V-281094
+      commands:
+        - |
+          for p in /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules; do [ ! -e "$p" ] || chmod u-s,g-ws,o-wt "$p"; done
+
+    - name: V-281095
+      commands:
+        - |
+          find /home -perm -002 -type f -name '.[^.]*' -exec chmod o-w {} +
+
+    - name: V-281253
+      commands:
+        - |
+          for p in /etc/ssh/*.pub; do [ ! -e "$p" ] || chmod u-xs,g-wxs,o-wxt "$p"; done
+
+    - name: V-281262
+      commands:
+        - |
+          if rpm -q openssh-server >/dev/null 2>&1; then
+          rpm --setugids openssh-server
+          rpm --setperms openssh-server
+          fi
