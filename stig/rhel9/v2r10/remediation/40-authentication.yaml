@@ -1,0 +1,188 @@
+name: RHEL 9 STIG - Authentication
+
+stages:
+  stig:
+    - name: V-258041
+      commands:
+        - |
+          if grep -qE '^[[:space:]]*PASS_MAX_DAYS' /etc/login.defs; then
+            sed -ri 's/^[[:space:]]*PASS_MAX_DAYS.*/PASS_MAX_DAYS 180/' /etc/login.defs
+          else
+            printf '\nPASS_MAX_DAYS 180\n' >> /etc/login.defs
+          fi
+
+    - name: V-258104
+      commands:
+        - |
+          if grep -qE '^[[:space:]]*PASS_MIN_DAYS' /etc/login.defs; then
+            sed -ri 's/^[[:space:]]*PASS_MIN_DAYS.*/PASS_MIN_DAYS 1/' /etc/login.defs
+          else
+            printf '\nPASS_MIN_DAYS 1\n' >> /etc/login.defs
+          fi
+
+    - name: V-258091
+      files:
+        - path: /etc/security/pwquality.conf.d/60-stig.conf
+          permissions: 0644
+          content: |
+            retry = 3
+            enforce_for_root
+            lcredit = -1
+            dcredit = -1
+            minlen = 15
+            ocredit = -1
+            dictcheck = 1
+            ucredit = -1
+            difok = 8
+            maxclassrepeat = 4
+            maxrepeat = 3
+            minclass = 4
+
+    - name: V-258101
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258102
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258103
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258107
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258109
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258110
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258111
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258112
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258113
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258114
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+    - name: V-258115
+      commands:
+        - test -f /etc/security/pwquality.conf.d/60-stig.conf
+
+    - name: V-258095
+      commands:
+        - |
+          if command -v authselect >/dev/null 2>&1 && authselect current >/dev/null 2>&1; then
+            authselect enable-feature with-faillock || true
+            authselect apply-changes || true
+          fi
+          if ! grep -Eq '^[[:space:]]*(auth|account)[[:space:]]+.*pam_faillock\.so' /etc/pam.d/system-auth; then
+            printf '\nauth        required      pam_faillock.so preauth silent\nauth        [default=die] pam_faillock.so authfail\naccount     required      pam_faillock.so\n' >> /etc/pam.d/system-auth
+          fi
+
+    - name: V-258096
+      commands:
+        - |
+          if command -v authselect >/dev/null 2>&1 && authselect current >/dev/null 2>&1; then
+            authselect enable-feature with-faillock || true
+            authselect apply-changes || true
+          fi
+          if ! grep -Eq '^[[:space:]]*(auth|account)[[:space:]]+.*pam_faillock\.so' /etc/pam.d/password-auth; then
+            printf '\nauth        required      pam_faillock.so preauth silent\nauth        [default=die] pam_faillock.so authfail\naccount     required      pam_faillock.so\n' >> /etc/pam.d/password-auth
+          fi
+
+    - name: V-258097
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/password-auth ||
+            sed -i '/^[[:space:]]*password[[:space:]].*pam_unix\.so/i password    required    pam_pwquality.so' /etc/pam.d/password-auth
+
+    - name: V-258098
+      commands:
+        - |
+          grep -Eq '^[[:space:]]*password[[:space:]]+.*pam_pwquality\.so' /etc/pam.d/system-auth ||
+            sed -i '/^[[:space:]]*password[[:space:]].*pam_unix\.so/i password    required    pam_pwquality.so' /etc/pam.d/system-auth
+
+    - name: V-258117
+      commands:
+        - |
+          if grep -qE '^[[:space:]]*ENCRYPT_METHOD' /etc/login.defs; then
+            sed -ri 's/^[[:space:]]*ENCRYPT_METHOD.*/ENCRYPT_METHOD SHA512/' /etc/login.defs
+          else
+            printf '\nENCRYPT_METHOD SHA512\n' >> /etc/login.defs
+          fi
+
+    - name: V-258072
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*umask[[:space:]]+/d' /etc/bashrc
+          printf '\numask 077\n' >> /etc/bashrc
+
+    - name: V-258073
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*umask[[:space:]]+/d' /etc/csh.cshrc
+          printf '\numask 077\n' >> /etc/csh.cshrc
+
+    - name: V-258074
+      commands:
+        - |
+          if grep -qE '^[[:space:]]*UMASK[[:space:]]+' /etc/login.defs; then
+            sed -ri 's/^[[:space:]]*UMASK.*/UMASK 077/' /etc/login.defs
+          else
+            printf '\nUMASK 077\n' >> /etc/login.defs
+          fi
+
+    - name: V-258075
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*umask[[:space:]]+/d' /etc/profile
+          printf '\numask 077\n' >> /etc/profile
+
+    - name: V-258084
+      files:
+        - path: /etc/sudoers.d/60-stig-auth
+          permissions: 0440
+          content: |
+            Defaults timestamp_timeout=0
+            Defaults !targetpw
+            Defaults !rootpw
+            Defaults !runaspw
+      commands:
+        - |
+          for f in /etc/sudoers /etc/sudoers.d/*; do
+            test -f "$f" || continue
+            test "$f" = /etc/sudoers.d/60-stig-auth && continue
+            sed -ri 's/^([[:space:]]*Defaults[[:space:]]+timestamp_timeout[[:space:]]*=[[:space:]]*-?[0-9.]+[[:space:]]*)$/# \1/' "$f"
+          done
+
+    - name: V-258085
+      commands:
+        - |
+          test -f /etc/sudoers.d/60-stig-auth
+          find /etc/sudoers /etc/sudoers.d -type f ! -path /etc/sudoers.d/60-stig-auth -exec \
+            sed -ri '/^[[:space:]]*Defaults([[:space:]]|:|@|>).*([[:space:],]|^)(targetpw|rootpw|runaspw)([[:space:],]|$)/ s/^/# /' {} +
+
+    - name: V-258106
+      commands:
+        - find /etc/sudoers /etc/sudoers.d -type f -exec sed -ri '/NOPASSWD/ s/^/# /' {} +
+
+    - name: V-272496
+      files:
+        - path: /etc/sudoers.d/60-stig-selinux
+          permissions: 0440
+          content: |
+            %wheel ALL=(ALL) TYPE=sysadm_t ROLE=sysadm_r ALL
+
+    - name: V-258231
+      commands:
+        - |
+          while IFS=: read -r u hash _ uid _ _ _ shell; do test "$uid" -ge 1000 || continue; case "$shell" in */nologin|*/false) continue;; esac; case "$hash" in \!*|\**|\$6\$*) ;; *) passwd -l "$u";; esac; done < /etc/shadow
+
+    - name: V-258233
+      commands:
+        - |
+          sed -ri '/^[[:space:]]*password[[:space:]]+.*pam_unix\.so/ { /sha512/! s/$/ sha512/ }' /etc/pam.d/password-auth
